@@ -61,7 +61,7 @@ class ScannerParityTests(unittest.TestCase):
             root = Path(tmp)
             db = root / "research.sqlite"
             cache = root / "archive"
-            def run(name, extra):
+            def run(name, extra, audited=False):
                 out = root / name
                 out.mkdir()
                 with patch.object(scanner, "OUTPUT_DIR", out), \
@@ -75,7 +75,12 @@ class ScannerParityTests(unittest.TestCase):
                      patch.dict(os.environ, {"CBBD_API_KEY":"synthetic", "KENPOM_API_KEY":"synthetic"}), \
                      patch("sys.argv", ["scanner", "--date", "2026-11-28", "--no-snapshots", *extra]), \
                      redirect_stdout(io.StringIO()):
-                    self.assertEqual(scanner.main(), 0)
+                    if audited:
+                        import cbb_api_audit
+                        with patch.object(cbb_api_audit, 'datetime', FixedDateTime):
+                            self.assertEqual(cbb_api_audit.run(scanner, ['scanner', '--date', '2026-11-28', '--no-snapshots', *extra]), 0)
+                    else:
+                        self.assertEqual(scanner.main(), 0)
                 return {p.name: p.read_bytes() for p in out.glob("*.csv") if not p.name.startswith("market_")}
 
             legacy = run("legacy", [])
@@ -94,6 +99,13 @@ class ScannerParityTests(unittest.TestCase):
                 rows = list(csv.DictReader(f))
             self.assertEqual(len(rows), 2)
             self.assertEqual({r["KP_Location"] for r in rows}, {"Home", "Neutral"})
+            import json
+            audited = run("audited", ["--market-history"], audited=True)
+            self.assertEqual(legacy, audited)
+            audit = json.loads((root/"audited"/"api_audit.json").read_text())
+            self.assertTrue(audit["parity"])
+            self.assertEqual(audit["simulated_archive_requests_avoided"], 1)
+            self.assertEqual(api_calls, {"archive": 3, "fanmatch": 4, "lines": 4})
 
 
 if __name__ == "__main__":

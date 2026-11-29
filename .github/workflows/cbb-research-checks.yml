@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'cbb_research.py'
+      - 'cbb_api_audit.py'
       - 'cbb_market_history.py'
       - 'test_cbb_market_history.py'
       - '.github/workflows/update-dashboard.yml'
