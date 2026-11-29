@@ -1,0 +1,58 @@
+name: CBB historical schedule pilot
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cbb_historical_schedule.py'
+      - 'test_cbb_historical_schedule.py'
+      - '.github/workflows/cbb-historical-schedule.yml'
+  workflow_dispatch:
+    inputs:
+      first:
+        description: First Pacific date
+        required: true
+        default: '2025-11-03'
+        type: string
+      last:
+        description: Last Pacific date (max 14 days inclusive)
+        required: true
+        default: '2025-11-16'
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: cbb-historical-schedule-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_cbb_historical_schedule test_cbb_situational_features
+  pilot:
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch and save bounded private schedule
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+          FIRST: ${{ inputs.first }}
+          LAST: ${{ inputs.last }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python cbb_historical_schedule.py --first "$FIRST" --last "$LAST" | tee -a "$GITHUB_STEP_SUMMARY"
