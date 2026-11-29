@@ -130,7 +130,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          python cbb_tierA_scanner.py --date "${{ steps.date.outputs.today }}" 2>&1 | tee scanner.log
+          python cbb_tierA_scanner.py --date "${{ steps.date.outputs.today }}" --market-history 2>&1 | tee scanner.log
           if grep -q '^SCAN_STATUS=SKIPPED_KENPOM_ARCHIVE$' scanner.log; then
             echo "skipped=true" >> "$GITHUB_OUTPUT"
             echo "::notice::KenPom same-day archive is not available yet. This scan was cleanly skipped; dashboard state was not changed."
@@ -217,6 +217,14 @@ jobs:
           CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
           CBB_TARGET_DATE: ${{ steps.date.outputs.today }}
         run: python cbb_private_export.py
+
+      - name: Save private multi-book market observations
+        if: github.ref == 'refs/heads/main' && steps.scanner.outcome == 'success' && steps.scanner.outputs.skipped != 'true' && steps.commit.outcome == 'success'
+        continue-on-error: true
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+          CBB_TARGET_DATE: ${{ steps.date.outputs.today }}
+        run: python cbb_market_history.py
 
   deploy:
     name: Publish saved dashboard (safe to retry alone)
