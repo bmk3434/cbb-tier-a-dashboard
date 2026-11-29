@@ -135,6 +135,8 @@ def settle(ledger,rows,now):
         observed=parse_time(r["final_observed_utc"])
         if not parse_time(p["tip"])<observed<=now:continue
         total=int(r["home_score"])+int(r["away_score"])
+        if p.get("settled_utc") and observed<parse_time(p["settled_utc"]):continue
+        if p.get("total")!=total:p.pop("reg_total",None)
         p.update(status="final",total=total,settled_utc=observed.isoformat())
         if r["regulation_home"]!="" and r["regulation_away"]!="":
             p["reg_total"]=int(r["regulation_home"])+int(r["regulation_away"])
