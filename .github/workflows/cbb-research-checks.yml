@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'cbb_research.py'
+      - 'cbb_situational_features.py'
+      - 'test_cbb_situational_features.py'
       - 'cbb_market_history.py'
       - 'test_cbb_market_history.py'
       - '.github/workflows/update-dashboard.yml'
@@ -25,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m py_compile cbb_research.py cbb_research_cache.py cbb_tierA_scanner.py test_cbb_research.py
-      - run: python -m unittest -v test_cbb_research test_cbb_private_export test_cbb_market_history
+      - run: python -m unittest -v test_cbb_research test_cbb_private_export test_cbb_market_history test_cbb_situational_features
       - run: pip install -r requirements.txt
       - run: python -m unittest -v test_cbb_research_parity
       - run: python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist
