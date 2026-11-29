@@ -1,0 +1,43 @@
+name: CBB Totals v4 robustness audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cbb_totals_v4_robustness.py'
+      - 'test_cbb_totals_v4_robustness.py'
+      - '.github/workflows/cbb-totals-v4-robustness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cbb-totals-v4-robustness
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy==2.4.1'
+      - run: python -m unittest -v test_cbb_totals_v4_robustness test_cbb_situational_challenger_backtest
+  audit:
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy==2.4.1' 'timezonefinder==8.2.2'
+      - name: Audit frozen totals configurations privately
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+        run: python cbb_totals_v4_robustness.py
