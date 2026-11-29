@@ -1,0 +1,58 @@
+name: CBB bulk historical schedules
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cbb_historical_bulk.py'
+      - 'test_cbb_historical_bulk.py'
+      - 'cbb_historical_schedule.py'
+      - '.github/workflows/cbb-historical-bulk.yml'
+  workflow_dispatch:
+    inputs:
+      season:
+        description: Season ending year or all four seasons
+        type: choice
+        options: ['all','2023','2024','2025','2026']
+        default: 'all'
+      max_requests:
+        description: Maximum new CBBD requests (0-60; 0 = audit only)
+        type: string
+        default: '60'
+permissions:
+  contents: read
+concurrency:
+  group: cbb-historical-schedule-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_cbb_historical_bulk test_cbb_historical_schedule test_cbb_situational_features
+  collect:
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Collect or resume private historical schedules
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+          SEASON: ${{ inputs.season }}
+          MAX_REQUESTS: ${{ inputs.max_requests }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python cbb_historical_bulk.py --season "$SEASON" --max-requests "$MAX_REQUESTS" | tee -a "$GITHUB_STEP_SUMMARY"
