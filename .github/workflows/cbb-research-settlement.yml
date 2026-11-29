@@ -1,0 +1,59 @@
+name: CBB private research settlement
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cbb_research_settlement.py'
+      - 'cbb_private_export.py'
+      - 'test_cbb_research_settlement.py'
+      - '.github/workflows/cbb-research-settlement.yml'
+  schedule:
+    - cron: '45 5 * * *'
+      timezone: 'America/Los_Angeles'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Optional prior Pacific date (YYYY-MM-DD) for backfill'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: cbb-research-settlement-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: false
+jobs:
+  offline-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_cbb_research_settlement test_cbb_private_export test_cbb_research
+  settle:
+    needs: offline-tests
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Settle private research games (no live scan)
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+          BACKFILL_DATE: ${{ inputs.date }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "$BACKFILL_DATE" ]; then
+            python cbb_research_settlement.py --date "$BACKFILL_DATE" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            python cbb_research_settlement.py | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
