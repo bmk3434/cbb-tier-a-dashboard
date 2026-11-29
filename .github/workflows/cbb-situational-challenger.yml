@@ -1,0 +1,43 @@
+name: CBB situational challenger backtest
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cbb_situational_challenger_backtest.py'
+      - 'test_cbb_situational_challenger_backtest.py'
+      - '.github/workflows/cbb-situational-challenger.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cbb-situational-challenger
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy==2.4.1'
+      - run: python -m unittest -v test_cbb_situational_challenger_backtest test_cbb_elevation_audit test_cbb_travel_audit test_cbb_fatigue_alignment
+  audit:
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy==2.4.1' 'timezonefinder==8.2.2'
+      - name: Run private retrospective challenger comparisons
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+        run: python cbb_situational_challenger_backtest.py
