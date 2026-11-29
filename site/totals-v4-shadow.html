@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBB Totals v4 · Paper research</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1420;--card:#152033;--ink:#edf3ff;--muted:#a6b5ca;--line:#34435b;--blue:#8ebcff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:32px 20px}a{color:var(--blue)}h1{font-size:clamp(26px,4vw,38px);margin:16px 0 4px}h2{font-size:19px;margin-top:30px}p{color:var(--muted)}.table{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}th,td{padding:13px 15px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--muted);text-transform:uppercase}tr:last-child td{border-bottom:0}.status{padding:12px 16px;border:1px solid var(--line);border-radius:10px;color:var(--muted)}.note{font-size:13px}.badge{font-size:12px;border:1px solid var(--line);padding:4px 10px;border-radius:20px}
+</style></head>
+<body><main><nav><a href="research.html">← Research Lab</a> · <a href="index.html">Plays &amp; Records</a></nav>
+<h1>Totals v4 prospective shadow</h1><span class="badge">Paper only · research</span>
+<p>Frozen situational weights from the 2023–25 development period. No additional wagers, no live picks, no change to official model records.</p>
+<div class="status" id="status" role="status">Awaiting the first successful prospective shadow run.</div>
+<h2>Season records</h2><div class="table"><table><thead><tr><th>Configuration</th><th>Entries</th><th>Official W–L–P</th><th>Profit (u)</th><th>ROI</th><th>Regulation W–L–P</th><th>Pending</th><th>Review / cancelled</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Flat 1u risk per entry at assumed -110. The 3+ group overlaps the combined group; do not add these records together. Matched Totals v1 tracks only games where situational features were available, not the main dashboard's entire Totals v1 record. First eligible entry per game and configuration is frozen.</p>
+<h2>Latest scan coverage</h2><div id="coverage" class="status">No coverage report yet.</div>
+<p class="note">A missing schedule, geographic match, stale line, conflicting venue, or unresolved earlier game blocks shadow entry. City coordinates and elevations are proxies, not verified arena elevations or actual travel. The 14-day schedule window is a bounded proxy for prior games; longer gaps are not filled with guesses. No retrospective entries. Results may appear on the next normal dashboard deployment; verify the update timestamp.</p>
+<script>
+const names={v1_matched:"Totals v1 · matched control",v4_combined:"Totals v4 · all qualified",v4_edge3:"Totals v4 · 3+ edge subset",v4_altitude:"Totals v4 · elevation only"};
+function record(r){return r.wins+"–"+r.losses+"–"+r.pushes}
+function cell(tr,t){const td=document.createElement("td");td.textContent=t;tr.append(td)}
+async function load(){try{const res=await fetch("data/totals-v4-shadow.json",{cache:"no-store"});if(!res.ok)throw Error("not ready");const j=await res.json();const stamp=new Date(j.updated_utc);const age=(Date.now()-stamp.getTime())/3600000;
+document.getElementById("status").textContent=(age>30?"Stale — ":"")+"Last successful shadow update: "+stamp.toLocaleString()+" · started "+new Date(j.started_utc).toLocaleDateString();
+const body=document.getElementById("rows");body.replaceChildren();
+for(const [k,label] of Object.entries(names)){const m=j.models[k];const tr=document.createElement("tr");[label,m.entries,record(m.official),m.official.profit.toFixed(2),m.official.roi===null?"—":(100*m.official.roi).toFixed(2)+"%",record(m.regulation),m.pending+(m.stale_pending?" ("+m.stale_pending+" overdue)":""),m.review+" / "+m.cancelled].forEach(t=>cell(tr,t));body.append(tr)}
+const s=j.last_scan;document.getElementById("coverage").textContent=s.day+" · "+s.scored_rows+" scored rows · "+Object.entries(s.coverage).map(([k,v])=>k.replaceAll("_"," ")+": "+v).join(" · ");
+}catch(e){document.getElementById("status").textContent="No published shadow data yet. This is not a zero-play result; check the next successful shadow workflow."}}
+load();setInterval(load,300000);
+</script></main></body></html>
