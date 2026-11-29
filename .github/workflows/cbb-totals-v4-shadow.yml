@@ -1,0 +1,69 @@
+name: CBB Totals v4 paper shadow
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cbb_totals_v4_shadow.py'
+      - 'test_cbb_totals_v4_shadow.py'
+      - '.github/workflows/cbb-totals-v4-shadow.yml'
+      - 'site/totals-v4-shadow.html'
+  workflow_run:
+    workflows: ['Update CBB Tier A dashboard']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: cbb-v4-shadow-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy==2.4.1'
+      - run: python -m unittest -v test_cbb_totals_v4_shadow test_cbb_situational_challenger_backtest
+  shadow:
+    needs: tests
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy==2.4.1' 'timezonefinder==8.2.2'
+      - name: Record paper-only entries from private pre-tip snapshot
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
+          SOURCE_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: python cbb_totals_v4_shadow.py
+      - name: Commit aggregate research-only dashboard data
+        shell: bash
+        run: |
+          set -euo pipefail
+          f=site/data/totals-v4-shadow.json
+          if [ ! -f "$f" ] || git diff --quiet -- "$f" && git ls-files --error-unmatch "$f" >/dev/null 2>&1; then exit 0; fi
+          git config user.name cbb-shadow-bot
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$f"
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update aggregate Totals v4 paper research record'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
