@@ -769,6 +769,7 @@ def main() -> int:
     parser.add_argument("--no-snapshots", action="store_true", help="Do not append this run to output/line_snapshots.csv.")
     parser.add_argument("--research-db", help="Opt-in local SQLite path (not public GitHub storage).")
     parser.add_argument("--pregame-archive-cache", help="Opt-in local cache directory for exact-date KenPom archives; odds and FanMatch always fetched live.")
+    parser.add_argument("--market-history", action="store_true", help="Capture private research-only multi-book observations from the existing lines response.")
     args = parser.parse_args()
 
     target_date = datetime.now(LOCAL_TZ).date() if not args.date else date.fromisoformat(args.date)
@@ -829,6 +830,17 @@ def main() -> int:
     )
     if not isinstance(today_lines, list):
         raise RuntimeError("Unexpected CBBD lines response.")
+
+    if args.market_history:
+        market_path = OUTPUT_DIR / f"market_{target_date.isoformat()}.csv"
+        try:
+            market_path.unlink(missing_ok=True)
+            from cbb_market_history import capture
+            stats = capture(market_path, today_lines, target_date.isoformat(), datetime.now(timezone.utc))
+            print(f"MARKET_CAPTURE={stats}")
+        except Exception:
+            market_path.unlink(missing_ok=True)
+            print("MARKET_CAPTURE=FAILED; frozen scan continues.")
 
     fanmatch = kenpom_get("fanmatch", {"d": target_date.isoformat()}, kenpom_key)
     if fanmatch is None:

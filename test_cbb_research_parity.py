@@ -76,12 +76,15 @@ class ScannerParityTests(unittest.TestCase):
                      patch("sys.argv", ["scanner", "--date", "2026-11-28", "--no-snapshots", *extra]), \
                      redirect_stdout(io.StringIO()):
                     self.assertEqual(scanner.main(), 0)
-                return {p.name: p.read_bytes() for p in out.glob("*.csv")}
+                return {p.name: p.read_bytes() for p in out.glob("*.csv") if not p.name.startswith("market_")}
 
             legacy = run("legacy", [])
             options = ["--research-db", str(db), "--pregame-archive-cache", str(cache)]
             cold = run("cold", options)
-            warm = run("warm", options)
+            warm = run("warm", options + ["--market-history"])
+            self.assertTrue((root/"warm"/"market_2026-11-28.csv").exists())
+            from cbb_market_history import validate
+            self.assertEqual(len(validate((root/"warm"/"market_2026-11-28.csv").read_bytes(), "2026-11-28")), 2)
             self.assertEqual(legacy, cold)
             self.assertEqual(legacy, warm)
             self.assertEqual(api_calls, {"archive": 2, "fanmatch": 3, "lines": 3})
