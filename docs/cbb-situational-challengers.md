@@ -1,0 +1,22 @@
+# Situational challengers: ATS v5 and Totals v4 (research design)
+
+ATS v4 and Totals v1 remain frozen production models. Existing Totals v2/v3 remain shadow-only. ATS v5 and Totals v4 are proposed challenger names, not trained or deployed models yet. First stage is a shared offline situational feature builder; no scanner or live ledger changes, provider requests, notifications or wagers.
+
+## Input contract
+
+`python cbb_situational_features.py --history <private-history.csv> --targets <private-targets.csv> --output <private-features.csv>`.
+
+Both CSVs require `game_id,start_utc,home_team_id,away_team_id` (stable provider IDs and offset-aware timestamps). History additionally requires `status,final_observed_utc` to count a verified final, optional `went_overtime` (true/false only if verified), and optional `venue_verified,venue_type,latitude,longitude,timezone,elevation_ft`. Target rows require `observed_utc` strictly before tip and the same optional verified venue fields. Venue type `home` means true home-court game and `neutral` means neutral court; uncertain or semi-home sites remain unverified. `final_observed_utc` must be an actual verified result observation timestamp, not the time the game was scheduled to end, or a retrospective fabricated timestamp. An old archive without availability timestamps cannot establish prospective feature parity; a separate documented conservative historical availability policy would be required. Use complete team schedule coverage including non-D1 games and cancellations, validate season/window coverage and distinguish absent records from zero workload before training. Current private result files cover model-scored games, not complete schedules. Counts describe verified prior games observed by cutoff, not guaranteed full schedule counts; do not use them for training until coverage is validated. Unresolved earlier starts conservatively suppress affected workload/rest features; missing venue is blank, not zero.
+
+## Variables and interpretation
+
+Rest is tip-to-tip hours, not measured hours of sleep or actual recovery time; calendar-day rest uses Pacific dates. Prior 3/5/7-day workload windows end at target tip, but only final games available before observation can count. Back-to-back and three-in-five flags use those conventions. Previous OT requires verified overtime. Prior road streak excludes neutral games. Travel is great-circle distance between the last verified venue and target venue, not actual itinerary, and timezone offset and prior-venue local tip hour are body-clock proxies. Elevation change is optional. No target outcomes enter features. All feature values remain research-only until historical identity, coverage, venue and cutoff checks pass.
+
+## Validation and planned model architecture
+
+1. Source complete historical schedules and official results; establish point-in-time availability policy and verify venue identity/coordinates/time zones before travel features are used. Reuse existing private results where possible but do not treat them as complete team schedules. Start with rest/workload-only ablation, then travel/timezone and verified OT. No additional API subscription required to develop the code; data acquisition may require bounded calls or separate licensed historical extracts.
+2. Build aligned historical baseline predictions with the original frozen model inputs at each historical pre-tip cutoff. Train a regularized situational residual adjustment separately for ATS v5 and Totals v4 using training-period data only. Do not train on in-sample baseline residuals unless baseline was independently trained on an earlier period; use chronological out-of-fold residuals otherwise. Keep market-line, price, venue and target identities aligned. Do not tune on the final holdout.
+3. Compare frozen baselines and challengers on identical games using chronological walk-forward and untouched holdout splits. Report coverage, MAE/RMSE, ATS/total direction and calibration, and price-aware hypothetical results with uncertainty and sensitivity. Check performance by season, short rest, neutral venue, and missingness. Require evidence of incremental predictive value, not just an improved in-sample ROI.
+4. Freeze model/spec and shadow prospectively without changing live qualification, notifications, paper records or wager sizing. Promotion requires separate review and explicit user decision.
+
+This PR implements feature scaffolding and offline tests only. Historical extraction, training, calibration and live shadow integration are pending.
