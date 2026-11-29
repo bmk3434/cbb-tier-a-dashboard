@@ -1,0 +1,41 @@
+name: CBB historical elevation proxy audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cbb_elevation_audit.py'
+      - 'test_cbb_elevation_audit.py'
+      - '.github/workflows/cbb-elevation-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cbb-elevation-audit
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_cbb_elevation_audit test_cbb_travel_audit test_cbb_fatigue_alignment
+  audit:
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Audit historical elevation proxies
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+        run: python cbb_elevation_audit.py
