@@ -1,6 +1,7 @@
 """Audit real scanner API usage; offline replay never calls providers or publishes."""
 import base64
 import copy
+import csv
 import hashlib
 import io
 import json
@@ -133,15 +134,20 @@ def run(scanner,args):
         ratings=(date.fromisoformat(day)-timedelta(days=1)).isoformat()
         report=dict(game_date=day,ratings_date=ratings,recorded_utc=datetime.now(timezone.utc).isoformat(),
                     scanner_ms=elapsed,api=dict(counts),parity=None,
-                    archive_sha256=None,archive_rows=0)
+                    archive_sha256=None,archive_rows=0,scored_rows=0)
         archive=calls.get(("archive",ratings))
         if status==0 and archive and (original/("all_scored_"+day+".csv")).is_file():
             report.update(archive_sha256=digest(archive),archive_rows=len(archive))
-            try:
-                report.update(replay(scanner,original,history,clock,calls,ratings,args))
-            except Exception:
-                report["parity"]=False
-                report["replay_status"]="failed"
+            with (original/("all_scored_"+day+".csv")).open(newline="",encoding="utf-8") as f:
+                report["scored_rows"]=sum(1 for _ in csv.DictReader(f))
+            if report["scored_rows"]:
+                try:
+                    report.update(replay(scanner,original,history,clock,calls,ratings,args))
+                except Exception:
+                    report["parity"]=False
+                    report["replay_status"]="failed"
+            else:
+                report["replay_status"]="no_scored_games"
         else:
             report["replay_status"]="not_applicable"
         audit_path.write_text(json.dumps(report,sort_keys=True,allow_nan=False),encoding="utf-8")
@@ -160,7 +166,7 @@ def export(token,day,run_id,attempt,data):
         raise ValueError("invalid audit")
     # Allowlisted metadata only; no raw payloads.
     allowed={"game_date","ratings_date","recorded_utc","scanner_ms","api","parity",
-             "archive_sha256","archive_rows","compared_files","warm_cache_read_ms",
+             "archive_sha256","archive_rows","scored_rows","compared_files","warm_cache_read_ms",
              "offline_replay_ms","simulated_archive_requests_avoided","replay_status"}
     if set(report)-allowed:
         raise ValueError("unexpected report fields")
