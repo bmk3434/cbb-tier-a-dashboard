@@ -2,10 +2,10 @@ import base64
 import csv
 import io
 import unittest
-from datetime import date
+from datetime import datetime, timedelta
 from unittest.mock import patch
 from cbb_research_settlement import (
-    score_row, merge_day, settle_day, expected_games, fetch_games, csv_bytes, main
+    score_row, merge_day, settle_day, expected_games, fetch_games, csv_bytes, main, PT
 )
 
 DAY = "2026-11-28"
@@ -72,7 +72,7 @@ class SettlementTests(unittest.TestCase):
             self.assertEqual(req.call_args.args[3]["sha"],"old")
 
     def test_refuse_public_destination(self):
-        with patch.dict("os.environ",{"CBB_RESEARCH_TOKEN":"test","CBBD_API_KEY":"test"}), patch("sys.argv",["settlement","--date","2026-11-27"]), patch("cbb_research_settlement.request",return_value={"full_name":"bmk3434/cbb-research-data","private":False,"default_branch":"main"}), patch("cbb_research_settlement.fetch_games") as fetch:
+        with patch.dict("os.environ",{"CBB_RESEARCH_TOKEN":"test","CBBD_API_KEY":"test"}), patch("sys.argv",["settlement","--date",(datetime.now(PT).date()-timedelta(days=1)).isoformat()]), patch("cbb_research_settlement.request",return_value={"full_name":"bmk3434/cbb-research-data","private":False,"default_branch":"main"}), patch("cbb_research_settlement.fetch_games") as fetch:
             self.assertEqual(main(),1)
             fetch.assert_not_called()
 
