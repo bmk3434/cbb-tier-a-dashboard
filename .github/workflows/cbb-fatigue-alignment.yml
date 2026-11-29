@@ -1,0 +1,41 @@
+name: CBB fatigue market alignment
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cbb_fatigue_alignment.py'
+      - 'test_cbb_fatigue_alignment.py'
+      - '.github/workflows/cbb-fatigue-alignment.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cbb-fatigue-alignment
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_cbb_fatigue_alignment test_cbb_historical_bulk
+  audit:
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Align archived markets and fatigue features privately
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+        run: python cbb_fatigue_alignment.py
