@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "last_updated_pt": "2026-11-29T19:00:06-08:00",
+  "last_updated_pt": "2026-11-30T00:19:46-08:00",
   "status": "OK",
   "plays": {
     "374584": {
@@ -4326,6 +4326,21 @@
       "new_totals_v3_shadow_candidates": 0,
       "newly_settled_totals_v3_shadow": 0,
       "new_regulation_audits": 0
+    },
+    {
+      "timestamp_pt": "2026-11-30T00:19:46-08:00",
+      "date": "2026-11-30",
+      "new_candidates": 0,
+      "near_miss_ats": 0,
+      "near_miss_totals": 1,
+      "newly_settled": 0,
+      "new_totals_candidates": 0,
+      "newly_settled_totals": 0,
+      "new_totals_v2_shadow_candidates": 0,
+      "newly_settled_totals_v2_shadow": 0,
+      "new_totals_v3_shadow_candidates": 0,
+      "newly_settled_totals_v3_shadow": 0,
+      "new_regulation_audits": 1
     }
   ],
   "summary": {
@@ -20273,14 +20288,14 @@
       "away_score": 61,
       "actual_total": 139,
       "total_margin_selected_side": 4.5,
-      "regulation_home_score": null,
-      "regulation_away_score": null,
-      "regulation_total": null,
-      "regulation_result": null,
-      "regulation_profit_units": null,
-      "went_overtime": null,
-      "ot_assisted_win": null,
-      "regulation_audited_at_pt": null,
+      "regulation_home_score": 78,
+      "regulation_away_score": 61,
+      "regulation_total": 139,
+      "regulation_result": "W",
+      "regulation_profit_units": 0.909091,
+      "went_overtime": false,
+      "ot_assisted_win": false,
+      "regulation_audited_at_pt": "2026-11-30T00:19:46-08:00",
       "settled_at_pt": "2026-11-29T16:37:10-08:00",
       "closing_proxy_total": 133.5,
       "clv_proxy_points": -1.0,
@@ -20405,28 +20420,52 @@
     "win_pct": 0.5714285714285714,
     "profit_units": 7.0,
     "roi": 0.09090914285714284,
-    "regulation_wins": 41,
+    "regulation_wins": 42,
     "regulation_losses": 35,
     "regulation_pushes": 0,
-    "regulation_win_pct": 0.5394736842105263,
-    "regulation_roi": 0.02990435526315789,
+    "regulation_win_pct": 0.5454545454545454,
+    "regulation_roi": 0.04132236363636363,
     "overtime_games": 3,
     "ot_assisted_wins": 2,
     "avg_clv_proxy": -0.05194805194805195,
-    "today_candidates": 3,
-    "today_trackable": 3
+    "today_candidates": 0,
+    "today_trackable": 0
   },
   "line_shopping_watchlist": {
-    "scan_date": "2026-11-29",
+    "scan_date": "2026-11-30",
     "status": "OK",
-    "scanner_timestamp_pt": null,
+    "scanner_timestamp_pt": "2026-11-30T00:19:45-08:00",
     "near_miss_ats": [],
-    "near_miss_totals": [],
+    "near_miss_totals": [
+      {
+        "game_id": "375475",
+        "game_date": "2026-11-30",
+        "start_utc": "2026-12-01T01:00:00.000Z",
+        "away_team": "Chicago State",
+        "home_team": "Evansville",
+        "neutral_site": false,
+        "kp_location": "Home",
+        "venue_verified": true,
+        "provider": "Draft Kings",
+        "snapshot_pt": "2026-11-30T00:19:45-08:00",
+        "actual_price_verified": false,
+        "watch_only": true,
+        "rescore_required": true,
+        "model": "Totals v1",
+        "side": "Under",
+        "scanner_line": 132.5,
+        "frozen_edge": 1.159,
+        "half_point_better_example": 133.0,
+        "one_point_better_example": 133.5,
+        "qc_status": "OK_TOTAL",
+        "edge_gap_pts": 0.841
+      }
+    ],
     "qualified_line_shop_totals": [],
     "disclaimer": "WATCH ONLY. Indicative better lines, not playable-to prices. A real offered line requires fresh source/price, a frozen-model rescore, and independent QC. No automatic HIGH/MEDIUM promotion.",
     "counts": {
       "near_miss_ats": 0,
-      "near_miss_totals": 0,
+      "near_miss_totals": 1,
       "qualified_line_shop_totals": 0
     }
   }
