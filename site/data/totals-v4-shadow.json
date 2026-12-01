@@ -1,21 +1,21 @@
 {
   "version": "situational-v4-frozen-2026-11-29",
   "started_utc": "2026-11-29T09:16:42.382121+00:00",
-  "updated_utc": "2026-11-30T16:03:40.289415+00:00",
+  "updated_utc": "2026-12-01T08:23:03.850062+00:00",
   "last_scan": {
-    "day": "2026-11-30",
-    "source_run": "46380661402",
+    "day": "2026-12-01",
+    "source_run": "46585565827",
     "source_attempt": "2",
-    "scored_rows": 10,
+    "scored_rows": 50,
     "coverage": {
-      "missing_situational_data": 4,
-      "eligible": 6
+      "eligible": 32,
+      "missing_situational_data": 18
     },
-    "schedule_request_used": false
+    "schedule_request_used": true
   },
   "models": {
     "v1_matched": {
-      "entries": 0,
+      "entries": 1,
       "official": {
         "wins": 0,
         "losses": 0,
@@ -30,13 +30,13 @@
         "profit": 0.0,
         "roi": null
       },
-      "pending": 0,
+      "pending": 1,
       "review": 0,
       "cancelled": 0,
       "stale_pending": 0
     },
     "v4_combined": {
-      "entries": 0,
+      "entries": 2,
       "official": {
         "wins": 0,
         "losses": 0,
@@ -51,7 +51,7 @@
         "profit": 0.0,
         "roi": null
       },
-      "pending": 0,
+      "pending": 2,
       "review": 0,
       "cancelled": 0,
       "stale_pending": 0
@@ -78,7 +78,7 @@
       "stale_pending": 0
     },
     "v4_altitude": {
-      "entries": 1,
+      "entries": 3,
       "official": {
         "wins": 0,
         "losses": 1,
@@ -93,7 +93,7 @@
         "profit": -1.0,
         "roi": -1.0
       },
-      "pending": 0,
+      "pending": 2,
       "review": 0,
       "cancelled": 0,
       "stale_pending": 0
