@@ -1,0 +1,144 @@
+name: CBB evening final-score settlement
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cbb_evening_settlement.py'
+      - 'test_cbb_evening_settlement.py'
+      - '.github/workflows/cbb-evening-settlement.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '30 19,21,23 * * *'
+      timezone: 'America/Los_Angeles'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'cbb-tier-a-dashboard' }}
+  cancel-in-progress: false
+jobs:
+  offline-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy==2.4.1'
+      - run: python -m unittest -v test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow
+  settle:
+    needs: offline-tests
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy==2.4.1'
+      - name: Settle all ledgers from explicit finals
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python cbb_evening_settlement.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit results without rescanning
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/state.json site/data/state.json
+          if [ -f site/data/totals-v4-shadow.json ]; then git add site/data/totals-v4-shadow.json; fi
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name cbb-settlement-bot
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Settle CBB paper records from verified finals"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 2
+          done
+          exit 1
+
+  deploy:
+    name: Publish saved dashboard (safe to retry alone)
+    needs: settle
+    if: needs.settle.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy_first.outputs.page_url || steps.deploy_second.outputs.page_url || steps.deploy_final.outputs.page_url }}
+    steps:
+      # A deployment-only rerun publishes current committed data, never rescans
+      # or rolls the live site back to the original run's older snapshot.
+      - name: Checkout current saved dashboard
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload dashboard site
+        id: upload
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+          # Reruns cannot leave two identically named artifacts in one run.
+          name: github-pages-${{ github.run_attempt }}
+
+      - name: Wait for uploaded artifact to be visible
+        uses: actions/github-script@v7
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+          PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        with:
+          script: |
+            const wait = require('./.github/scripts/wait-pages-artifact.cjs');
+            await wait({ github, context, core });
+
+      - name: Deploy dashboard
+        id: deploy_first
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Wait before second publishing attempt
+        if: steps.deploy_first.outcome == 'failure'
+        run: sleep 15
+
+      - name: Retry dashboard publishing
+        id: deploy_second
+        if: steps.deploy_first.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Wait before final publishing attempt
+        if: steps.deploy_second.outcome == 'failure'
+        run: sleep 30
+
+      - name: Final dashboard publishing attempt
+        id: deploy_final
+        if: steps.deploy_second.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
