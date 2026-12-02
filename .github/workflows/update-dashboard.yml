@@ -26,6 +26,11 @@ on:
       timezone: 'America/Los_Angeles'
     - cron: '0 14 * * *'
       timezone: 'America/Los_Angeles'
+    # Expanded intraday coverage trial (approved Dec 2, 2026).
+    - cron: '0 9,17 * * *'
+      timezone: 'America/Los_Angeles'
+    - cron: '30 15,18 * * *'
+      timezone: 'America/Los_Angeles'
     # 2026-27 opening-week exception: the season begins with unusually early/overnight games.
     - cron: '17 5 1 11 *'
       timezone: 'America/Los_Angeles'
