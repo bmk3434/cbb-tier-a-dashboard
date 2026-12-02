@@ -1,57 +1,57 @@
 {
   "version": "situational-v4-frozen-2026-11-29",
   "started_utc": "2026-11-29T09:16:42.382121+00:00",
-  "updated_utc": "2026-12-01T16:06:37.550194+00:00",
+  "updated_utc": "2026-12-02T08:18:48.452424+00:00",
   "last_scan": {
-    "day": "2026-12-01",
-    "source_run": "46624757089",
+    "day": "2026-12-02",
+    "source_run": "46818936137",
     "source_attempt": "2",
-    "scored_rows": 50,
+    "scored_rows": 63,
     "coverage": {
-      "missing_situational_data": 18,
-      "eligible": 32
+      "missing_situational_data": 11,
+      "eligible": 52
     },
-    "schedule_request_used": false
+    "schedule_request_used": true
   },
   "models": {
     "v1_matched": {
       "entries": 1,
       "official": {
-        "wins": 0,
+        "wins": 1,
         "losses": 0,
         "pushes": 0,
-        "profit": 0.0,
-        "roi": null
+        "profit": 0.9091,
+        "roi": 0.9090909090909091
       },
       "regulation": {
-        "wins": 0,
+        "wins": 1,
         "losses": 0,
         "pushes": 0,
-        "profit": 0.0,
-        "roi": null
+        "profit": 0.9091,
+        "roi": 0.9090909090909091
       },
-      "pending": 1,
+      "pending": 0,
       "review": 0,
       "cancelled": 0,
       "stale_pending": 0
     },
     "v4_combined": {
-      "entries": 2,
+      "entries": 3,
       "official": {
-        "wins": 0,
+        "wins": 2,
         "losses": 0,
         "pushes": 0,
-        "profit": 0.0,
-        "roi": null
+        "profit": 1.8182,
+        "roi": 0.9090909090909091
       },
       "regulation": {
-        "wins": 0,
+        "wins": 2,
         "losses": 0,
         "pushes": 0,
-        "profit": 0.0,
-        "roi": null
+        "profit": 1.8182,
+        "roi": 0.9090909090909091
       },
-      "pending": 2,
+      "pending": 1,
       "review": 0,
       "cancelled": 0,
       "stale_pending": 0
@@ -78,22 +78,22 @@
       "stale_pending": 0
     },
     "v4_altitude": {
-      "entries": 3,
+      "entries": 4,
       "official": {
-        "wins": 0,
+        "wins": 2,
         "losses": 1,
         "pushes": 0,
-        "profit": -1.0,
-        "roi": -1.0
+        "profit": 0.8182,
+        "roi": 0.2727272727272727
       },
       "regulation": {
-        "wins": 0,
+        "wins": 2,
         "losses": 1,
         "pushes": 0,
-        "profit": -1.0,
-        "roi": -1.0
+        "profit": 0.8182,
+        "roi": 0.2727272727272727
       },
-      "pending": 2,
+      "pending": 1,
       "review": 0,
       "cancelled": 0,
       "stale_pending": 0
