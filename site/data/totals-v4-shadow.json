@@ -1,17 +1,17 @@
 {
   "version": "situational-v4-frozen-2026-11-29",
   "started_utc": "2026-11-29T09:16:42.382121+00:00",
-  "updated_utc": "2026-12-03T05:28:32.790865+00:00",
+  "updated_utc": "2026-12-03T08:20:30.889374+00:00",
   "last_scan": {
-    "coverage": {
-      "eligible": 19,
-      "missing_situational_data": 5
-    },
-    "day": "2026-12-02",
-    "schedule_request_used": false,
+    "day": "2026-12-03",
+    "source_run": "47000123078",
+    "source_attempt": "2",
     "scored_rows": 24,
-    "source_attempt": "1",
-    "source_run": "47000123078"
+    "coverage": {
+      "eligible": 21,
+      "missing_situational_data": 3
+    },
+    "schedule_request_used": true
   },
   "models": {
     "v1_matched": {
@@ -36,7 +36,7 @@
       "stale_pending": 0
     },
     "v4_combined": {
-      "entries": 3,
+      "entries": 4,
       "official": {
         "wins": 3,
         "losses": 0,
@@ -51,7 +51,7 @@
         "profit": 2.7273,
         "roi": 0.9090909090909091
       },
-      "pending": 0,
+      "pending": 1,
       "review": 0,
       "cancelled": 0,
       "stale_pending": 0
@@ -78,7 +78,7 @@
       "stale_pending": 0
     },
     "v4_altitude": {
-      "entries": 4,
+      "entries": 5,
       "official": {
         "wins": 3,
         "losses": 1,
@@ -93,12 +93,11 @@
         "profit": 1.7273,
         "roi": 0.43181818181818177
       },
-      "pending": 0,
+      "pending": 1,
       "review": 0,
       "cancelled": 0,
       "stale_pending": 0
     }
   },
-  "notes": "Paper only. First eligible pre-tip entry per game and configuration, no wagers. 3+ is an overlapping subset; never combine records. Matched v1 includes only games with complete features. Flat one unit risk at assumed -110. City elevation/travel proxies, no actual itinerary. Missing features excluded.",
-  "last_settlement_utc": "2026-12-03T05:28:32.790865+00:00"
+  "notes": "Paper only. First eligible pre-tip entry per game and configuration, no wagers. 3+ is an overlapping subset; never combine records. Matched v1 includes only games with complete features. Flat one unit risk at assumed -110. City elevation/travel proxies, no actual itinerary. Missing features excluded."
 }
