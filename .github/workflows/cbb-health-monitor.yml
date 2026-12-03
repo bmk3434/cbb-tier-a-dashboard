@@ -1,0 +1,21 @@
+name: CBB Health Monitor checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'site/health.html'
+      - 'site/health.js'
+      - 'site/index.html'
+      - 'site/research.html'
+      - '.github/scripts/test-health-monitor.cjs'
+      - '.github/workflows/cbb-health-monitor.yml'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: node --test .github/scripts/test-health-monitor.cjs
