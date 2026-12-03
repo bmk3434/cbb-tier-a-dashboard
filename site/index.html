@@ -88,14 +88,14 @@ tbody tr:last-child td{border-bottom:0}
  </div>
 </section>
 <section id="tier-sizing-summary" aria-labelledby="tier-heading">
- <div class="sectionhead"><h2 id="tier-heading">Confidence-weighted test summary</h2><span class="caption">Hypothetical -110 lines · separate from flat-unit model tracking</span></div>
+ <div class="sectionhead"><h2 id="tier-heading">Flat 1u-to-win test summary</h2><span class="caption">Hypothetical -110 lines · separate from flat-unit model tracking</span></div>
  <div class="cards">
   <article class="card"><div class="card-label">CBB · Combined</div><div class="metric" id="tier-combined">—</div><div class="helper" id="tier-combined-info">—</div><div class="mini"><span>Return on risk</span><strong id="tier-combined-roi">—</strong></div></article>
   <article class="card"><div class="card-label">CBB · ATS v4</div><div class="metric" id="tier-ats">—</div><div class="helper" id="tier-ats-info">—</div><div class="mini"><span>Return on risk</span><strong id="tier-ats-roi">—</strong></div></article>
   <article class="card"><div class="card-label">CBB · Totals v1</div><div class="metric" id="tier-totals">—</div><div class="helper" id="tier-totals-info">—</div><div class="mini"><span>Return on risk</span><strong id="tier-totals-roi">—</strong></div></article>
-  <article class="card"><div class="card-label">Fixed target stake</div><div class="metric metric-sm">1 / .50 / .25u</div><div class="helper">High · Medium · Low</div><div class="mini"><span>1.00u to win</span><strong>$100</strong></div></article>
+  <article class="card"><div class="card-label">Fixed target stake</div><div class="metric metric-sm">1.00u to win</div><div class="helper">All confidence levels</div><div class="mini"><span>1.00u to win</span><strong>$100</strong></div></article>
  </div>
- <p class="note">Simulated historical outcomes at assumed -110, graded using each model's original entry edge. HIGH = 1u, MEDIUM = .5u, LOW = .25u to win; losing wagers cost 1.1× the target. Actual wager records and prices are not included, so these are NOT verified cash results. Original flat-risk model record above remains unchanged. Totals v2/v3 are excluded.</p>
+ <p class="note">Simulated historical outcomes at assumed -110, graded using each model's original entry edge. All confidence levels target 1u to win; losses cost 1.10u at assumed -110. Actual wager records and prices are not included, so these are NOT verified cash results. Original flat-risk model record above remains unchanged. Totals v2/v3 are excluded.</p>
 </section>
 <section id="qualified-plays" aria-labelledby="qualified-title">
  <div class="sectionhead"><h2 id="qualified-title">Current qualified plays</h2><span class="caption" id="play-count">Awaiting data</span></div>
@@ -103,11 +103,11 @@ tbody tr:last-child td{border-bottom:0}
   <table><thead><tr><th>Date</th><th>Model</th><th>Matchup</th><th>Pick</th><th>Entry / latest</th><th>Latest edge</th><th>Confidence / test size</th><th>QC / freshness</th></tr></thead><tbody id="plays-rows"></tbody></table>
  </div>
  <div class="empty" id="plays-empty" hidden><strong>No qualified plays currently on the board</strong>Only recorded model entries appear here. Candidate reviews and all shadow forecasts are on the <a href="research.html">Research Lab</a>.</div>
- <p class="note"><strong>Test sizing (to-win basis, 1u = $100):</strong> HIGH TEST = 1.00u ($100 to win), MEDIUM TEST = 0.50u ($50 to win), LOW TEST = 0.25u ($25 to win). At an <em>illustrative</em> -110 price, risk would be $110 / $55 / $27.50 respectively; actual risk depends on verified sportsbook odds. Grades measure model-edge buffer above frozen qualification thresholds (ATS 1.75 points, Totals v1 2.00 points): LOW &lt; 0.50-point buffer, MEDIUM ≥ 0.50, HIGH ≥ 1.00. A QC failure, stale scan (&gt; 3 hours), or started game makes the play <strong>HOLD</strong> regardless of grade. Grades are not calibrated win probabilities. “Qualified” means a model entry, not a confirmed wager; NBA is paper only. Records and ROI retain the original flat-risk-unit model accounting, independent of suggested real-money sizing.</p>
+ <p class="note"><strong>Test sizing (to-win basis, 1u = $100):</strong> HIGH, MEDIUM and LOW TEST all target 1.00u ($100 to win). At an <em>illustrative</em> -110 price, risk would be $110; actual risk depends on verified sportsbook odds. Grades measure model-edge buffer above frozen qualification thresholds (ATS 1.75 points, Totals v1 2.00 points): LOW &lt; 0.50-point buffer, MEDIUM ≥ 0.50, HIGH ≥ 1.00. A QC failure, stale scan (&gt; 3 hours), or started game makes the play <strong>HOLD</strong> regardless of grade. Grades are not calibrated win probabilities. “Qualified” means a model entry, not a confirmed wager; NBA is paper only. Records and ROI retain the original flat-risk-unit model accounting, independent of suggested real-money sizing.</p>
 </section>
 
 <section id="recent-results" aria-labelledby="results-title">
- <div class="sectionhead"><h2 id="results-title">Recent results</h2><span class="caption">Original flat-risk model P/L vs hypothetical confidence-weighted test P/L</span></div>
+ <div class="sectionhead"><h2 id="results-title">Recent results</h2><span class="caption">Original flat-risk model P/L vs hypothetical flat 1u-to-win test P/L</span></div>
  <div class="tablewrap" id="results-wrap" hidden>
   <table><thead><tr><th>Date</th><th>Model</th><th>Matchup</th><th>Pick</th><th>Result</th><th>Flat model P/L</th><th>Test grade / size</th><th>Test P/L at -110</th></tr></thead><tbody id="results-rows"></tbody></table>
  </div>
@@ -161,7 +161,7 @@ function entryTier(p){
  if(p.type==='CBB ATS'&&!p.venueVerified)return null;
  const x=Math.abs(edge)-minimum;
  const grade=x>=1?'HIGH TEST':x>=0.5?'MEDIUM TEST':'LOW TEST';
- return {grade,units:x>=1?1:x>=0.5?0.5:0.25};
+ return {grade,units:1};
 }
 function tierOutcome(p){
  const t=entryTier(p);
@@ -186,7 +186,7 @@ function testPlan(p){
  if(edge===null||Math.abs(edge)+1e-9<floor)return {label:'NOT QUALIFIED',units:0,canBet:false,reason:'Edge below frozen threshold'};
  const buffer=Math.abs(edge)-floor;
  const grade=buffer>=1?'HIGH TEST':buffer>=0.5?'MEDIUM TEST':'LOW TEST';
- const units=grade==='HIGH TEST'?1:grade==='MEDIUM TEST'?0.50:0.25;
+ const units=1;
  const qcOK=!!p.qcStatus&&p.qcStatus.startsWith('OK_')&&(p.type!=='CBB ATS'||p.venueVerified);
  const timestamp=p.latestSnapshot?new Date(p.latestSnapshot).getTime():NaN;
  const elapsed=(Date.now()-timestamp)/3600000;
