@@ -1778,11 +1778,11 @@
       "entry_line": 12.5,
       "entry_edge": 1.8755059673679753,
       "entry_provider": "Draft Kings",
-      "result": null,
-      "profit_units": null,
-      "home_score": null,
-      "away_score": null,
-      "settled_at_pt": null,
+      "result": "W",
+      "profit_units": 0.909091,
+      "home_score": 58,
+      "away_score": 65,
+      "settled_at_pt": "2026-12-02T21:28:32-08:00",
       "closing_proxy_line": 12.5,
       "clv_proxy_points": 0.0,
       "snapshots": [
@@ -1855,7 +1855,9 @@
       "latest_line": 12.5,
       "latest_provider": "Draft Kings",
       "latest_edge": 1.8755059673679753,
-      "latest_snapshot_pt": "2026-12-02T15:53:16-08:00"
+      "latest_snapshot_pt": "2026-12-02T15:53:16-08:00",
+      "settlement_source": "CBBD /games explicit final",
+      "ats_margin_selected_side": 19.5
     }
   },
   "runs": [
@@ -4644,13 +4646,13 @@
     "tracked_candidates": 21,
     "qc_excluded_entries": 1,
     "entered_plays": 16,
-    "completed_plays": 15,
-    "wins": 9,
+    "completed_plays": 16,
+    "wins": 10,
     "losses": 6,
     "pushes": 0,
-    "win_pct": 0.6,
-    "profit_units": 2.1818,
-    "roi": 0.1454546,
+    "win_pct": 0.625,
+    "profit_units": 3.0909,
+    "roi": 0.193181875,
     "avg_clv_proxy": 0.0625,
     "positive_clv_proxy_pct": 0.125,
     "today_candidates": 1,
@@ -10444,7 +10446,8 @@
       "latest_model_total": 138.55124498328826,
       "latest_edge": 2.051244983288246,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-12-01T08:05:03-08:00"
+      "latest_snapshot_pt": "2026-12-01T08:05:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     }
   },
   "totals_summary": {
@@ -10473,13 +10476,13 @@
   },
   "combined_summary": {
     "entered_plays": 77,
-    "completed_plays": 76,
-    "wins": 46,
+    "completed_plays": 77,
+    "wins": 47,
     "losses": 30,
     "pushes": 0,
-    "win_pct": 0.6052631578947368,
-    "profit_units": 11.8182,
-    "roi": 0.15550244736842103,
+    "win_pct": 0.6103896103896104,
+    "profit_units": 12.7273,
+    "roi": 0.16528931168831168,
     "avg_clv_proxy": -0.1038961038961039,
     "positive_clv_proxy_pct": 0.11688311688311688,
     "today_actionable": 1,
@@ -13554,7 +13557,8 @@
       "latest_model_total": 138.5184061102239,
       "latest_edge": 2.018406110223917,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-12-01T08:05:03-08:00"
+      "latest_snapshot_pt": "2026-12-01T08:05:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     }
   },
   "totals_v2_summary": {
@@ -20966,7 +20970,8 @@
       "latest_model_total": 139.03709532831334,
       "latest_edge": 2.537095328313356,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-12-01T08:05:03-08:00"
+      "latest_snapshot_pt": "2026-12-01T08:05:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372996": {
       "game_id": "372996",
@@ -21055,7 +21060,8 @@
       "latest_model_total": 150.94379848603103,
       "latest_edge": 2.4437984860310213,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-12-01T08:05:03-08:00"
+      "latest_snapshot_pt": "2026-12-01T08:05:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372990": {
       "game_id": "372990",
@@ -21144,7 +21150,8 @@
       "latest_model_total": 138.78285942146212,
       "latest_edge": 2.2828594214621303,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-12-01T08:05:03-08:00"
+      "latest_snapshot_pt": "2026-12-01T08:05:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     }
   },
   "totals_v3_summary": {
@@ -21300,5 +21307,18 @@
       "near_miss_totals": 3,
       "qualified_line_shop_totals": 0
     }
+  },
+  "last_settlement_pt": "2026-12-02T21:28:32-08:00",
+  "settlement_status": {
+    "source": "CBBD /games explicit final",
+    "counts": {
+      "plays_new": 1,
+      "verified_unchanged": 5
+    },
+    "window": [
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02"
+    ]
   }
 }
