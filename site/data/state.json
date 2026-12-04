@@ -21382,7 +21382,8 @@
       "latest_model_total": 150.9949200492468,
       "latest_edge": 2.4949200492467862,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-12-03T13:14:03-08:00"
+      "latest_snapshot_pt": "2026-12-03T13:14:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     }
   },
   "totals_v3_summary": {
@@ -21422,17 +21423,16 @@
       "qualified_line_shop_totals": 0
     }
   },
-  "last_settlement_pt": "2026-12-02T21:28:32-08:00",
+  "last_settlement_pt": "2026-12-03T22:16:27-08:00",
   "settlement_status": {
     "source": "CBBD /games explicit final",
     "counts": {
-      "plays_new": 1,
-      "verified_unchanged": 5
+      "verified_unchanged": 7
     },
     "window": [
-      "2026-11-30",
       "2026-12-01",
-      "2026-12-02"
+      "2026-12-02",
+      "2026-12-03"
     ]
   }
 }

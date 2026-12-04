@@ -1,16 +1,16 @@
 {
   "version": "situational-v4-frozen-2026-11-29",
   "started_utc": "2026-11-29T09:16:42.382121+00:00",
-  "updated_utc": "2026-12-04T03:31:06.605668+00:00",
+  "updated_utc": "2026-12-04T06:16:27.239451+00:00",
   "last_scan": {
-    "day": "2026-12-03",
-    "source_run": "47259539381",
-    "source_attempt": "1",
-    "scored_rows": 1,
     "coverage": {
       "stale_or_started": 1
     },
-    "schedule_request_used": false
+    "day": "2026-12-03",
+    "schedule_request_used": false,
+    "scored_rows": 1,
+    "source_attempt": "1",
+    "source_run": "47259539381"
   },
   "models": {
     "v1_matched": {
@@ -37,20 +37,20 @@
     "v4_combined": {
       "entries": 4,
       "official": {
-        "wins": 3,
+        "wins": 4,
         "losses": 0,
         "pushes": 0,
-        "profit": 2.7273,
+        "profit": 3.6364,
         "roi": 0.9090909090909091
       },
       "regulation": {
-        "wins": 3,
+        "wins": 4,
         "losses": 0,
         "pushes": 0,
-        "profit": 2.7273,
+        "profit": 3.6364,
         "roi": 0.9090909090909091
       },
-      "pending": 1,
+      "pending": 0,
       "review": 0,
       "cancelled": 0,
       "stale_pending": 0
@@ -79,24 +79,25 @@
     "v4_altitude": {
       "entries": 5,
       "official": {
-        "wins": 3,
+        "wins": 4,
         "losses": 1,
         "pushes": 0,
-        "profit": 1.7273,
-        "roi": 0.43181818181818177
+        "profit": 2.6364,
+        "roi": 0.5272727272727272
       },
       "regulation": {
-        "wins": 3,
+        "wins": 4,
         "losses": 1,
         "pushes": 0,
-        "profit": 1.7273,
-        "roi": 0.43181818181818177
+        "profit": 2.6364,
+        "roi": 0.5272727272727272
       },
-      "pending": 1,
+      "pending": 0,
       "review": 0,
       "cancelled": 0,
       "stale_pending": 0
     }
   },
-  "notes": "Paper only. First eligible pre-tip entry per game and configuration, no wagers. 3+ is an overlapping subset; never combine records. Matched v1 includes only games with complete features. Flat one unit risk at assumed -110. City elevation/travel proxies, no actual itinerary. Missing features excluded."
+  "notes": "Paper only. First eligible pre-tip entry per game and configuration, no wagers. 3+ is an overlapping subset; never combine records. Matched v1 includes only games with complete features. Flat one unit risk at assumed -110. City elevation/travel proxies, no actual itinerary. Missing features excluded.",
+  "last_settlement_utc": "2026-12-04T06:16:27.239451+00:00"
 }
