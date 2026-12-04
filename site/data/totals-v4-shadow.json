@@ -1,16 +1,18 @@
 {
   "version": "situational-v4-frozen-2026-11-29",
   "started_utc": "2026-11-29T09:16:42.382121+00:00",
-  "updated_utc": "2026-12-04T06:16:27.239451+00:00",
+  "updated_utc": "2026-12-04T08:22:59.791900+00:00",
   "last_scan": {
+    "day": "2026-12-04",
+    "source_run": "47259539381",
+    "source_attempt": "2",
+    "scored_rows": 18,
     "coverage": {
-      "stale_or_started": 1
+      "missing_situational_data": 6,
+      "base_qc_hold": 3,
+      "eligible": 9
     },
-    "day": "2026-12-03",
-    "schedule_request_used": false,
-    "scored_rows": 1,
-    "source_attempt": "1",
-    "source_run": "47259539381"
+    "schedule_request_used": true
   },
   "models": {
     "v1_matched": {
@@ -98,6 +100,5 @@
       "stale_pending": 0
     }
   },
-  "notes": "Paper only. First eligible pre-tip entry per game and configuration, no wagers. 3+ is an overlapping subset; never combine records. Matched v1 includes only games with complete features. Flat one unit risk at assumed -110. City elevation/travel proxies, no actual itinerary. Missing features excluded.",
-  "last_settlement_utc": "2026-12-04T06:16:27.239451+00:00"
+  "notes": "Paper only. First eligible pre-tip entry per game and configuration, no wagers. 3+ is an overlapping subset; never combine records. Matched v1 includes only games with complete features. Flat one unit risk at assumed -110. City elevation/travel proxies, no actual itinerary. Missing features excluded."
 }
