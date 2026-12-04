@@ -1,18 +1,18 @@
 {
   "version": "situational-v4-frozen-2026-11-29",
   "started_utc": "2026-11-29T09:16:42.382121+00:00",
-  "updated_utc": "2026-12-04T08:22:59.791900+00:00",
+  "updated_utc": "2026-12-04T10:25:10.393189+00:00",
   "last_scan": {
     "day": "2026-12-04",
-    "source_run": "47259539381",
-    "source_attempt": "2",
+    "source_run": "47315466794",
+    "source_attempt": "1",
     "scored_rows": 18,
     "coverage": {
       "missing_situational_data": 6,
       "base_qc_hold": 3,
       "eligible": 9
     },
-    "schedule_request_used": true
+    "schedule_request_used": false
   },
   "models": {
     "v1_matched": {
