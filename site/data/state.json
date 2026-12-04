@@ -21686,16 +21686,17 @@
       "qualified_line_shop_totals": 0
     }
   },
-  "last_settlement_pt": "2026-12-03T22:16:27-08:00",
+  "last_settlement_pt": "2026-12-04T08:17:58-08:00",
   "settlement_status": {
     "source": "CBBD /games explicit final",
     "counts": {
-      "verified_unchanged": 7
+      "verified_unchanged": 2,
+      "not_started": 1
     },
     "window": [
-      "2026-12-01",
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-04"
     ]
   }
 }
