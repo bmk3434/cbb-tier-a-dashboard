@@ -9,6 +9,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener
+from cbb_api_usage import measured_open
 from zoneinfo import ZoneInfo
 from cbb_private_export import DEST, request, NoRedirect
 
@@ -106,7 +107,7 @@ def fetch_games(key, first, last):
         {"season":season, "startDateRange":start.isoformat(), "endDateRange":end.isoformat()})
     req = Request(url, headers={"Authorization":"Bearer "+key, "User-Agent":"CBB-Private-Research-Settlement"})
     import json
-    with build_opener(NoRedirect()).open(req, timeout=60) as response:
+    with measured_open(build_opener(NoRedirect()).open, req, 60, 'CBBD', 'games') as response:
         data = json.load(response)
     if not isinstance(data, list) or len(data) >= 3000:
         raise ValueError("unexpected or truncated provider response")

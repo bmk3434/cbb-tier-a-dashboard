@@ -12,6 +12,9 @@ on:
     branches: [main]
     paths:
       - 'cbb_tierA_scanner.py'
+      - 'cbb_api_usage.py'
+      - 'test_cbb_api_usage.py'
+      - 'cbb_research_settlement.py'
       - 'requirements.txt'
       - 'cbb_model_runtime_check.py'
       - 'dashboard_sync.py'
@@ -61,6 +64,9 @@ permissions:
 jobs:
   update-and-deploy:
     name: Scan and save CBB results
+    env:
+      CBB_CBBD_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_CBBD_MAX_REQUESTS_PER_RUN }}
+      CBB_KENPOM_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_KENPOM_MAX_REQUESTS_PER_RUN }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     concurrency:
@@ -81,6 +87,10 @@ jobs:
         env:
           CBB_RECOVERY_SLOT: ${{ inputs.recovery_slot || '' }}
         run: node .github/scripts/cbb-scan-slots.cjs
+
+      - name: Initialize provider request telemetry
+        if: steps.slot.outputs.skip != 'true'
+        run: echo "CBB_API_EVENT_LOG=$RUNNER_TEMP/cbb-api-events.jsonl" >> "$GITHUB_ENV"
 
       - name: Verify publishing and scan-status handling
         if: steps.slot.outputs.skip != 'true'
@@ -107,7 +117,7 @@ jobs:
         if: steps.slot.outputs.skip != 'true'
         run: |
           python -m py_compile cbb_tierA_scanner.py dashboard_sync.py test_cbb_venue_qc.py test_dashboard_venue_qc.py test_cbb_line_shopping_watchlist.py
-          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement
+          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage
           python - <<'PY'
           import base64, io, json, joblib
           from pathlib import Path
@@ -140,7 +150,7 @@ jobs:
         if: steps.slot.outputs.skip != 'true'
         uses: actions/cache@v6
         with:
-          path: cache
+          path: cache/teamstats
           key: cbb-history-${{ github.run_number }}
           restore-keys: |
             cbb-history-
@@ -263,6 +273,28 @@ jobs:
           CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
           CBB_TARGET_DATE: ${{ steps.date.outputs.today }}
         run: python cbb_market_history.py
+
+      - name: Summarize provider request usage (including failures)
+        if: ${{ always() && steps.slot.outputs.skip != 'true' }}
+        continue-on-error: true
+        run: python cbb_api_usage.py report
+
+      - name: Archive usage and available quota headers privately
+        if: ${{ always() && steps.slot.outputs.skip != 'true' && github.ref == 'refs/heads/main' }}
+        continue-on-error: true
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+        run: python cbb_api_usage.py archive
+
+      - name: Retain sanitized usage report
+        if: ${{ always() && steps.slot.outputs.skip != 'true' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cbb-api-usage-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cbb-api-usage.json
+          if-no-files-found: warn
+          retention-days: 90
 
   deploy:
     name: Publish saved dashboard (safe to retry alone)

@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'cbb_evening_settlement.py'
+      - 'cbb_api_usage.py'
+      - 'test_cbb_api_usage.py'
+      - 'cbb_research_settlement.py'
       - 'cbb_public_settlement.py'
       - 'dashboard_sync.py'
       - 'test_cbb_public_settlement.py'
@@ -26,7 +29,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'numpy==2.4.1'
-      - run: python -m unittest -v test_cbb_public_settlement test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow
+      - run: python -m unittest -v test_cbb_public_settlement test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow test_cbb_api_usage
   settle:
     needs: offline-tests
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
@@ -34,6 +37,9 @@ jobs:
       contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      CBB_CBBD_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_CBBD_MAX_REQUESTS_PER_RUN }}
+      CBB_KENPOM_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_KENPOM_MAX_REQUESTS_PER_RUN }}
     concurrency:
       group: cbb-tier-a-dashboard
       cancel-in-progress: false
@@ -47,6 +53,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'numpy==2.4.1'
+      - name: Initialize provider request telemetry
+        run: echo "CBB_API_EVENT_LOG=$RUNNER_TEMP/cbb-api-events.jsonl" >> "$GITHUB_ENV"
       - name: Settle all ledgers from explicit finals
         env:
           CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
@@ -72,6 +80,28 @@ jobs:
             sleep 2
           done
           exit 1
+
+      - name: Summarize provider request usage (including failures)
+        if: ${{ always() }}
+        continue-on-error: true
+        run: python cbb_api_usage.py report
+
+      - name: Archive usage and available quota headers privately
+        if: ${{ always() && github.ref == 'refs/heads/main' }}
+        continue-on-error: true
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+        run: python cbb_api_usage.py archive
+
+      - name: Retain sanitized usage report
+        if: ${{ always() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cbb-api-usage-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cbb-api-usage.json
+          if-no-files-found: warn
+          retention-days: 90
 
   deploy:
     name: Publish saved dashboard (safe to retry alone)

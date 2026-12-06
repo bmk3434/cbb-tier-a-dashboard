@@ -40,6 +40,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from cbb_api_usage import measured_open, cache_event
 from zoneinfo import ZoneInfo
 
 import joblib
@@ -118,7 +119,9 @@ def http_json(url: str, params: Dict[str, Any], api_key: str, timeout: int = 60)
     full = url + ("?" + urlencode(params) if params else "")
     req = Request(full, headers={"Authorization": f"Bearer {api_key}", "User-Agent": "CBB-TierA-Scanner/1.0"})
     try:
-        with urlopen(req, timeout=timeout) as resp:
+        provider = 'KENPOM' if url == KENPOM_BASE else 'CBBD'
+        endpoint = str(params.get('endpoint', 'other')) if provider == 'KENPOM' else url.removeprefix(CBBD_BASE).strip('/')
+        with measured_open(urlopen, req, timeout, provider, endpoint) as resp:
             raw = resp.read().decode("utf-8")
             return json.loads(raw)
     except HTTPError as e:
@@ -219,11 +222,13 @@ def fetch_teamstats_history(target_date: date, key: str, refresh: bool = False) 
                 with open(fn, encoding="utf-8") as f:
                     data = json.load(f)
                 if isinstance(data, list):
+                    cache_event('CBBD', 'games/teams', True)
                     all_rows.extend(data)
                     continue
             except Exception:
                 pass
 
+        cache_event("CBBD", "games/teams", False)
         data = cbbd_get(
             "/games/teams",
             {
@@ -235,8 +240,10 @@ def fetch_teamstats_history(target_date: date, key: str, refresh: bool = False) 
         )
         if not isinstance(data, list):
             raise RuntimeError(f"Unexpected CBBD team stats response for {start} to {stop}.")
-        with open(fn, "w", encoding="utf-8") as f:
+        temp = fn.with_suffix(".tmp")
+        with open(temp, "w", encoding="utf-8") as f:
             json.dump(data, f)
+        os.replace(temp, fn)
         all_rows.extend(data)
         time.sleep(0.25)
     return all_rows
@@ -866,6 +873,7 @@ def main() -> int:
                 lambda: kenpom_get("archive", {"d": ratings_date.isoformat()}, kenpom_key),
                 refresh=args.refresh_history,
             )
+            cache_event("KENPOM", "archive", hit)
             print(f"KENPOM_ARCHIVE_CACHE={'HIT' if hit else 'MISS'}")
         else:
             archive = kenpom_get("archive", {"d": ratings_date.isoformat()}, kenpom_key)
