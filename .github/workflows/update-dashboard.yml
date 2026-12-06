@@ -9,6 +9,8 @@ on:
       - 'requirements.txt'
       - 'cbb_model_runtime_check.py'
       - 'dashboard_sync.py'
+      - 'cbb_public_settlement.py'
+      - 'test_cbb_public_settlement.py'
       - 'cbb_totals_model_v1.b64'
       - 'cbb_totals_model_v1_spec.json'
       - 'cbb_totals_model_v2_challenger.json'
@@ -87,7 +89,7 @@ jobs:
       - name: Preflight model and code integrity
         run: |
           python -m py_compile cbb_tierA_scanner.py dashboard_sync.py test_cbb_venue_qc.py test_dashboard_venue_qc.py test_cbb_line_shopping_watchlist.py
-          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist
+          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement
           python - <<'PY'
           import base64, io, json, joblib
           from pathlib import Path
