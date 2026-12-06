@@ -17,6 +17,9 @@ on:
       - 'cbb_qualification_funnel.py'
       - 'test_cbb_qualification_funnel.py'
       - 'cbb_api_usage.py'
+      - 'cbb_health_telemetry.py'
+      - 'site/health.html'
+      - 'site/health.js'
       - 'test_cbb_api_usage.py'
       - 'cbb_research_settlement.py'
       - 'requirements.txt'
@@ -149,6 +152,7 @@ jobs:
           assert fam["3PA_rate"] > fam["FT_pct"] > fam["turnover_rate"] > fam["tempo"]
           print("Totals v3 experimental shadow preflight OK:", len(v3["features"]), "features, alpha", v3["ridge_alpha"], "priority", v3["priority_order"])
           PY
+          echo "CBB_MODEL_PREFLIGHT_PASSED=true" >> "$GITHUB_ENV"
 
       - name: Restore CBBD team-history cache
         if: steps.slot.outputs.skip != 'true'
