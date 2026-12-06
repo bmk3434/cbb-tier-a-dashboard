@@ -1,0 +1,59 @@
+name: CBB frozen model dependency parity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'requirements.txt'
+      - 'cbb_model_runtime_check.py'
+      - 'cbb_tierA_scanner.py'
+      - 'cbb_spread_model_v4.joblib'
+      - 'cbb_totals_model_v1.b64'
+      - 'cbb_totals_model_v1_spec.json'
+      - 'cbb_totals_model_v2_challenger.json'
+      - 'cbb_totals_model_v3_challenger.json'
+      - 'test_cbb_research_parity.py'
+      - '.github/workflows/update-dashboard.yml'
+      - '.github/workflows/cbb-model-dependency-parity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.16'
+      - name: Install exact December 6 legacy runtime and capture predictions
+        run: |
+          python -m venv "$RUNNER_TEMP/legacy"
+          cat > "$RUNNER_TEMP/legacy.txt" <<'EOF'
+          numpy==2.5.5
+          scipy==1.18.1
+          scikit-learn==1.9.1
+          joblib==1.6.0
+          threadpoolctl==3.8.0
+          cloudpickle==3.1.3
+          narwhals==2.30.0
+          EOF
+          "$RUNNER_TEMP/legacy/bin/python" -m pip install -r "$RUNNER_TEMP/legacy.txt"
+          "$RUNNER_TEMP/legacy/bin/python" -m pip check
+          "$RUNNER_TEMP/legacy/bin/python" cbb_model_runtime_check.py snapshot "$RUNNER_TEMP/legacy.json" --legacy
+      - name: Install locked runtime and compare both production models
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+          python cbb_model_runtime_check.py verify
+          python cbb_model_runtime_check.py snapshot "$RUNNER_TEMP/locked.json"
+          python cbb_model_runtime_check.py compare "$RUNNER_TEMP/legacy.json" "$RUNNER_TEMP/locked.json"
+      - name: Run offline integration and settlement regression tests
+        run: |
+          python -m unittest -v test_cbb_research_parity test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_research test_cbb_private_export test_cbb_market_history test_cbb_situational_features test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow
