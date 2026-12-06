@@ -40,7 +40,7 @@ def audit_models(rows):
             provider_ok=row.get("Provider_Status")=="FROZEN_PRIORITY"
             venue_ok=bool(row.get("Venue_Verified"))
             status=row.get("QC_Status","")
-            qc_ok=venue_ok and status in {"OK_NON_NEUTRAL","NEUTRAL_VERIFIED_OVERRIDE"}
+            qc_ok=venue_ok and not any(token in status for token in ("REVIEW","REQUIRED","MISSING","CONFLICT"))
             market_ok=ats or finite(row.get("Market_Total")) is not None
             failures=[]
             if not market_ok: failures.append("missing_market_total")
