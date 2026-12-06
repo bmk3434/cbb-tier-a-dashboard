@@ -144,6 +144,8 @@ def append_snapshot(play: Dict[str, Any], row: Dict[str, Any]) -> None:
     team_line = team_spread_from_home_spread(play, hs)
     snap = {
         "timestamp_pt": ts,
+        "quote_observed_utc": row.get("Quote_Observed_UTC") or None,
+        "provider_status_now": row.get("Provider_Status") or None,
         "team_spread": team_line,
         "home_spread": hs,
         "provider": row.get("Provider") or "",
@@ -230,8 +232,8 @@ def create_or_update_candidates(state: Dict[str, Any], target_date: str, invalid
     return created
 
 
-def merge_current_snapshots(state: Dict[str, Any]) -> None:
-    path = OUTPUT / "line_snapshots.csv"
+def merge_current_snapshots(state: Dict[str, Any], target_date: Optional[str] = None) -> None:
+    path = OUTPUT / (f"all_scored_{target_date}.csv" if target_date else "line_snapshots.csv")
     rows = read_csv(path)
     if not rows:
         return
@@ -253,6 +255,8 @@ def append_totals_snapshot(play: Dict[str, Any], row: Dict[str, Any]) -> None:
         return
     snap = {
         "timestamp_pt": ts,
+        "quote_observed_utc": row.get("Quote_Observed_UTC") or None,
+        "provider_status_now": row.get("Provider_Status") or None,
         "market_total": total,
         "provider": row.get("Provider") or "",
         "model_bet_now": row.get("Totals_Bet") or "",
@@ -337,8 +341,8 @@ def create_or_update_totals_candidates(state: Dict[str, Any], target_date: str) 
     return created
 
 
-def merge_current_totals_snapshots(state: Dict[str, Any]) -> None:
-    path = OUTPUT / "line_snapshots.csv"
+def merge_current_totals_snapshots(state: Dict[str, Any], target_date: Optional[str] = None) -> None:
+    path = OUTPUT / (f"all_scored_{target_date}.csv" if target_date else "line_snapshots.csv")
     rows = read_csv(path)
     if not rows:
         return
@@ -359,6 +363,8 @@ def append_totals_v2_snapshot(play: Dict[str, Any], row: Dict[str, Any]) -> None
         return
     snap = {
         "timestamp_pt": ts,
+        "quote_observed_utc": row.get("Quote_Observed_UTC") or None,
+        "provider_status_now": row.get("Provider_Status") or None,
         "market_total": total,
         "provider": row.get("Provider") or "",
         "model_bet_now": row.get("Totals_V2_Bet") or "",
@@ -444,8 +450,8 @@ def create_or_update_totals_v2_candidates(state: Dict[str, Any], target_date: st
     return created
 
 
-def merge_current_totals_v2_snapshots(state: Dict[str, Any]) -> None:
-    path = OUTPUT / "line_snapshots.csv"
+def merge_current_totals_v2_snapshots(state: Dict[str, Any], target_date: Optional[str] = None) -> None:
+    path = OUTPUT / (f"all_scored_{target_date}.csv" if target_date else "line_snapshots.csv")
     rows = read_csv(path)
     if not rows:
         return
@@ -466,6 +472,8 @@ def append_totals_v3_snapshot(play: Dict[str, Any], row: Dict[str, Any]) -> None
         return
     snap = {
         "timestamp_pt": ts,
+        "quote_observed_utc": row.get("Quote_Observed_UTC") or None,
+        "provider_status_now": row.get("Provider_Status") or None,
         "market_total": total,
         "provider": row.get("Provider") or "",
         "model_bet_now": row.get("Totals_V3_Bet") or "",
@@ -552,8 +560,8 @@ def create_or_update_totals_v3_candidates(state: Dict[str, Any], target_date: st
     return created
 
 
-def merge_current_totals_v3_snapshots(state: Dict[str, Any]) -> None:
-    path = OUTPUT / "line_snapshots.csv"
+def merge_current_totals_v3_snapshots(state: Dict[str, Any], target_date: Optional[str] = None) -> None:
+    path = OUTPUT / (f"all_scored_{target_date}.csv" if target_date else "line_snapshots.csv")
     rows = read_csv(path)
     if not rows:
         return
@@ -1000,13 +1008,13 @@ def main() -> int:
     totals_created = create_or_update_totals_candidates(state, target)
     totals_v2_created = create_or_update_totals_v2_candidates(state, target)
     totals_v3_created = create_or_update_totals_v3_candidates(state, target)
-    merge_current_snapshots(state)
+    merge_current_snapshots(state, target)
     qc_exceptions = mark_venue_qc_exceptions(state)
     if qc_exceptions:
         print(f"Venue QC exceptions excluded from clean ATS record: {qc_exceptions}")
-    merge_current_totals_snapshots(state)
-    merge_current_totals_v2_snapshots(state)
-    merge_current_totals_v3_snapshots(state)
+    merge_current_totals_snapshots(state, target)
+    merge_current_totals_v2_snapshots(state, target)
+    merge_current_totals_v3_snapshots(state, target)
 
     for p in state["plays"].values():
         update_closing_proxy(p)
@@ -1046,6 +1054,12 @@ def main() -> int:
     state["totals_v2_summary"] = summarize_totals_v2(state)
     state["totals_v3_summary"] = summarize_totals_v3(state)
     state["combined_summary"] = summarize_combined(state)
+    from cbb_clv_audit import summarize as summarize_clv, coverage as market_coverage
+    state["clv_audit"] = summarize_clv(state)
+    try:
+        state["market_coverage"] = market_coverage(OUTPUT / f"market_{target}.csv", target)
+    except (OSError, ValueError, KeyError, TypeError):
+        state["market_coverage"] = {"status":"INVALID_MARKET_CAPTURE","date":target}
     state["line_shopping_watchlist"] = build_line_shopping_watchlist(target)
     from cbb_qualification_funnel import read_report
     state["qualification_funnel"] = read_report(OUTPUT, target)
