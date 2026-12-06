@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "last_updated_pt": "2026-12-06T13:18:47-08:00",
+  "last_updated_pt": "2026-12-06T14:23:24-08:00",
   "status": "OK",
   "plays": {
     "374584": {
@@ -5165,6 +5165,21 @@
       "new_totals_v3_shadow_candidates": 0,
       "newly_settled_totals_v3_shadow": 1,
       "new_regulation_audits": 1
+    },
+    {
+      "timestamp_pt": "2026-12-06T14:23:24-08:00",
+      "date": "2026-12-06",
+      "new_candidates": 0,
+      "near_miss_ats": 1,
+      "near_miss_totals": 1,
+      "newly_settled": 0,
+      "new_totals_candidates": 0,
+      "newly_settled_totals": 0,
+      "new_totals_v2_shadow_candidates": 0,
+      "newly_settled_totals_v2_shadow": 0,
+      "new_totals_v3_shadow_candidates": 0,
+      "newly_settled_totals_v3_shadow": 0,
+      "new_regulation_audits": 0
     }
   ],
   "summary": {
@@ -22309,7 +22324,7 @@
   "line_shopping_watchlist": {
     "scan_date": "2026-12-06",
     "status": "OK",
-    "scanner_timestamp_pt": "2026-12-06T13:18:46-08:00",
+    "scanner_timestamp_pt": "2026-12-06T14:23:23-08:00",
     "near_miss_ats": [
       {
         "game_id": "375673",
@@ -22321,7 +22336,7 @@
         "kp_location": "Home",
         "venue_verified": true,
         "provider": "Draft Kings",
-        "snapshot_pt": "2026-12-06T13:18:46-08:00",
+        "snapshot_pt": "2026-12-06T14:23:23-08:00",
         "actual_price_verified": false,
         "watch_only": true,
         "rescore_required": true,
@@ -22346,7 +22361,7 @@
         "kp_location": "Home",
         "venue_verified": true,
         "provider": "Draft Kings",
-        "snapshot_pt": "2026-12-06T13:18:46-08:00",
+        "snapshot_pt": "2026-12-06T14:23:23-08:00",
         "actual_price_verified": false,
         "watch_only": true,
         "rescore_required": true,
