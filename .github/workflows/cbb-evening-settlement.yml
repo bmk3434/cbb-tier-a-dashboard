@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'cbb_evening_settlement.py'
+      - 'cbb_public_settlement.py'
+      - 'dashboard_sync.py'
+      - 'test_cbb_public_settlement.py'
       - 'test_cbb_evening_settlement.py'
       - '.github/workflows/cbb-evening-settlement.yml'
   workflow_dispatch:
@@ -26,7 +29,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'numpy==2.4.1'
-      - run: python -m unittest -v test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow
+      - run: python -m unittest -v test_cbb_public_settlement test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow
   settle:
     needs: offline-tests
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
