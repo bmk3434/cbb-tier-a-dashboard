@@ -79,6 +79,12 @@ def main():
         (ds.SITE_DATA/"totals-v4-shadow.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     from cbb_health_telemetry import usage_snapshot
     state["evening_api_usage"]=usage_snapshot("evening_settlement")
+    try:
+        from cbb_availability_shadow import settle_private
+        availability=settle_private(token,index,observed,days)
+        if availability is not None:state["availability_shadow"]=availability
+    except Exception as exc:
+        print("AVAILABILITY_SETTLEMENT=UNAVAILABLE "+type(exc).__name__)
     serialized=json.dumps(state,indent=2,sort_keys=False,allow_nan=False)+"\n"
     ds.STATE_PATH.write_text(serialized,encoding="utf-8")
     ds.SITE_STATE_PATH.write_text(serialized,encoding="utf-8")
