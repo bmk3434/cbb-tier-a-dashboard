@@ -1047,6 +1047,8 @@ def main() -> int:
     state["totals_v3_summary"] = summarize_totals_v3(state)
     state["combined_summary"] = summarize_combined(state)
     state["line_shopping_watchlist"] = build_line_shopping_watchlist(target)
+    from cbb_qualification_funnel import read_report
+    state["qualification_funnel"] = read_report(OUTPUT, target)
     state["runs"].append({
         "timestamp_pt": stamp,
         "date": target,
@@ -1054,6 +1056,7 @@ def main() -> int:
         "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
         "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
         "workflow_trigger": os.environ.get("GITHUB_EVENT_NAME"),
+        "qualification_funnel": state["qualification_funnel"],
         "new_candidates": created,
         "near_miss_ats": len(state["line_shopping_watchlist"]["near_miss_ats"]),
         "near_miss_totals": len(state["line_shopping_watchlist"]["near_miss_totals"]),

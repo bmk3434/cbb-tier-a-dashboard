@@ -41,6 +41,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from cbb_api_usage import measured_open, cache_event
+from cbb_qualification_funnel import write_report
 from zoneinfo import ZoneInfo
 
 import joblib
@@ -856,6 +857,7 @@ def main() -> int:
         raise RuntimeError("Unexpected KenPom FanMatch response.")
 
     if not today_lines and not fanmatch:
+        write_report(OUTPUT_DIR, target_date.isoformat(), {"line_games":0}, [], 0, "NO_GAMES")
         print("No CBBD/KenPom games found for this date.")
         return 0
 
@@ -880,11 +882,13 @@ def main() -> int:
     except RuntimeError as exc:
         msg = str(exc)
         if "HTTP 404" in msg and "Data not found" in msg and "kenpom.com" in msg:
+            write_report(OUTPUT_DIR, target_date.isoformat(), {"line_games":len(today_lines)}, [], len(fanmatch), "SKIPPED_KENPOM_ARCHIVE")
             print("SCAN_STATUS=SKIPPED_KENPOM_ARCHIVE")
             print(f"Pregame KenPom archive unavailable for {ratings_date.isoformat()}; no bets scored.")
             return 0
         raise
     if archive is None:
+        write_report(OUTPUT_DIR, target_date.isoformat(), {"line_games":len(today_lines)}, [], len(fanmatch), "SKIPPED_KENPOM_ARCHIVE")
         print("SCAN_STATUS=SKIPPED_KENPOM_ARCHIVE")
         print(f"Pregame KenPom archive unavailable for {ratings_date.isoformat()}; no bets scored.")
         return 0
@@ -1191,6 +1195,8 @@ def main() -> int:
             f.write("\nDETAILS\n")
             for line in audit:
                 f.write(line + "\n")
+
+    write_report(OUTPUT_DIR, target_date.isoformat(), counts, scored, len(fanmatch))
 
     print("AUDIT")
     print("-" * 70)

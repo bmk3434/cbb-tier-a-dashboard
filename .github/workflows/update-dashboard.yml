@@ -12,6 +12,8 @@ on:
     branches: [main]
     paths:
       - 'cbb_tierA_scanner.py'
+      - 'cbb_qualification_funnel.py'
+      - 'test_cbb_qualification_funnel.py'
       - 'cbb_api_usage.py'
       - 'test_cbb_api_usage.py'
       - 'cbb_research_settlement.py'
@@ -117,7 +119,7 @@ jobs:
         if: steps.slot.outputs.skip != 'true'
         run: |
           python -m py_compile cbb_tierA_scanner.py dashboard_sync.py test_cbb_venue_qc.py test_dashboard_venue_qc.py test_cbb_line_shopping_watchlist.py
-          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage
+          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage test_cbb_qualification_funnel
           python - <<'PY'
           import base64, io, json, joblib
           from pathlib import Path
@@ -185,6 +187,21 @@ jobs:
           else
             echo "skipped=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Summarize qualification funnel
+        if: ${{ always() && steps.scanner.outcome != 'skipped' && steps.slot.outputs.skip != 'true' && steps.date.outputs.today != '' }}
+        continue-on-error: true
+        run: python cbb_qualification_funnel.py "${{ steps.date.outputs.today }}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain aggregate qualification audit
+        if: ${{ always() && steps.scanner.outcome != 'skipped' && steps.slot.outputs.skip != 'true' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cbb-qualification-funnel-${{ github.run_attempt }}
+          path: output/qualification_funnel_*.json
+          if-no-files-found: warn
+          retention-days: 90
 
       - name: Sync persistent dashboard state and settle games
         id: sync
