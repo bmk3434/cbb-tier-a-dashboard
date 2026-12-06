@@ -1,7 +1,13 @@
 name: Update CBB Tier A dashboard
+run-name: ${{ inputs.recovery_slot && format('CBB recovery {0}', inputs.recovery_slot) || 'CBB scan' }}
 
 on:
   workflow_dispatch:
+    inputs:
+      recovery_slot:
+        description: 'Internal recovery slot (blank for manual refresh)'
+        required: false
+        type: string
   push:
     branches: [main]
     paths:
@@ -15,7 +21,8 @@ on:
       - 'cbb_totals_model_v1_spec.json'
       - 'cbb_totals_model_v2_challenger.json'
       - 'cbb_totals_model_v3_challenger.json'
-      - 'site/**'
+      - '.github/scripts/cbb-scan-slots.cjs'
+      - '.github/scripts/test-cbb-scan-slots.cjs'
       - '.github/workflows/update-dashboard.yml'
       - '.github/scripts/cbb-scan-signal.cjs'
       - '.github/scripts/wait-pages-artifact.cjs'
@@ -43,10 +50,6 @@ on:
     - cron: '17 2,5 2 11 *'
       timezone: 'America/Los_Angeles'
 
-concurrency:
-  group: cbb-tier-a-dashboard
-  cancel-in-progress: false
-
 permissions:
   contents: write
   pages: write
@@ -59,8 +62,12 @@ jobs:
   update-and-deploy:
     name: Scan and save CBB results
     runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    concurrency:
+      group: cbb-tier-a-dashboard
+      cancel-in-progress: false
     outputs:
-      skipped: ${{ steps.scanner.outputs.skipped }}
+      skipped: ${{ steps.slot.outputs.skip == 'true' || steps.scanner.outputs.skipped == 'true' }}
 
     steps:
       - name: Checkout repository
@@ -69,24 +76,35 @@ jobs:
           # A rerun must use current main, not the SHA from the original failed attempt.
           ref: main
 
+      - name: Check current scan slot before any provider calls
+        id: slot
+        env:
+          CBB_RECOVERY_SLOT: ${{ inputs.recovery_slot || '' }}
+        run: node .github/scripts/cbb-scan-slots.cjs
+
       - name: Verify publishing and scan-status handling
-        run: node --test .github/scripts/test-cbb-publishing.cjs
+        if: steps.slot.outputs.skip != 'true'
+        run: node --test .github/scripts/test-cbb-publishing.cjs .github/scripts/test-cbb-scan-slots.cjs
 
       - name: Set up Python
+        if: steps.slot.outputs.skip != 'true'
         uses: actions/setup-python@v6
         with:
           python-version: '3.12.16'
           cache: 'pip'
 
       - name: Install Python dependencies
+        if: steps.slot.outputs.skip != 'true'
         run: python -m pip install -r requirements.txt
 
       - name: Verify locked prediction runtime and model reference
+        if: steps.slot.outputs.skip != 'true'
         run: |
           python -m pip check
           python cbb_model_runtime_check.py verify
 
       - name: Preflight model and code integrity
+        if: steps.slot.outputs.skip != 'true'
         run: |
           python -m py_compile cbb_tierA_scanner.py dashboard_sync.py test_cbb_venue_qc.py test_dashboard_venue_qc.py test_cbb_line_shopping_watchlist.py
           python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement
@@ -119,6 +137,7 @@ jobs:
           PY
 
       - name: Restore CBBD team-history cache
+        if: steps.slot.outputs.skip != 'true'
         uses: actions/cache@v6
         with:
           path: cache
@@ -127,6 +146,7 @@ jobs:
             cbb-history-
 
       - name: Resolve Pacific date
+        if: steps.slot.outputs.skip != 'true'
         id: date
         run: |
           pacific_date="$(TZ=America/Los_Angeles date +%F)"
@@ -140,6 +160,7 @@ jobs:
           echo "today=$target" >> "$GITHUB_OUTPUT"
 
       - name: Run frozen Tier A scanner
+        if: steps.slot.outputs.skip != 'true'
         id: scanner
         env:
           CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
@@ -157,14 +178,14 @@ jobs:
 
       - name: Sync persistent dashboard state and settle games
         id: sync
-        if: steps.scanner.outputs.skipped != 'true'
+        if: steps.slot.outputs.skip != 'true' && steps.scanner.outputs.skipped != 'true'
         env:
           CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
         run: python dashboard_sync.py "${{ steps.date.outputs.today }}"
 
       - name: Commit persistent dashboard state
         id: commit
-        if: steps.scanner.outputs.skipped != 'true'
+        if: steps.slot.outputs.skip != 'true' && steps.scanner.outputs.skipped != 'true'
         env:
           CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
           CBB_TARGET_DATE: ${{ steps.date.outputs.today }}
@@ -212,7 +233,7 @@ jobs:
 
       # Signal scan status before publishing; publishing cannot invalidate saved results.
       - name: Publish scan-completion signal for ChatGPT Work
-        if: ${{ always() }}
+        if: ${{ always() && steps.slot.outputs.skip != 'true' }}
         continue-on-error: true
         uses: actions/github-script@v7
         env:
@@ -246,6 +267,10 @@ jobs:
   deploy:
     name: Publish saved dashboard (safe to retry alone)
     needs: update-and-deploy
+    timeout-minutes: 15
+    concurrency:
+      group: cbb-dashboard-publish
+      cancel-in-progress: false
     if: needs.update-and-deploy.outputs.skipped != 'true'
     runs-on: ubuntu-24.04
     environment:
