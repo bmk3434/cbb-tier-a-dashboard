@@ -638,181 +638,13 @@ def date_bounds(d: date) -> tuple[str, str]:
             end.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"))
 
 
-def regulation_score_from_plays(game_id: str, key: str) -> Optional[tuple[int, int, bool]]:
-    """Return end-of-regulation home/away score and OT flag from CBBD play-by-play."""
-    try:
-        plays = http_json(CBBD_BASE + f"/plays/game/{game_id}", {}, key)
-    except Exception as exc:
-        print(f"WARNING: regulation audit unavailable for game {game_id}: {exc}")
-        return None
-    if not isinstance(plays, list) or not plays:
-        return None
-
-    usable = []
-    max_period = 0
-    for p in plays:
-        try:
-            period = int(p.get("period"))
-            max_period = max(max_period, period)
-        except Exception:
-            continue
-        if period != 2:
-            continue
-        hs = p.get("homeScore")
-        aas = p.get("awayScore")
-        if hs is None or aas is None:
-            continue
-        try:
-            sec = int(p.get("secondsRemaining"))
-            hs_i = int(hs)
-            aas_i = int(aas)
-            pid = int(p.get("id") or 0)
-        except Exception:
-            continue
-        usable.append((sec, hs_i + aas_i, pid, hs_i, aas_i))
-
-    if not usable:
-        return None
-
-    # Closest recorded play to the end of period 2. If several share the same
-    # clock, keep the one with the most advanced score / play id.
-    min_sec = min(x[0] for x in usable)
-    final_period_rows = [x for x in usable if x[0] == min_sec]
-    _, _, _, reg_home, reg_away = max(final_period_rows, key=lambda x: (x[1], x[2]))
-    return reg_home, reg_away, max_period > 2
-
-
-def backfill_totals_regulation_audit(state: Dict[str, Any], key: str) -> int:
-    audited = 0
-    for collection in ("totals_plays", "totals_v2_plays", "totals_v3_plays"):
-        for play in state[collection].values():
-            if play.get("entry_total") is None or play.get("result") not in {"W", "L", "P"}:
-                continue
-            if play.get("regulation_result") in {"W", "L", "P"}:
-                continue
-
-            reg = regulation_score_from_plays(str(play.get("game_id")), key)
-            if reg is None:
-                continue
-            rh, ra, went_ot = reg
-            entry = float(play["entry_total"])
-            reg_total = rh + ra
-            raw_margin = reg_total - entry
-            selected_margin = raw_margin if play.get("bet_side") == "Over" else -raw_margin
-            reg_result = "W" if selected_margin > 0 else ("L" if selected_margin < 0 else "P")
-
-            play["regulation_home_score"] = rh
-            play["regulation_away_score"] = ra
-            play["regulation_total"] = reg_total
-            play["regulation_result"] = reg_result
-            play["regulation_profit_units"] = round(100/110, 6) if reg_result == "W" else (-1.0 if reg_result == "L" else 0.0)
-            play["went_overtime"] = bool(went_ot)
-            play["ot_assisted_win"] = bool(went_ot and play.get("result") == "W" and reg_result != "W")
-            play["regulation_audited_at_pt"] = now_pt().isoformat(timespec="seconds")
-            audited += 1
-    return audited
-
-
 def settle_unresolved(state: Dict[str, Any], key: str) -> tuple[int, int, int, int]:
-    unresolved_by_date: Dict[str, List[tuple[str, Dict[str, Any]]]] = {}
-    today = now_pt().date()
-
-    for play in state["plays"].values():
-        if play.get("result") or play.get("entry_line") is None:
-            continue
-        try:
-            gd = date.fromisoformat(play["game_date"])
-        except Exception:
-            continue
-        if gd <= today:
-            unresolved_by_date.setdefault(play["game_date"], []).append(("ats", play))
-
-    for play in state["totals_plays"].values():
-        if play.get("result") or play.get("entry_total") is None:
-            continue
-        try:
-            gd = date.fromisoformat(play["game_date"])
-        except Exception:
-            continue
-        if gd <= today:
-            unresolved_by_date.setdefault(play["game_date"], []).append(("total", play))
-
-    for play in state["totals_v2_plays"].values():
-        if play.get("result") or play.get("entry_total") is None:
-            continue
-        try:
-            gd = date.fromisoformat(play["game_date"])
-        except Exception:
-            continue
-        if gd <= today:
-            unresolved_by_date.setdefault(play["game_date"], []).append(("total_v2", play))
-
-    for play in state["totals_v3_plays"].values():
-        if play.get("result") or play.get("entry_total") is None:
-            continue
-        try:
-            gd = date.fromisoformat(play["game_date"])
-        except Exception:
-            continue
-        if gd <= today:
-            unresolved_by_date.setdefault(play["game_date"], []).append(("total_v3", play))
-
-    settled_ats = 0
-    settled_totals = 0
-    settled_totals_v2 = 0
-    settled_totals_v3 = 0
-    for ds, items in sorted(unresolved_by_date.items()):
-        gd = date.fromisoformat(ds)
-        start, end = date_bounds(gd)
-        data = http_json(CBBD_BASE + "/lines", {"season": SEASON, "startDateRange": start, "endDateRange": end}, key)
-        if not isinstance(data, list):
-            continue
-        by_id = {str(g.get("gameId")): g for g in data}
-        for kind, play in items:
-            g = by_id.get(str(play["game_id"]))
-            if not g:
-                continue
-            hs = g.get("homeScore")
-            aas = g.get("awayScore")
-            if hs is None or aas is None:
-                continue
-            try:
-                hs = int(hs); aas = int(aas)
-            except Exception:
-                continue
-            if hs == 0 and aas == 0:
-                continue
-
-            play["home_score"] = hs
-            play["away_score"] = aas
-            play["settled_at_pt"] = now_pt().isoformat(timespec="seconds")
-
-            if kind == "ats":
-                entry = float(play["entry_line"])
-                margin = (hs - aas) if play["bet_side"] == "Home" else (aas - hs)
-                ats = margin + entry
-                result = "W" if ats > 0 else ("L" if ats < 0 else "P")
-                play["ats_margin_selected_side"] = round(ats, 3)
-                play["result"] = result
-                play["profit_units"] = round(100/110, 6) if result == "W" else (-1.0 if result == "L" else 0.0)
-                settled_ats += 1
-            else:
-                actual_total = hs + aas
-                entry = float(play["entry_total"])
-                raw_margin = actual_total - entry
-                selected_margin = raw_margin if play["bet_side"] == "Over" else -raw_margin
-                result = "W" if selected_margin > 0 else ("L" if selected_margin < 0 else "P")
-                play["actual_total"] = actual_total
-                play["total_margin_selected_side"] = round(selected_margin, 3)
-                play["result"] = result
-                play["profit_units"] = round(100/110, 6) if result == "W" else (-1.0 if result == "L" else 0.0)
-                if kind == "total_v2":
-                    settled_totals_v2 += 1
-                elif kind == "total_v3":
-                    settled_totals_v3 += 1
-                else:
-                    settled_totals += 1
-    return settled_ats, settled_totals, settled_totals_v2, settled_totals_v3
+    """Use the same verified final-score engine as the evening settlement."""
+    from cbb_public_settlement import COLLECTIONS, settle_public_scan
+    counts = settle_public_scan(state, key)
+    state["last_scan_regulation_audits"] = counts["regulation_updated"]
+    print("Shared final settlement: " + json.dumps(dict(counts), sort_keys=True))
+    return tuple(counts[k+"_new"] for k in COLLECTIONS)
 
 def build_line_shopping_watchlist(target_date: str) -> Dict[str, Any]:
     """Watch-only research from the current scanner's already scored pretip games.
@@ -1193,7 +1025,7 @@ def main() -> int:
     key = os.environ.get("CBBD_API_KEY", "").strip()
     if key:
         settled, totals_settled, totals_v2_settled, totals_v3_settled = settle_unresolved(state, key)
-        regulation_audited = backfill_totals_regulation_audit(state, key)
+        regulation_audited = state.get("last_scan_regulation_audits", 0)
     else:
         print("WARNING: CBBD_API_KEY not set; result settlement skipped.")
 
