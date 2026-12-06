@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "last_updated_pt": "2026-12-06T15:41:08-08:00",
+  "last_updated_pt": "2026-12-06T15:45:59-08:00",
   "status": "OK",
   "plays": {
     "374584": {
@@ -1767,7 +1767,8 @@
       "latest_provider": "Draft Kings",
       "latest_edge": 1.7246503660104822,
       "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
-      "ats_margin_selected_side": 9.5
+      "ats_margin_selected_side": 9.5,
+      "settlement_source": "CBBD /games explicit final"
     },
     "375531": {
       "game_id": "375531",
@@ -5266,6 +5267,123 @@
       "workflow_run_id": "47717616469",
       "workflow_run_attempt": "1",
       "workflow_trigger": "push",
+      "new_candidates": 0,
+      "near_miss_ats": 1,
+      "near_miss_totals": 1,
+      "newly_settled": 0,
+      "new_totals_candidates": 0,
+      "newly_settled_totals": 0,
+      "new_totals_v2_shadow_candidates": 0,
+      "newly_settled_totals_v2_shadow": 0,
+      "new_totals_v3_shadow_candidates": 0,
+      "newly_settled_totals_v3_shadow": 0,
+      "new_regulation_audits": 0
+    },
+    {
+      "timestamp_pt": "2026-12-06T15:45:59-08:00",
+      "date": "2026-12-06",
+      "scan_slot_pt": null,
+      "workflow_run_id": "47718091023",
+      "workflow_run_attempt": "1",
+      "workflow_trigger": "push",
+      "qualification_funnel": {
+        "schema": 1,
+        "scan_date": "2026-12-06",
+        "scanner_timestamp_pt": "2026-12-06T15:45:57-08:00",
+        "workflow_run_id": "47718091023",
+        "workflow_run_attempt": "1",
+        "status": "OK",
+        "line_games": 41,
+        "fanmatch_rows": 34,
+        "early_exclusions": {
+          "missing_start": 0,
+          "already_started": 38,
+          "non_d1_proxy": 0,
+          "no_spread": 0,
+          "fanmatch_unmatched": 0,
+          "archive_unmatched": 0
+        },
+        "scored": 3,
+        "unaccounted_rows": 0,
+        "venue_qc_held": 1,
+        "venue_source_disagreement": 0,
+        "models": {
+          "ats_v4": {
+            "scored": 3,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 1,
+            "primary_reason": {
+              "edge_below_threshold": 3
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 3,
+              "not_underdog": 2,
+              "venue_unverified": 1
+            },
+            "qc_hold_status": {
+              "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+            },
+            "flag_disagreements": 0,
+            "shadow_only": false
+          },
+          "totals_v1": {
+            "scored": 3,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 1,
+            "primary_reason": {
+              "edge_below_threshold": 3
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 3,
+              "venue_unverified": 1
+            },
+            "qc_hold_status": {
+              "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+            },
+            "flag_disagreements": 0,
+            "shadow_only": false
+          },
+          "totals_v2_shadow": {
+            "scored": 3,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 1,
+            "primary_reason": {
+              "edge_below_threshold": 3
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 3,
+              "venue_unverified": 1
+            },
+            "qc_hold_status": {
+              "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+            },
+            "flag_disagreements": 0,
+            "shadow_only": true
+          },
+          "totals_v3_shadow": {
+            "scored": 3,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 1,
+            "primary_reason": {
+              "edge_below_threshold": 3
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 3,
+              "venue_unverified": 1
+            },
+            "qc_hold_status": {
+              "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+            },
+            "flag_disagreements": 0,
+            "shadow_only": true
+          }
+        },
+        "note": "Counts are per scan, not unique season games. Primary reasons are exclusive; overlapping reasons are not. Near misses are diagnostic only, require fresh line and frozen-model rescore. No model or entry changes."
+      },
       "new_candidates": 0,
       "near_miss_ats": 1,
       "near_miss_totals": 1,
@@ -10990,7 +11108,8 @@
       "latest_model_total": 158.91106711958474,
       "latest_edge": 2.411067119584735,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-24T11:29:11-08:00"
+      "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372922": {
       "game_id": "372922",
@@ -20803,7 +20922,8 @@
       "latest_model_total": 138.62260871503716,
       "latest_edge": 2.122608715037172,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-23T14:38:51-08:00"
+      "latest_snapshot_pt": "2026-11-23T14:38:51-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372916": {
       "game_id": "372916",
@@ -20870,7 +20990,8 @@
       "latest_model_total": 159.5534975914088,
       "latest_edge": 3.0534975914088243,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-24T11:29:11-08:00"
+      "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "378112": {
       "game_id": "378112",
@@ -20937,7 +21058,8 @@
       "latest_model_total": 139.12804742164667,
       "latest_edge": 2.3719525783533393,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-24T11:29:11-08:00"
+      "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "375276": {
       "game_id": "375276",
@@ -21004,7 +21126,8 @@
       "latest_model_total": 150.69161032039779,
       "latest_edge": 2.191610320397779,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-24T11:29:11-08:00"
+      "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "378110": {
       "game_id": "378110",
@@ -21071,7 +21194,8 @@
       "latest_model_total": 131.51235721184693,
       "latest_edge": 2.0123572118469384,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-24T11:29:11-08:00"
+      "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372922": {
       "game_id": "372922",
@@ -21283,7 +21407,8 @@
       "latest_model_total": 126.56684514072042,
       "latest_edge": 2.0668451407204165,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-25T10:32:50-08:00"
+      "latest_snapshot_pt": "2026-11-25T10:32:50-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372948": {
       "game_id": "372948",
@@ -21406,7 +21531,8 @@
       "latest_model_total": 153.81070312396557,
       "latest_edge": 2.310703123965566,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-27T07:58:03-08:00"
+      "latest_snapshot_pt": "2026-11-27T07:58:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "375408": {
       "game_id": "375408",
@@ -21462,7 +21588,8 @@
       "latest_model_total": 151.83600082857376,
       "latest_edge": 2.3360008285737703,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-28T01:55:21-08:00"
+      "latest_snapshot_pt": "2026-11-28T01:55:21-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "375468": {
       "game_id": "375468",
@@ -21529,7 +21656,8 @@
       "latest_model_total": 129.86240832777608,
       "latest_edge": 2.362408327776086,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-29T07:59:27-08:00"
+      "latest_snapshot_pt": "2026-11-29T07:59:27-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372974": {
       "game_id": "372974",
@@ -21596,7 +21724,8 @@
       "latest_model_total": 135.70374383995195,
       "latest_edge": 2.203743839951964,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-29T07:59:27-08:00"
+      "latest_snapshot_pt": "2026-11-29T07:59:27-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372971": {
       "game_id": "372971",
@@ -21674,7 +21803,8 @@
       "latest_model_total": 164.63665452259727,
       "latest_edge": 2.1366545225972597,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-29T14:10:16-08:00"
+      "latest_snapshot_pt": "2026-11-29T14:10:16-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372991": {
       "game_id": "372991",
@@ -22579,7 +22709,7 @@
   "line_shopping_watchlist": {
     "scan_date": "2026-12-06",
     "status": "OK",
-    "scanner_timestamp_pt": "2026-12-06T15:41:08-08:00",
+    "scanner_timestamp_pt": "2026-12-06T15:45:57-08:00",
     "near_miss_ats": [
       {
         "game_id": "375673",
@@ -22591,7 +22721,7 @@
         "kp_location": "Home",
         "venue_verified": true,
         "provider": "Draft Kings",
-        "snapshot_pt": "2026-12-06T15:41:08-08:00",
+        "snapshot_pt": "2026-12-06T15:45:57-08:00",
         "actual_price_verified": false,
         "watch_only": true,
         "rescore_required": true,
@@ -22616,7 +22746,7 @@
         "kp_location": "Home",
         "venue_verified": true,
         "provider": "Draft Kings",
-        "snapshot_pt": "2026-12-06T15:41:08-08:00",
+        "snapshot_pt": "2026-12-06T15:45:57-08:00",
         "actual_price_verified": false,
         "watch_only": true,
         "rescore_required": true,
@@ -22638,22 +22768,22 @@
       "qualified_line_shop_totals": 0
     }
   },
-  "last_settlement_pt": "2026-12-06T15:41:08-08:00",
+  "last_settlement_pt": "2026-12-06T15:45:59-08:00",
   "settlement_status": {
     "source": "CBBD /games explicit final",
     "counts": {
-      "verified_unchanged": 25
+      "verified_unchanged": 13
     },
     "window": [
-      "2026-11-16",
-      "2026-11-17",
-      "2026-11-18",
-      "2026-11-19",
-      "2026-11-20",
-      "2026-11-21",
-      "2026-11-22"
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29"
     ],
-    "legacy_unverified_entries": 16,
+    "legacy_unverified_entries": 3,
     "provider_requests": 1
   },
   "settlement_historical_attempts": {
@@ -22677,7 +22807,112 @@
     "2026-11-20": "2026-12-06",
     "2026-11-22": "2026-12-06",
     "2026-11-18": "2026-12-06",
-    "2026-11-21": "2026-12-06"
+    "2026-11-21": "2026-12-06",
+    "2026-11-29": "2026-12-06",
+    "2026-11-24": "2026-12-06",
+    "2026-11-28": "2026-12-06",
+    "2026-11-23": "2026-12-06",
+    "2026-11-26": "2026-12-06",
+    "2026-11-25": "2026-12-06",
+    "2026-11-27": "2026-12-06"
   },
-  "last_scan_regulation_audits": 0
+  "last_scan_regulation_audits": 0,
+  "qualification_funnel": {
+    "schema": 1,
+    "scan_date": "2026-12-06",
+    "scanner_timestamp_pt": "2026-12-06T15:45:57-08:00",
+    "workflow_run_id": "47718091023",
+    "workflow_run_attempt": "1",
+    "status": "OK",
+    "line_games": 41,
+    "fanmatch_rows": 34,
+    "early_exclusions": {
+      "missing_start": 0,
+      "already_started": 38,
+      "non_d1_proxy": 0,
+      "no_spread": 0,
+      "fanmatch_unmatched": 0,
+      "archive_unmatched": 0
+    },
+    "scored": 3,
+    "unaccounted_rows": 0,
+    "venue_qc_held": 1,
+    "venue_source_disagreement": 0,
+    "models": {
+      "ats_v4": {
+        "scored": 3,
+        "qualified_before_qc": 0,
+        "actionable_or_trackable": 0,
+        "near_miss_within_one_point": 1,
+        "primary_reason": {
+          "edge_below_threshold": 3
+        },
+        "overlapping_reasons": {
+          "edge_below_threshold": 3,
+          "not_underdog": 2,
+          "venue_unverified": 1
+        },
+        "qc_hold_status": {
+          "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+        },
+        "flag_disagreements": 0,
+        "shadow_only": false
+      },
+      "totals_v1": {
+        "scored": 3,
+        "qualified_before_qc": 0,
+        "actionable_or_trackable": 0,
+        "near_miss_within_one_point": 1,
+        "primary_reason": {
+          "edge_below_threshold": 3
+        },
+        "overlapping_reasons": {
+          "edge_below_threshold": 3,
+          "venue_unverified": 1
+        },
+        "qc_hold_status": {
+          "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+        },
+        "flag_disagreements": 0,
+        "shadow_only": false
+      },
+      "totals_v2_shadow": {
+        "scored": 3,
+        "qualified_before_qc": 0,
+        "actionable_or_trackable": 0,
+        "near_miss_within_one_point": 1,
+        "primary_reason": {
+          "edge_below_threshold": 3
+        },
+        "overlapping_reasons": {
+          "edge_below_threshold": 3,
+          "venue_unverified": 1
+        },
+        "qc_hold_status": {
+          "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+        },
+        "flag_disagreements": 0,
+        "shadow_only": true
+      },
+      "totals_v3_shadow": {
+        "scored": 3,
+        "qualified_before_qc": 0,
+        "actionable_or_trackable": 0,
+        "near_miss_within_one_point": 1,
+        "primary_reason": {
+          "edge_below_threshold": 3
+        },
+        "overlapping_reasons": {
+          "edge_below_threshold": 3,
+          "venue_unverified": 1
+        },
+        "qc_hold_status": {
+          "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+        },
+        "flag_disagreements": 0,
+        "shadow_only": true
+      }
+    },
+    "note": "Counts are per scan, not unique season games. Primary reasons are exclusive; overlapping reasons are not. Near misses are diagnostic only, require fresh line and frozen-model rescore. No model or entry changes."
+  }
 }
