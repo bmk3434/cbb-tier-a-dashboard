@@ -44,6 +44,7 @@ module.exports = async ({ github, context, core }) => {
     `**Workflow URL:** ${runUrl}`,
     `**Workflow run number:** ${context.runNumber}`,
     `**Source trigger:** ${context.eventName}`,
+    `**Scan slot (PT):** ${process.env.CBB_SCAN_SLOT || "manual or code change"}`,
     `**Committed state updated (PT):** ${updated}`,
     `**State status:** ${state?.status || 'unavailable'}`,
     `**Last committed scan date:** ${state?.runs?.at(-1)?.date || 'unavailable'}`,

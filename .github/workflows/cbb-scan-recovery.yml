@@ -1,0 +1,67 @@
+name: CBB scan slot recovery
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/scripts/cbb-scan-slots.cjs'
+      - '.github/scripts/test-cbb-scan-slots.cjs'
+      - '.github/workflows/cbb-scan-recovery.yml'
+      - '.github/workflows/update-dashboard.yml'
+      - '.github/workflows/cbb-evening-settlement.yml'
+  workflow_dispatch:
+  schedule:
+    # Check each approved slot 40 minutes after its intended start.
+    - cron: '45 0 * * *'
+      timezone: 'America/Los_Angeles'
+    - cron: '55 7 * * *'
+      timezone: 'America/Los_Angeles'
+    - cron: '40 9,14,17 * * *'
+      timezone: 'America/Los_Angeles'
+    - cron: '10 11,13,16,19 * * *'
+      timezone: 'America/Los_Angeles'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: node --test .github/scripts/test-cbb-scan-slots.cjs .github/scripts/test-cbb-publishing.cjs
+  recover:
+    needs: tests
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: cbb-recovery-check
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Recover only a missing, inactive scan slot
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { recoveryDecision, stateFromDisk } = require('./.github/scripts/cbb-scan-slots.cjs');
+            const { owner, repo } = context.repo;
+            const response = await github.rest.actions.listWorkflowRuns({
+              owner, repo, workflow_id: 'update-dashboard.yml', branch: 'main', per_page: 100
+            });
+            const result = recoveryDecision({state: stateFromDisk(), runs: response.data.workflow_runs});
+            core.info(JSON.stringify(result));
+            await core.summary.addRaw(JSON.stringify(result)).write();
+            if (result.dispatch) {
+              await github.rest.actions.createWorkflowDispatch({
+                owner, repo, workflow_id: 'update-dashboard.yml', ref: 'main',
+                inputs: { recovery_slot: result.slot }
+              });
+              core.info('Requested one recovery for ' + result.slot);
+            }

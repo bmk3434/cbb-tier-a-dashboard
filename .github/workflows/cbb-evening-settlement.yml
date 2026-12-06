@@ -15,9 +15,6 @@ on:
       timezone: 'America/Los_Angeles'
 permissions:
   contents: read
-concurrency:
-  group: ${{ github.event_name == 'pull_request' && github.ref || 'cbb-tier-a-dashboard' }}
-  cancel-in-progress: false
 jobs:
   offline-tests:
     runs-on: ubuntu-24.04
@@ -37,6 +34,9 @@ jobs:
       contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    concurrency:
+      group: cbb-tier-a-dashboard
+      cancel-in-progress: false
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
@@ -76,6 +76,10 @@ jobs:
   deploy:
     name: Publish saved dashboard (safe to retry alone)
     needs: settle
+    timeout-minutes: 15
+    concurrency:
+      group: cbb-dashboard-publish
+      cancel-in-progress: false
     if: needs.settle.outputs.changed == 'true'
     permissions:
       contents: read
