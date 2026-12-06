@@ -1063,6 +1063,9 @@ def main() -> int:
     state["line_shopping_watchlist"] = build_line_shopping_watchlist(target)
     from cbb_qualification_funnel import read_report
     state["qualification_funnel"] = read_report(OUTPUT, target)
+    from cbb_health_telemetry import usage_snapshot, model_integrity
+    state["prediction_api_usage"] = usage_snapshot("prediction")
+    state["model_integrity"] = model_integrity()
     state["runs"].append({
         "timestamp_pt": stamp,
         "date": target,
@@ -1071,6 +1074,7 @@ def main() -> int:
         "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
         "workflow_trigger": os.environ.get("GITHUB_EVENT_NAME"),
         "qualification_funnel": state["qualification_funnel"],
+        "api_usage": state["prediction_api_usage"],
         "new_candidates": created,
         "near_miss_ats": len(state["line_shopping_watchlist"]["near_miss_ats"]),
         "near_miss_totals": len(state["line_shopping_watchlist"]["near_miss_totals"]),
