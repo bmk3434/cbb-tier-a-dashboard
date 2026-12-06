@@ -1,16 +1,18 @@
 {
   "version": "situational-v4-frozen-2026-11-29",
   "started_utc": "2026-11-29T09:16:42.382121+00:00",
-  "updated_utc": "2026-12-06T04:13:23.321804+00:00",
+  "updated_utc": "2026-12-06T08:24:27.109413+00:00",
   "last_scan": {
-    "day": "2026-12-05",
+    "day": "2026-12-06",
     "source_run": "47606985076",
-    "source_attempt": "1",
-    "scored_rows": 1,
+    "source_attempt": "2",
+    "scored_rows": 34,
     "coverage": {
-      "base_qc_hold": 1
+      "eligible": 26,
+      "base_qc_hold": 5,
+      "missing_situational_data": 3
     },
-    "schedule_request_used": false
+    "schedule_request_used": true
   },
   "models": {
     "v1_matched": {
@@ -38,20 +40,20 @@
       "entries": 7,
       "official": {
         "wins": 4,
-        "losses": 0,
+        "losses": 2,
         "pushes": 0,
-        "profit": 3.6364,
-        "roi": 0.9090909090909091
+        "profit": 1.6364,
+        "roi": 0.2727272727272727
       },
       "regulation": {
         "wins": 4,
-        "losses": 0,
+        "losses": 2,
         "pushes": 0,
-        "profit": 3.6364,
-        "roi": 0.9090909090909091
+        "profit": 1.6364,
+        "roi": 0.2727272727272727
       },
-      "pending": 3,
-      "review": 0,
+      "pending": 0,
+      "review": 1,
       "cancelled": 0,
       "stale_pending": 0
     },
@@ -77,22 +79,22 @@
       "stale_pending": 0
     },
     "v4_altitude": {
-      "entries": 7,
+      "entries": 8,
       "official": {
         "wins": 4,
-        "losses": 1,
+        "losses": 3,
         "pushes": 0,
-        "profit": 2.6364,
-        "roi": 0.5272727272727272
+        "profit": 0.6364,
+        "roi": 0.0909090909090909
       },
       "regulation": {
         "wins": 4,
-        "losses": 1,
+        "losses": 3,
         "pushes": 0,
-        "profit": 2.6364,
-        "roi": 0.5272727272727272
+        "profit": 0.6364,
+        "roi": 0.0909090909090909
       },
-      "pending": 2,
+      "pending": 1,
       "review": 0,
       "cancelled": 0,
       "stale_pending": 0
