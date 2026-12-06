@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "last_updated_pt": "2026-12-06T15:45:59-08:00",
+  "last_updated_pt": "2026-12-06T15:49:56-08:00",
   "status": "OK",
   "plays": {
     "374584": {
@@ -104,7 +104,15 @@
       "latest_edge": 2.0300084500235642,
       "latest_snapshot_pt": "2026-11-02T18:13:32-08:00",
       "ats_margin_selected_side": -0.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374682": {
       "game_id": "374682",
@@ -163,7 +171,15 @@
       "latest_edge": 2.740425521846066,
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
       "ats_margin_selected_side": -2.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374688": {
       "game_id": "374688",
@@ -222,7 +238,15 @@
       "latest_edge": 1.9675584511433777,
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
       "ats_margin_selected_side": -0.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374728": {
       "game_id": "374728",
@@ -292,7 +316,15 @@
       "latest_edge": 3.0568881671327413,
       "latest_snapshot_pt": "2026-11-07T15:12:17-08:00",
       "ats_margin_selected_side": 13.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374750": {
       "game_id": "374750",
@@ -340,7 +372,15 @@
       "latest_edge": 2.429012285022025,
       "latest_snapshot_pt": "2026-11-07T12:51:48-08:00",
       "ats_margin_selected_side": 1.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374757": {
       "game_id": "374757",
@@ -410,7 +450,15 @@
       "latest_edge": 1.7873189153149718,
       "latest_snapshot_pt": "2026-11-07T15:12:17-08:00",
       "ats_margin_selected_side": -0.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "377974": {
       "game_id": "377974",
@@ -458,7 +506,15 @@
       "latest_edge": 1.7854146697615239,
       "latest_snapshot_pt": "2026-11-07T12:51:48-08:00",
       "ats_margin_selected_side": 4.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374768": {
       "game_id": "374768",
@@ -697,7 +753,17 @@
       "latest_edge": 2.0641478348408455,
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
       "ats_margin_selected_side": 0.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 267.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "372762": {
       "game_id": "372762",
@@ -879,7 +945,17 @@
       "latest_edge": 2.298877501344701,
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
       "ats_margin_selected_side": 0.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 33.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "374845": {
       "game_id": "374845",
@@ -1061,7 +1137,17 @@
       "latest_edge": 2.2060765730539598,
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
       "ats_margin_selected_side": -6.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 93.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "374873": {
       "game_id": "374873",
@@ -1152,7 +1238,17 @@
       "latest_edge": 1.7561571057210343,
       "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
       "ats_margin_selected_side": -9.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 80.52,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-11T14:39:29-08:00",
+        "tip_has_passed": true
+      }
     },
     "374953": {
       "game_id": "374953",
@@ -1243,7 +1339,17 @@
       "latest_edge": 2.393973353019823,
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
       "ats_margin_selected_side": 13.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 269.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "372781": {
       "game_id": "372781",
@@ -1334,7 +1440,17 @@
       "latest_edge": 2.1046652498957945,
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
       "ats_margin_selected_side": 1.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 149.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "374924": {
       "game_id": "374924",
@@ -1412,7 +1528,17 @@
       "latest_edge": 1.7811408317736963,
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
       "ats_margin_selected_side": 14.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 89.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "372820": {
       "game_id": "372820",
@@ -1768,7 +1894,17 @@
       "latest_edge": 1.7246503660104822,
       "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
       "ats_margin_selected_side": 9.5,
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 330.82,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-24T11:29:11-08:00",
+        "tip_has_passed": true
+      }
     },
     "375531": {
       "game_id": "375531",
@@ -1872,7 +2008,17 @@
       "latest_edge": 1.8755059673679753,
       "latest_snapshot_pt": "2026-12-02T15:53:16-08:00",
       "settlement_source": "CBBD /games explicit final",
-      "ats_margin_selected_side": 19.5
+      "ats_margin_selected_side": 19.5,
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 6.73,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-12-02T15:53:16-08:00",
+        "tip_has_passed": true
+      }
     }
   },
   "runs": [
@@ -5395,6 +5541,123 @@
       "new_totals_v3_shadow_candidates": 0,
       "newly_settled_totals_v3_shadow": 0,
       "new_regulation_audits": 0
+    },
+    {
+      "timestamp_pt": "2026-12-06T15:49:56-08:00",
+      "date": "2026-12-06",
+      "scan_slot_pt": null,
+      "workflow_run_id": "47718467820",
+      "workflow_run_attempt": "1",
+      "workflow_trigger": "push",
+      "qualification_funnel": {
+        "schema": 1,
+        "scan_date": "2026-12-06",
+        "scanner_timestamp_pt": "2026-12-06T15:49:54-08:00",
+        "workflow_run_id": "47718467820",
+        "workflow_run_attempt": "1",
+        "status": "OK",
+        "line_games": 41,
+        "fanmatch_rows": 34,
+        "early_exclusions": {
+          "missing_start": 0,
+          "already_started": 38,
+          "non_d1_proxy": 0,
+          "no_spread": 0,
+          "fanmatch_unmatched": 0,
+          "archive_unmatched": 0
+        },
+        "scored": 3,
+        "unaccounted_rows": 0,
+        "venue_qc_held": 1,
+        "venue_source_disagreement": 0,
+        "models": {
+          "ats_v4": {
+            "scored": 3,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 1,
+            "primary_reason": {
+              "edge_below_threshold": 3
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 3,
+              "not_underdog": 2,
+              "venue_unverified": 1
+            },
+            "qc_hold_status": {
+              "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+            },
+            "flag_disagreements": 0,
+            "shadow_only": false
+          },
+          "totals_v1": {
+            "scored": 3,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 1,
+            "primary_reason": {
+              "edge_below_threshold": 3
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 3,
+              "venue_unverified": 1
+            },
+            "qc_hold_status": {
+              "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+            },
+            "flag_disagreements": 0,
+            "shadow_only": false
+          },
+          "totals_v2_shadow": {
+            "scored": 3,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 1,
+            "primary_reason": {
+              "edge_below_threshold": 3
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 3,
+              "venue_unverified": 1
+            },
+            "qc_hold_status": {
+              "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+            },
+            "flag_disagreements": 0,
+            "shadow_only": true
+          },
+          "totals_v3_shadow": {
+            "scored": 3,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 1,
+            "primary_reason": {
+              "edge_below_threshold": 3
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 3,
+              "venue_unverified": 1
+            },
+            "qc_hold_status": {
+              "VENUE_SEMI_HOME_REVIEW_REQUIRED": 1
+            },
+            "flag_disagreements": 0,
+            "shadow_only": true
+          }
+        },
+        "note": "Counts are per scan, not unique season games. Primary reasons are exclusive; overlapping reasons are not. Near misses are diagnostic only, require fresh line and frozen-model rescore. No model or entry changes."
+      },
+      "new_candidates": 0,
+      "near_miss_ats": 1,
+      "near_miss_totals": 1,
+      "newly_settled": 0,
+      "new_totals_candidates": 0,
+      "newly_settled_totals": 0,
+      "new_totals_v2_shadow_candidates": 0,
+      "newly_settled_totals_v2_shadow": 0,
+      "new_totals_v3_shadow_candidates": 0,
+      "newly_settled_totals_v3_shadow": 0,
+      "new_regulation_audits": 0
     }
   ],
   "summary": {
@@ -5468,7 +5731,15 @@
       "latest_edge": 2.770666922575235,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-05T18:23:37-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374698": {
       "game_id": "374698",
@@ -5534,7 +5805,17 @@
       "latest_edge": 4.813649247504502,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 21.53,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-06T18:08:28-08:00",
+        "tip_has_passed": true
+      }
     },
     "374690": {
       "game_id": "374690",
@@ -5600,7 +5881,15 @@
       "latest_edge": 3.948688481092698,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_review": "schedule_mismatch"
+      "settlement_review": "schedule_mismatch",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372704": {
       "game_id": "372704",
@@ -5666,7 +5955,15 @@
       "latest_edge": 3.310941633367725,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374685": {
       "game_id": "374685",
@@ -5732,7 +6029,17 @@
       "latest_edge": 2.9563906154271966,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 51.53,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-06T18:08:28-08:00",
+        "tip_has_passed": true
+      }
     },
     "374676": {
       "game_id": "374676",
@@ -5798,7 +6105,17 @@
       "latest_edge": 2.817757654965659,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 81.53,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-06T18:08:28-08:00",
+        "tip_has_passed": true
+      }
     },
     "374712": {
       "game_id": "374712",
@@ -5864,7 +6181,15 @@
       "latest_edge": 2.666562630404667,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372701": {
       "game_id": "372701",
@@ -5930,7 +6255,15 @@
       "latest_edge": 2.5305529638696953,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374674": {
       "game_id": "374674",
@@ -5996,7 +6329,15 @@
       "latest_edge": 2.413570260267007,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374688": {
       "game_id": "374688",
@@ -6062,7 +6403,15 @@
       "latest_edge": 2.3617587872375947,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372698": {
       "game_id": "372698",
@@ -6128,7 +6477,15 @@
       "latest_edge": 2.3224535007662586,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372702": {
       "game_id": "372702",
@@ -6194,7 +6551,15 @@
       "latest_edge": 2.218650550750839,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374699": {
       "game_id": "374699",
@@ -6260,7 +6625,15 @@
       "latest_edge": 2.169689855127429,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374680": {
       "game_id": "374680",
@@ -6326,7 +6699,15 @@
       "latest_edge": 2.1309047606202025,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374696": {
       "game_id": "374696",
@@ -6392,7 +6773,15 @@
       "latest_edge": 2.1278289575270892,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372705": {
       "game_id": "372705",
@@ -6458,7 +6847,15 @@
       "latest_edge": 2.045690196076407,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "377974": {
       "game_id": "377974",
@@ -6513,7 +6910,15 @@
       "latest_edge": 4.239823875656206,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T12:51:48-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372720": {
       "game_id": "372720",
@@ -6590,7 +6995,17 @@
       "latest_edge": 2.6921381109488256,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T15:12:17-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 77.72,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-07T15:12:17-08:00",
+        "tip_has_passed": true
+      }
     },
     "374753": {
       "game_id": "374753",
@@ -6667,7 +7082,17 @@
       "latest_edge": 2.41192322384216,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T15:12:17-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 17.72,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-07T15:12:17-08:00",
+        "tip_has_passed": true
+      }
     },
     "372716": {
       "game_id": "372716",
@@ -6744,7 +7169,17 @@
       "latest_edge": 2.150862201275163,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T15:12:17-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 47.72,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-07T15:12:17-08:00",
+        "tip_has_passed": true
+      }
     },
     "377972": {
       "game_id": "377972",
@@ -6799,7 +7234,15 @@
       "latest_edge": 2.120487150727768,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T12:51:48-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374765": {
       "game_id": "374765",
@@ -6854,7 +7297,15 @@
       "latest_edge": 3.1578878367233076,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-08T09:09:09-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372726": {
       "game_id": "372726",
@@ -6909,7 +7360,15 @@
       "latest_edge": 2.8742305714222787,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-08T09:09:09-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374759": {
       "game_id": "374759",
@@ -6997,7 +7456,17 @@
       "latest_edge": 2.594848418722542,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-08T14:23:27-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 36.55,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-08T14:23:27-08:00",
+        "tip_has_passed": true
+      }
     },
     "374792": {
       "game_id": "374792",
@@ -7140,7 +7609,17 @@
       "latest_edge": 2.463873280482886,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 267.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "374795": {
       "game_id": "374795",
@@ -7283,7 +7762,17 @@
       "latest_edge": 2.3306760245400486,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -2.0,
+        "quote_age_minutes": 207.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "372730": {
       "game_id": "372730",
@@ -7426,7 +7915,17 @@
       "latest_edge": 2.3112745654711406,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 87.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "374785": {
       "game_id": "374785",
@@ -7569,7 +8068,17 @@
       "latest_edge": 2.240147016011,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -2.0,
+        "quote_age_minutes": 267.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "372729": {
       "game_id": "372729",
@@ -7712,7 +8221,17 @@
       "latest_edge": 2.1322199170367027,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 27.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "374798": {
       "game_id": "374798",
@@ -7855,7 +8374,17 @@
       "latest_edge": 2.0017839080025306,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 87.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "372753": {
       "game_id": "372753",
@@ -8020,7 +8549,17 @@
       "latest_edge": 2.7374872818540688,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 153.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "374837": {
       "game_id": "374837",
@@ -8185,7 +8724,17 @@
       "latest_edge": 2.7164157803698794,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 93.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "374853": {
       "game_id": "374853",
@@ -8350,7 +8899,17 @@
       "latest_edge": 2.552438502017102,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 153.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "372746": {
       "game_id": "372746",
@@ -8515,7 +9074,17 @@
       "latest_edge": 2.479529284269603,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 93.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "372757": {
       "game_id": "372757",
@@ -8680,7 +9249,17 @@
       "latest_edge": 2.229082711500786,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 93.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "372761": {
       "game_id": "372761",
@@ -8845,7 +9424,17 @@
       "latest_edge": 2.0955855468379068,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 213.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "372770": {
       "game_id": "372770",
@@ -8944,7 +9533,17 @@
       "latest_edge": 3.0074028719801658,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 80.52,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-11T14:39:29-08:00",
+        "tip_has_passed": true
+      }
     },
     "372763": {
       "game_id": "372763",
@@ -9043,7 +9642,17 @@
       "latest_edge": 2.4882666365682287,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 80.52,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-11T14:39:29-08:00",
+        "tip_has_passed": true
+      }
     },
     "374869": {
       "game_id": "374869",
@@ -9142,7 +9751,17 @@
       "latest_edge": 2.1126374520192943,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 140.52,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-11T14:39:29-08:00",
+        "tip_has_passed": true
+      }
     },
     "374912": {
       "game_id": "374912",
@@ -9241,7 +9860,17 @@
       "latest_edge": 2.624256180085952,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-12T14:30:25-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -4.0,
+        "quote_age_minutes": 29.58,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-12T14:30:25-08:00",
+        "tip_has_passed": true
+      }
     },
     "374931": {
       "game_id": "374931",
@@ -9329,7 +9958,17 @@
       "latest_edge": 3.6135383005999446,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 89.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "372791": {
       "game_id": "372791",
@@ -9417,7 +10056,17 @@
       "latest_edge": 2.5507050907379574,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 89.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "372783": {
       "game_id": "372783",
@@ -9505,7 +10154,17 @@
       "latest_edge": 2.383402648131057,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 89.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "372780": {
       "game_id": "372780",
@@ -9593,7 +10252,17 @@
       "latest_edge": 2.2897191866426514,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 119.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "374943": {
       "game_id": "374943",
@@ -9681,7 +10350,17 @@
       "latest_edge": 2.049817848044634,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 269.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "372807": {
       "game_id": "372807",
@@ -9747,7 +10426,17 @@
       "latest_edge": 2.375639813107269,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-14T07:50:10-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 2.0,
+        "quote_age_minutes": 189.83,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-14T07:50:10-08:00",
+        "tip_has_passed": true
+      }
     },
     "374961": {
       "game_id": "374961",
@@ -9824,7 +10513,17 @@
       "latest_edge": 2.3452425312634197,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-14T11:15:21-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 2.0,
+        "quote_age_minutes": 44.65,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-14T11:15:21-08:00",
+        "tip_has_passed": true
+      }
     },
     "374975": {
       "game_id": "374975",
@@ -9955,7 +10654,17 @@
       "latest_edge": 3.048073725207043,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-15T07:52:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -2.0,
+        "quote_age_minutes": 157.95,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-15T07:52:03-08:00",
+        "tip_has_passed": true
+      }
     },
     "375023": {
       "game_id": "375023",
@@ -10021,7 +10730,17 @@
       "latest_edge": 2.2315687831992763,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-15T07:52:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 187.95,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-15T07:52:03-08:00",
+        "tip_has_passed": true
+      }
     },
     "375015": {
       "game_id": "375015",
@@ -10098,7 +10817,17 @@
       "latest_edge": 2.0442807802304164,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-15T11:15:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 104.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-15T11:15:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "375003": {
       "game_id": "375003",
@@ -10251,7 +10980,17 @@
       "latest_edge": 2.093887588321202,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-16T14:33:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 26.53,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-16T14:33:28-08:00",
+        "tip_has_passed": true
+      }
     },
     "375069": {
       "game_id": "375069",
@@ -10350,7 +11089,17 @@
       "latest_edge": 3.1691683478158517,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-17T14:40:18-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 4.0,
+        "quote_age_minutes": 109.7,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-17T14:40:18-08:00",
+        "tip_has_passed": true
+      }
     },
     "375063": {
       "game_id": "375063",
@@ -10449,7 +11198,17 @@
       "latest_edge": 2.2868418843796396,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-17T14:40:18-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 49.7,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-17T14:40:18-08:00",
+        "tip_has_passed": true
+      }
     },
     "372842": {
       "game_id": "372842",
@@ -10548,7 +11307,17 @@
       "latest_edge": 2.236502878086271,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-17T14:40:18-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 79.7,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-17T14:40:18-08:00",
+        "tip_has_passed": true
+      }
     },
     "372856": {
       "game_id": "372856",
@@ -10647,7 +11416,17 @@
       "latest_edge": 2.4457428790801634,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-18T14:40:12-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 139.8,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-18T14:40:12-08:00",
+        "tip_has_passed": true
+      }
     },
     "375119": {
       "game_id": "375119",
@@ -10746,7 +11525,17 @@
       "latest_edge": 2.3405248970002503,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-18T14:40:12-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 79.8,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-18T14:40:12-08:00",
+        "tip_has_passed": true
+      }
     },
     "375102": {
       "game_id": "375102",
@@ -10845,7 +11634,17 @@
       "latest_edge": 2.0747484887321868,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-18T14:40:12-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -2.0,
+        "quote_age_minutes": 49.8,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-18T14:40:12-08:00",
+        "tip_has_passed": true
+      }
     },
     "372868": {
       "game_id": "372868",
@@ -10944,7 +11743,17 @@
       "latest_edge": 2.2124535336837363,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-19T14:36:54-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 83.1,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-19T14:36:54-08:00",
+        "tip_has_passed": true
+      }
     },
     "372873": {
       "game_id": "372873",
@@ -11043,7 +11852,17 @@
       "latest_edge": 2.1116096950694345,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-20T14:32:20-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 207.67,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-20T14:32:20-08:00",
+        "tip_has_passed": true
+      }
     },
     "372916": {
       "game_id": "372916",
@@ -11109,7 +11928,17 @@
       "latest_edge": 2.411067119584735,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 270.82,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-24T11:29:11-08:00",
+        "tip_has_passed": true
+      }
     },
     "372922": {
       "game_id": "372922",
@@ -11262,7 +12091,17 @@
       "latest_edge": 2.051244983288246,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-12-01T08:05:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -2.0,
+        "quote_age_minutes": 534.95,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-12-01T08:05:03-08:00",
+        "tip_has_passed": true
+      }
     }
   },
   "totals_summary": {
@@ -11359,7 +12198,15 @@
       "latest_edge": 2.2544655914100535,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-05T18:23:37-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374698": {
       "game_id": "374698",
@@ -11426,7 +12273,17 @@
       "latest_edge": 3.582704625407865,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 21.53,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-06T18:08:28-08:00",
+        "tip_has_passed": true
+      }
     },
     "374690": {
       "game_id": "374690",
@@ -11493,7 +12350,15 @@
       "latest_edge": 3.221308628975738,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_review": "schedule_mismatch"
+      "settlement_review": "schedule_mismatch",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374699": {
       "game_id": "374699",
@@ -11560,7 +12425,15 @@
       "latest_edge": 2.641402760322345,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372704": {
       "game_id": "372704",
@@ -11627,7 +12500,15 @@
       "latest_edge": 2.5389292579482787,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374676": {
       "game_id": "374676",
@@ -11694,7 +12575,17 @@
       "latest_edge": 2.3776304540027464,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 81.53,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-06T18:08:28-08:00",
+        "tip_has_passed": true
+      }
     },
     "374685": {
       "game_id": "374685",
@@ -11761,7 +12652,17 @@
       "latest_edge": 2.2197620549927475,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 51.53,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-06T18:08:28-08:00",
+        "tip_has_passed": true
+      }
     },
     "374701": {
       "game_id": "374701",
@@ -11828,7 +12729,15 @@
       "latest_edge": 2.207337145353099,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374696": {
       "game_id": "374696",
@@ -11895,7 +12804,15 @@
       "latest_edge": 2.1247526857364667,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "377974": {
       "game_id": "377974",
@@ -11951,7 +12868,15 @@
       "latest_edge": 3.220447472402336,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T12:51:48-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372726": {
       "game_id": "372726",
@@ -12007,7 +12932,15 @@
       "latest_edge": 2.292778237204236,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-08T09:09:09-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374765": {
       "game_id": "374765",
@@ -12063,7 +12996,15 @@
       "latest_edge": 2.0783165684098104,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-08T09:09:09-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374759": {
       "game_id": "374759",
@@ -12152,7 +13093,17 @@
       "latest_edge": 2.070908827465855,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-08T14:23:27-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 36.55,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-08T14:23:27-08:00",
+        "tip_has_passed": true
+      }
     },
     "374795": {
       "game_id": "374795",
@@ -12296,7 +13247,17 @@
       "latest_edge": 2.3179740319217745,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -2.0,
+        "quote_age_minutes": 207.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "372758": {
       "game_id": "372758",
@@ -12462,7 +13423,17 @@
       "latest_edge": 2.3280619742332918,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 93.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "372742": {
       "game_id": "372742",
@@ -12628,7 +13599,17 @@
       "latest_edge": 2.173449312183174,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 153.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "372751": {
       "game_id": "372751",
@@ -12794,7 +13775,17 @@
       "latest_edge": 2.1673737372302866,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 153.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "374837": {
       "game_id": "374837",
@@ -12960,7 +13951,17 @@
       "latest_edge": 2.1136156700575195,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 93.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "374853": {
       "game_id": "374853",
@@ -13126,7 +14127,17 @@
       "latest_edge": 2.0869300811016624,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 153.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "372753": {
       "game_id": "372753",
@@ -13292,7 +14303,17 @@
       "latest_edge": 2.0710673108051765,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 153.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "372770": {
       "game_id": "372770",
@@ -13392,7 +14413,17 @@
       "latest_edge": 3.086874560489157,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 80.52,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-11T14:39:29-08:00",
+        "tip_has_passed": true
+      }
     },
     "372769": {
       "game_id": "372769",
@@ -13492,7 +14523,17 @@
       "latest_edge": 2.0133402663427566,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 2.0,
+        "quote_age_minutes": 80.52,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-11T14:39:29-08:00",
+        "tip_has_passed": true
+      }
     },
     "374912": {
       "game_id": "374912",
@@ -13592,7 +14633,17 @@
       "latest_edge": 2.0839235186414866,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-12T14:30:25-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -4.0,
+        "quote_age_minutes": 29.58,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-12T14:30:25-08:00",
+        "tip_has_passed": true
+      }
     },
     "372783": {
       "game_id": "372783",
@@ -13681,7 +14732,17 @@
       "latest_edge": 2.14137782573372,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 89.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "374931": {
       "game_id": "374931",
@@ -13770,7 +14831,17 @@
       "latest_edge": 2.1275473321567637,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 89.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "372791": {
       "game_id": "372791",
@@ -13859,7 +14930,17 @@
       "latest_edge": 2.030675326930029,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 89.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "374943": {
       "game_id": "374943",
@@ -13948,7 +15029,17 @@
       "latest_edge": 1.9977607163263784,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 269.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "372818": {
       "game_id": "372818",
@@ -14015,7 +15106,17 @@
       "latest_edge": 2.172625819623747,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-15T07:52:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -2.0,
+        "quote_age_minutes": 157.95,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-15T07:52:03-08:00",
+        "tip_has_passed": true
+      }
     },
     "375069": {
       "game_id": "375069",
@@ -14115,7 +15216,17 @@
       "latest_edge": 2.1912804060803195,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-17T14:40:18-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 4.0,
+        "quote_age_minutes": 109.7,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-17T14:40:18-08:00",
+        "tip_has_passed": true
+      }
     },
     "372842": {
       "game_id": "372842",
@@ -14215,7 +15326,17 @@
       "latest_edge": 2.0305209769648016,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-17T14:40:18-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 79.7,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-17T14:40:18-08:00",
+        "tip_has_passed": true
+      }
     },
     "372873": {
       "game_id": "372873",
@@ -14315,7 +15436,17 @@
       "latest_edge": 2.057970220745208,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-20T14:32:20-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 207.67,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-20T14:32:20-08:00",
+        "tip_has_passed": true
+      }
     },
     "372991": {
       "game_id": "372991",
@@ -14404,7 +15535,17 @@
       "latest_edge": 2.018406110223917,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-12-01T08:05:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -2.0,
+        "quote_age_minutes": 534.95,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-12-01T08:05:03-08:00",
+        "tip_has_passed": true
+      }
     }
   },
   "totals_v2_summary": {
@@ -14485,7 +15626,15 @@
       "latest_edge": 2.966312038865856,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-05T18:23:37-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374698": {
       "game_id": "374698",
@@ -14553,7 +15702,17 @@
       "latest_edge": 4.983701012627447,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 21.53,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-06T18:08:28-08:00",
+        "tip_has_passed": true
+      }
     },
     "374712": {
       "game_id": "374712",
@@ -14621,7 +15780,15 @@
       "latest_edge": 4.596767018641978,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374690": {
       "game_id": "374690",
@@ -14689,7 +15856,15 @@
       "latest_edge": 3.8030232745629244,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_review": "schedule_mismatch"
+      "settlement_review": "schedule_mismatch",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372704": {
       "game_id": "372704",
@@ -14757,7 +15932,15 @@
       "latest_edge": 3.5569218059701373,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372701": {
       "game_id": "372701",
@@ -14825,7 +16008,15 @@
       "latest_edge": 2.989680404212577,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374685": {
       "game_id": "374685",
@@ -14893,7 +16084,17 @@
       "latest_edge": 2.964044922265682,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 51.53,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-06T18:08:28-08:00",
+        "tip_has_passed": true
+      }
     },
     "374688": {
       "game_id": "374688",
@@ -14961,7 +16162,15 @@
       "latest_edge": 2.5653695960841714,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374676": {
       "game_id": "374676",
@@ -15029,7 +16238,17 @@
       "latest_edge": 2.530417566145113,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 81.53,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-06T18:08:28-08:00",
+        "tip_has_passed": true
+      }
     },
     "377963": {
       "game_id": "377963",
@@ -15097,7 +16316,15 @@
       "latest_edge": 2.283491408137512,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374696": {
       "game_id": "374696",
@@ -15165,7 +16392,15 @@
       "latest_edge": 2.198308611900606,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372698": {
       "game_id": "372698",
@@ -15233,7 +16468,15 @@
       "latest_edge": 2.1084489105063864,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374674": {
       "game_id": "374674",
@@ -15301,7 +16544,15 @@
       "latest_edge": 2.107063471827846,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372702": {
       "game_id": "372702",
@@ -15369,7 +16620,15 @@
       "latest_edge": 2.1046436450914596,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-06T18:08:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374753": {
       "game_id": "374753",
@@ -15448,7 +16707,17 @@
       "latest_edge": 4.860933692138289,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T15:12:17-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 17.72,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-07T15:12:17-08:00",
+        "tip_has_passed": true
+      }
     },
     "377974": {
       "game_id": "377974",
@@ -15505,7 +16774,15 @@
       "latest_edge": 4.085223051189797,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T12:51:48-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372715": {
       "game_id": "372715",
@@ -15584,7 +16861,17 @@
       "latest_edge": 2.596614445903276,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T15:12:17-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 47.72,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-07T15:12:17-08:00",
+        "tip_has_passed": true
+      }
     },
     "372720": {
       "game_id": "372720",
@@ -15663,7 +16950,17 @@
       "latest_edge": 2.583676893580323,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T15:12:17-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 77.72,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-07T15:12:17-08:00",
+        "tip_has_passed": true
+      }
     },
     "372716": {
       "game_id": "372716",
@@ -15742,7 +17039,17 @@
       "latest_edge": 2.1006451772882153,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T15:12:17-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 47.72,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-07T15:12:17-08:00",
+        "tip_has_passed": true
+      }
     },
     "374751": {
       "game_id": "374751",
@@ -15799,7 +17106,15 @@
       "latest_edge": 2.0531912605324547,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-07T12:51:48-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374765": {
       "game_id": "374765",
@@ -15856,7 +17171,15 @@
       "latest_edge": 3.6708331570745933,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-08T09:09:09-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374759": {
       "game_id": "374759",
@@ -15946,7 +17269,17 @@
       "latest_edge": 2.665360886350408,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-08T14:23:27-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 36.55,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-08T14:23:27-08:00",
+        "tip_has_passed": true
+      }
     },
     "377977": {
       "game_id": "377977",
@@ -16014,7 +17347,17 @@
       "latest_edge": 2.3875454411074175,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-08T11:15:33-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 44.45,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-08T11:15:33-08:00",
+        "tip_has_passed": true
+      }
     },
     "372726": {
       "game_id": "372726",
@@ -16071,7 +17414,15 @@
       "latest_edge": 2.038344162585724,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-08T09:09:09-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374764": {
       "game_id": "374764",
@@ -16128,7 +17479,15 @@
       "latest_edge": 2.0109666081319775,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-08T09:09:09-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "374792": {
       "game_id": "374792",
@@ -16273,7 +17632,17 @@
       "latest_edge": 2.650735910525288,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 267.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "372736": {
       "game_id": "372736",
@@ -16418,7 +17787,17 @@
       "latest_edge": 2.5679274313242804,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 87.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "374785": {
       "game_id": "374785",
@@ -16563,7 +17942,17 @@
       "latest_edge": 2.3905284246801375,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -2.0,
+        "quote_age_minutes": 267.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "372737": {
       "game_id": "372737",
@@ -16708,7 +18097,17 @@
       "latest_edge": 2.3037811013220395,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 87.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "372729": {
       "game_id": "372729",
@@ -16853,7 +18252,17 @@
       "latest_edge": 2.1874983210881496,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 27.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "372730": {
       "game_id": "372730",
@@ -16998,7 +18407,17 @@
       "latest_edge": 2.1482350373967547,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 87.32,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-09T14:32:41-08:00",
+        "tip_has_passed": true
+      }
     },
     "372753": {
       "game_id": "372753",
@@ -17165,7 +18584,17 @@
       "latest_edge": 3.057565614241343,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 153.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "374837": {
       "game_id": "374837",
@@ -17332,7 +18761,17 @@
       "latest_edge": 2.8019612340967157,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 93.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "374853": {
       "game_id": "374853",
@@ -17499,7 +18938,17 @@
       "latest_edge": 2.7203478680369755,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 153.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "372746": {
       "game_id": "372746",
@@ -17666,7 +19115,17 @@
       "latest_edge": 2.636952609329545,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 93.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "372757": {
       "game_id": "372757",
@@ -17833,7 +19292,17 @@
       "latest_edge": 2.2076553121307336,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 93.0,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-10T14:27:00-08:00",
+        "tip_has_passed": true
+      }
     },
     "372770": {
       "game_id": "372770",
@@ -17934,7 +19403,17 @@
       "latest_edge": 3.273588911571523,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 80.52,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-11T14:39:29-08:00",
+        "tip_has_passed": true
+      }
     },
     "372763": {
       "game_id": "372763",
@@ -18035,7 +19514,17 @@
       "latest_edge": 2.7193464418562123,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 80.52,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-11T14:39:29-08:00",
+        "tip_has_passed": true
+      }
     },
     "374869": {
       "game_id": "374869",
@@ -18136,7 +19625,17 @@
       "latest_edge": 2.002285296233897,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 140.52,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-11T14:39:29-08:00",
+        "tip_has_passed": true
+      }
     },
     "374912": {
       "game_id": "374912",
@@ -18237,7 +19736,17 @@
       "latest_edge": 3.068377390684606,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-12T14:30:25-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -4.0,
+        "quote_age_minutes": 29.58,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-12T14:30:25-08:00",
+        "tip_has_passed": true
+      }
     },
     "374910": {
       "game_id": "374910",
@@ -18338,7 +19847,17 @@
       "latest_edge": 2.540972946204945,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-12T14:30:25-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 59.58,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-12T14:30:25-08:00",
+        "tip_has_passed": true
+      }
     },
     "374931": {
       "game_id": "374931",
@@ -18428,7 +19947,17 @@
       "latest_edge": 4.471926218081182,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 89.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "372791": {
       "game_id": "372791",
@@ -18518,7 +20047,17 @@
       "latest_edge": 2.9983127998492196,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 89.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "372783": {
       "game_id": "372783",
@@ -18608,7 +20147,17 @@
       "latest_edge": 2.4845589968664523,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 89.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "372780": {
       "game_id": "372780",
@@ -18698,7 +20247,17 @@
       "latest_edge": 2.4155876598129256,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 119.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "374940": {
       "game_id": "374940",
@@ -18788,7 +20347,17 @@
       "latest_edge": 2.1484569003065994,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 89.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-13T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "374961": {
       "game_id": "374961",
@@ -18867,7 +20436,17 @@
       "latest_edge": 2.7047208448010474,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-14T11:15:21-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 2.0,
+        "quote_age_minutes": 44.65,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-14T11:15:21-08:00",
+        "tip_has_passed": true
+      }
     },
     "372807": {
       "game_id": "372807",
@@ -18935,7 +20514,17 @@
       "latest_edge": 2.540323029712987,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-14T07:50:10-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 2.0,
+        "quote_age_minutes": 189.83,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-14T07:50:10-08:00",
+        "tip_has_passed": true
+      }
     },
     "372799": {
       "game_id": "372799",
@@ -19036,7 +20625,17 @@
       "latest_edge": 2.1652533982556785,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-14T14:22:46-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 277.23,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-14T14:22:46-08:00",
+        "tip_has_passed": true
+      }
     },
     "374973": {
       "game_id": "374973",
@@ -19137,7 +20736,17 @@
       "latest_edge": 2.1505163949222723,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-14T14:22:46-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 2.0,
+        "quote_age_minutes": 97.23,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-14T14:22:46-08:00",
+        "tip_has_passed": true
+      }
     },
     "374975": {
       "game_id": "374975",
@@ -19272,7 +20881,17 @@
       "latest_edge": 3.734103297772636,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-15T07:52:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -2.0,
+        "quote_age_minutes": 157.95,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-15T07:52:03-08:00",
+        "tip_has_passed": true
+      }
     },
     "375015": {
       "game_id": "375015",
@@ -19351,7 +20970,17 @@
       "latest_edge": 2.5457115467460145,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-15T11:15:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 104.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-15T11:15:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "375023": {
       "game_id": "375023",
@@ -19419,7 +21048,17 @@
       "latest_edge": 2.2478014519364793,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-15T07:52:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 187.95,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-15T07:52:03-08:00",
+        "tip_has_passed": true
+      }
     },
     "375041": {
       "game_id": "375041",
@@ -19509,7 +21148,17 @@
       "latest_edge": 2.561560809755015,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-16T14:33:28-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 26.53,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-16T14:33:28-08:00",
+        "tip_has_passed": true
+      }
     },
     "375069": {
       "game_id": "375069",
@@ -19610,7 +21259,17 @@
       "latest_edge": 3.9845525035001317,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-17T14:40:18-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 4.0,
+        "quote_age_minutes": 109.7,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-17T14:40:18-08:00",
+        "tip_has_passed": true
+      }
     },
     "375063": {
       "game_id": "375063",
@@ -19711,7 +21370,17 @@
       "latest_edge": 3.167003559574559,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-17T14:40:18-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 49.7,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-17T14:40:18-08:00",
+        "tip_has_passed": true
+      }
     },
     "372842": {
       "game_id": "372842",
@@ -19812,7 +21481,17 @@
       "latest_edge": 2.668513121910776,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-17T14:40:18-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 79.7,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-17T14:40:18-08:00",
+        "tip_has_passed": true
+      }
     },
     "372846": {
       "game_id": "372846",
@@ -19913,7 +21592,17 @@
       "latest_edge": 2.252333418845303,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-17T14:40:18-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 79.7,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-17T14:40:18-08:00",
+        "tip_has_passed": true
+      }
     },
     "372856": {
       "game_id": "372856",
@@ -20014,7 +21703,17 @@
       "latest_edge": 3.0726154955346865,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-18T14:40:12-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 139.8,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-18T14:40:12-08:00",
+        "tip_has_passed": true
+      }
     },
     "375119": {
       "game_id": "375119",
@@ -20115,7 +21814,17 @@
       "latest_edge": 2.7346229859464937,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-18T14:40:12-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 79.8,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-18T14:40:12-08:00",
+        "tip_has_passed": true
+      }
     },
     "372851": {
       "game_id": "372851",
@@ -20216,7 +21925,17 @@
       "latest_edge": 2.169174743110323,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-18T14:40:12-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 79.8,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-18T14:40:12-08:00",
+        "tip_has_passed": true
+      }
     },
     "372868": {
       "game_id": "372868",
@@ -20317,7 +22036,17 @@
       "latest_edge": 2.8570665087731504,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-19T14:36:54-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 83.1,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-19T14:36:54-08:00",
+        "tip_has_passed": true
+      }
     },
     "372864": {
       "game_id": "372864",
@@ -20418,7 +22147,17 @@
       "latest_edge": 2.4573937155958707,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-19T14:36:54-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -3.0,
+        "quote_age_minutes": 83.1,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-19T14:36:54-08:00",
+        "tip_has_passed": true
+      }
     },
     "372873": {
       "game_id": "372873",
@@ -20519,7 +22258,17 @@
       "latest_edge": 2.3528478227663654,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-20T14:32:20-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 207.67,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-20T14:32:20-08:00",
+        "tip_has_passed": true
+      }
     },
     "372879": {
       "game_id": "372879",
@@ -20620,7 +22369,17 @@
       "latest_edge": 2.1624080255397624,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-20T14:32:20-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 2.0,
+        "quote_age_minutes": 87.67,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-20T14:32:20-08:00",
+        "tip_has_passed": true
+      }
     },
     "375165": {
       "game_id": "375165",
@@ -20766,7 +22525,17 @@
       "latest_edge": 2.8378934165304686,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-22T13:14:12-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 2.0,
+        "quote_age_minutes": 45.8,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-22T13:14:12-08:00",
+        "tip_has_passed": true
+      }
     },
     "372901": {
       "game_id": "372901",
@@ -20923,7 +22692,17 @@
       "latest_edge": 2.122608715037172,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-23T14:38:51-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 81.15,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-23T14:38:51-08:00",
+        "tip_has_passed": true
+      }
     },
     "372916": {
       "game_id": "372916",
@@ -20991,7 +22770,17 @@
       "latest_edge": 3.0534975914088243,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 270.82,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-24T11:29:11-08:00",
+        "tip_has_passed": true
+      }
     },
     "378112": {
       "game_id": "378112",
@@ -21059,7 +22848,17 @@
       "latest_edge": 2.3719525783533393,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 330.82,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-24T11:29:11-08:00",
+        "tip_has_passed": true
+      }
     },
     "375276": {
       "game_id": "375276",
@@ -21127,7 +22926,17 @@
       "latest_edge": 2.191610320397779,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 240.82,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-24T11:29:11-08:00",
+        "tip_has_passed": true
+      }
     },
     "378110": {
       "game_id": "378110",
@@ -21195,7 +23004,17 @@
       "latest_edge": 2.0123572118469384,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-24T11:29:11-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 270.82,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-24T11:29:11-08:00",
+        "tip_has_passed": true
+      }
     },
     "372922": {
       "game_id": "372922",
@@ -21408,7 +23227,15 @@
       "latest_edge": 2.0668451407204165,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-25T10:32:50-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "372948": {
       "game_id": "372948",
@@ -21532,7 +23359,15 @@
       "latest_edge": 2.310703123965566,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-27T07:58:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "375408": {
       "game_id": "375408",
@@ -21589,7 +23424,15 @@
       "latest_edge": 2.3360008285737703,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-28T01:55:21-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "no_later_same_book_qc_quote",
+        "points": null,
+        "quote_age_minutes": null,
+        "timestamp_source": null,
+        "near_tip": false,
+        "true_closing_line": false
+      }
     },
     "375468": {
       "game_id": "375468",
@@ -21657,7 +23500,17 @@
       "latest_edge": 2.362408327776086,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-29T07:59:27-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 300.55,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-29T07:59:27-08:00",
+        "tip_has_passed": true
+      }
     },
     "372974": {
       "game_id": "372974",
@@ -21725,7 +23578,17 @@
       "latest_edge": 2.203743839951964,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-29T07:59:27-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 300.55,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-11-29T07:59:27-08:00",
+        "tip_has_passed": true
+      }
     },
     "372971": {
       "game_id": "372971",
@@ -21804,7 +23667,17 @@
       "latest_edge": 2.1366545225972597,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-11-29T14:10:16-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 19.73,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-11-29T14:10:16-08:00",
+        "tip_has_passed": true
+      }
     },
     "372991": {
       "game_id": "372991",
@@ -21894,7 +23767,17 @@
       "latest_edge": 2.537095328313356,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-12-01T08:05:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -2.0,
+        "quote_age_minutes": 534.95,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-12-01T08:05:03-08:00",
+        "tip_has_passed": true
+      }
     },
     "372996": {
       "game_id": "372996",
@@ -21984,7 +23867,17 @@
       "latest_edge": 2.4437984860310213,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-12-01T08:05:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 354.95,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-12-01T08:05:03-08:00",
+        "tip_has_passed": true
+      }
     },
     "372990": {
       "game_id": "372990",
@@ -22074,7 +23967,17 @@
       "latest_edge": 2.2828594214621303,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-12-01T08:05:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -1.0,
+        "quote_age_minutes": 504.95,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-12-01T08:05:03-08:00",
+        "tip_has_passed": true
+      }
     },
     "375565": {
       "game_id": "375565",
@@ -22186,7 +24089,17 @@
       "latest_edge": 2.4949200492467862,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-12-03T13:14:03-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 165.95,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-12-03T13:14:03-08:00",
+        "tip_has_passed": true
+      }
     },
     "375583": {
       "game_id": "375583",
@@ -22298,7 +24211,17 @@
       "latest_edge": 2.344396436199098,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-12-04T14:30:35-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 29.42,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": true,
+        "true_closing_line": false,
+        "observed_at": "2026-12-04T14:30:35-08:00",
+        "tip_has_passed": true
+      }
     },
     "373060": {
       "game_id": "373060",
@@ -22421,7 +24344,17 @@
       "latest_edge": 2.621956902713865,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-12-05T14:53:59-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 3.0,
+        "quote_age_minutes": 66.02,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-12-05T14:53:59-08:00",
+        "tip_has_passed": true
+      }
     },
     "373063": {
       "game_id": "373063",
@@ -22500,7 +24433,17 @@
       "latest_edge": 2.026535108690459,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-12-05T09:02:53-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 0.0,
+        "quote_age_minutes": 117.12,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-12-05T09:02:53-08:00",
+        "tip_has_passed": true
+      }
     },
     "375677": {
       "game_id": "375677",
@@ -22590,7 +24533,17 @@
       "latest_edge": 2.1774138262824136,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-12-06T08:58:38-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": -3.0,
+        "quote_age_minutes": 61.37,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-12-06T08:58:38-08:00",
+        "tip_has_passed": true
+      }
     },
     "375687": {
       "game_id": "375687",
@@ -22680,7 +24633,17 @@
       "latest_edge": 2.13376470009377,
       "latest_provider": "Draft Kings",
       "latest_snapshot_pt": "2026-12-06T08:58:38-08:00",
-      "settlement_source": "CBBD /games explicit final"
+      "settlement_source": "CBBD /games explicit final",
+      "clv_audit": {
+        "status": "same_book_pretip_proxy",
+        "points": 1.0,
+        "quote_age_minutes": 241.37,
+        "timestamp_source": "legacy_scan_timestamp",
+        "near_tip": false,
+        "true_closing_line": false,
+        "observed_at": "2026-12-06T08:58:38-08:00",
+        "tip_has_passed": true
+      }
     }
   },
   "totals_v3_summary": {
@@ -22709,7 +24672,7 @@
   "line_shopping_watchlist": {
     "scan_date": "2026-12-06",
     "status": "OK",
-    "scanner_timestamp_pt": "2026-12-06T15:45:57-08:00",
+    "scanner_timestamp_pt": "2026-12-06T15:49:54-08:00",
     "near_miss_ats": [
       {
         "game_id": "375673",
@@ -22721,7 +24684,7 @@
         "kp_location": "Home",
         "venue_verified": true,
         "provider": "Draft Kings",
-        "snapshot_pt": "2026-12-06T15:45:57-08:00",
+        "snapshot_pt": "2026-12-06T15:49:54-08:00",
         "actual_price_verified": false,
         "watch_only": true,
         "rescore_required": true,
@@ -22746,7 +24709,7 @@
         "kp_location": "Home",
         "venue_verified": true,
         "provider": "Draft Kings",
-        "snapshot_pt": "2026-12-06T15:45:57-08:00",
+        "snapshot_pt": "2026-12-06T15:49:54-08:00",
         "actual_price_verified": false,
         "watch_only": true,
         "rescore_required": true,
@@ -22820,8 +24783,8 @@
   "qualification_funnel": {
     "schema": 1,
     "scan_date": "2026-12-06",
-    "scanner_timestamp_pt": "2026-12-06T15:45:57-08:00",
-    "workflow_run_id": "47718091023",
+    "scanner_timestamp_pt": "2026-12-06T15:49:54-08:00",
+    "workflow_run_id": "47718467820",
     "workflow_run_attempt": "1",
     "status": "OK",
     "line_games": 41,
@@ -22914,5 +24877,192 @@
       }
     },
     "note": "Counts are per scan, not unique season games. Primary reasons are exclusive; overlapping reasons are not. Near misses are diagnostic only, require fresh line and frozen-model rescore. No model or entry changes."
+  },
+  "clv_audit": {
+    "status": "OK",
+    "models": {
+      "plays": {
+        "name": "ATS v4",
+        "entries": 16,
+        "coverage": {
+          "no_later_same_book_qc_quote": 7,
+          "same_book_pretip_proxy": 9,
+          "later_same_book": 9,
+          "near_tip_proxy": 2,
+          "legacy_scan_timestamp": 2
+        },
+        "observed_near_tip_mean_points": null,
+        "observed_near_tip_positive_pct": null,
+        "performance_by_clv_sign": {
+          "positive": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          },
+          "flat": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          },
+          "negative": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          }
+        }
+      },
+      "totals_plays": {
+        "name": "Totals v1",
+        "entries": 61,
+        "coverage": {
+          "no_later_same_book_qc_quote": 17,
+          "same_book_pretip_proxy": 44,
+          "later_same_book": 44,
+          "near_tip_proxy": 11,
+          "legacy_scan_timestamp": 11
+        },
+        "observed_near_tip_mean_points": null,
+        "observed_near_tip_positive_pct": null,
+        "performance_by_clv_sign": {
+          "positive": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          },
+          "flat": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          },
+          "negative": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          }
+        }
+      },
+      "totals_v2_plays": {
+        "name": "Totals v2 shadow",
+        "entries": 32,
+        "coverage": {
+          "no_later_same_book_qc_quote": 9,
+          "same_book_pretip_proxy": 23,
+          "later_same_book": 23,
+          "near_tip_proxy": 4,
+          "legacy_scan_timestamp": 4
+        },
+        "observed_near_tip_mean_points": null,
+        "observed_near_tip_positive_pct": null,
+        "performance_by_clv_sign": {
+          "positive": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          },
+          "flat": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          },
+          "negative": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          }
+        }
+      },
+      "totals_v3_plays": {
+        "name": "Totals v3 shadow",
+        "entries": 86,
+        "coverage": {
+          "no_later_same_book_qc_quote": 19,
+          "same_book_pretip_proxy": 67,
+          "later_same_book": 67,
+          "near_tip_proxy": 16,
+          "legacy_scan_timestamp": 16
+        },
+        "observed_near_tip_mean_points": null,
+        "observed_near_tip_positive_pct": null,
+        "performance_by_clv_sign": {
+          "positive": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          },
+          "flat": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          },
+          "negative": {
+            "plays": 0,
+            "wins": 0,
+            "losses": 0,
+            "pushes": 0,
+            "profit_units": 0.0,
+            "roi_flat_risk": null
+          }
+        }
+      }
+    },
+    "near_tip_minutes": 60,
+    "note": "Last-observed same-book point proxy only; no true close, no price CLV, no entry changes. Performance uses response-observed near-tip quotes and explicit final grades."
+  },
+  "market_coverage": {
+    "status": "OK",
+    "date": "2026-12-06",
+    "observed_at_utc": "2026-12-06T23:49:54.079181+00:00",
+    "games": 3,
+    "provider_count": 2,
+    "multi_book_games": 3,
+    "multi_total_games": 3,
+    "total_disagreement_games": 3,
+    "median_total_range_points": 0.5,
+    "providers": {
+      "bovada": {
+        "games": 3,
+        "totals": 3,
+        "raw_spreads": 3
+      },
+      "draftkings": {
+        "games": 3,
+        "totals": 3,
+        "raw_spreads": 3
+      }
+    },
+    "note": "Aggregate research only; raw spreads are unverified; no executable prices or actual wagers."
   }
 }
