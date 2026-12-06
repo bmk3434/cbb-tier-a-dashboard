@@ -43,6 +43,10 @@
     <div class="tag">ATS + Totals</div>
   </div>
   <div class="grid" id="combined-kpis"></div>
+  <section class="section" id="availability-shadow"><h3>Player availability challenger · paper only</h3>
+  <p class="desc">Uncalibrated sensitivity experiment. Requires both teams' current official reports and pregame incremental rotation-impact estimates. Missing reports never mean healthy. No changes to official entries.</p>
+  <div class="card" id="availability-data">Awaiting verified inputs.</div>
+  </section>
   <section class="section" id="clv-quality">
     <h3>Closing-line value quality &amp; sportsbook coverage</h3>
     <p class="desc">Strict same-book point proxy: a later QC-passed quote before tip, within 60 minutes of scheduled start. Response observation time is not a sportsbook quote timestamp. No true closing prices or cash-ticket sync.</p>
@@ -426,6 +430,16 @@ async function boot(){
  try{
   const res=await fetch('data/state.json',{cache:'no-store'});if(!res.ok)throw new Error('State file unavailable');const s=await res.json();
   document.getElementById('updated').textContent=s.last_updated_pt?`Updated ${s.last_updated_pt.replace('T',' ')}`:'Not run yet';
+  const av=s.availability_shadow;
+  if(av){
+    const m=av.metrics||{}, c=av.last_scan||{};
+    const target=document.getElementById('availability-data');
+    target.textContent=[av.status,'Last scan '+(c.date||'—')+' · '+(c.scored??'—')+' scored · input '+(c.input_present?'present':'not verified'),
+      ...Object.entries(c.coverage||{}).map(([k,v])=>k+': '+v),
+      'Matched final samples: '+(av.finals??0),
+      ...Object.entries(m).map(([k,v])=>k+' MAE baseline / challenger: '+(v.baseline_mae??'—')+' / '+(v.challenger_mae??'—'))].join('\n');
+    target.style.whiteSpace='pre-wrap';
+  }
   const cq=s.clv_audit, mc=s.market_coverage;
   const quality=document.getElementById('clv-quality-data');
   if(cq?.status==='OK'){
