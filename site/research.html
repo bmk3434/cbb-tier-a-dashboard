@@ -43,6 +43,12 @@
     <div class="tag">ATS + Totals</div>
   </div>
   <div class="grid" id="combined-kpis"></div>
+  <section class="section" id="clv-quality">
+    <h3>Closing-line value quality &amp; sportsbook coverage</h3>
+    <p class="desc">Strict same-book point proxy: a later QC-passed quote before tip, within 60 minutes of scheduled start. Response observation time is not a sportsbook quote timestamp. No true closing prices or cash-ticket sync.</p>
+    <div class="card" id="clv-quality-data">Awaiting audited scan.</div>
+    <div class="card" id="market-coverage-data" style="margin-top:12px">Awaiting market coverage.</div>
+  </section>
 
   <div class="section" id="line-shopping-watchlist">
     <h3>Line-Shopping Near-Miss Watchlist</h3>
@@ -73,7 +79,7 @@
     <div>
       <h3>ATS forward-test history</h3>
       <div class="desc">Research record uses the automated scanner entry line, not your personal wager line.</div>
-      <div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Bet</th><th>Entry</th><th>Close proxy</th><th>CLV</th><th>Result</th><th>P/L</th></tr></thead><tbody id="ats-history"></tbody></table></div><div id="ats-history-empty" class="empty" hidden>No tracked ATS plays yet.</div></div>
+      <div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Bet</th><th>Entry</th><th>Close proxy</th><th>Legacy CLV proxy</th><th>Result</th><th>P/L</th></tr></thead><tbody id="ats-history"></tbody></table></div><div id="ats-history-empty" class="empty" hidden>No tracked ATS plays yet.</div></div>
     </div>
     <div>
       <h3>ATS frozen rules</h3>
@@ -112,7 +118,7 @@
     <div>
       <h3>Totals forward-test history</h3>
       <div class="desc">Totals CLV proxy is signed in the favorable direction: higher is better for an Over entry, lower is better for an Under entry.</div>
-      <div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Bet</th><th>Entry</th><th>Close proxy</th><th>CLV</th><th>Official</th><th>Regulation</th><th>OT</th><th>P/L</th></tr></thead><tbody id="totals-history"></tbody></table></div><div id="totals-history-empty" class="empty" hidden>No tracked totals plays yet.</div></div>
+      <div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Bet</th><th>Entry</th><th>Close proxy</th><th>Legacy CLV proxy</th><th>Official</th><th>Regulation</th><th>OT</th><th>P/L</th></tr></thead><tbody id="totals-history"></tbody></table></div><div id="totals-history-empty" class="empty" hidden>No tracked totals plays yet.</div></div>
     </div>
     <div>
       <h3>Totals frozen rules</h3>
@@ -174,7 +180,7 @@
     <div>
       <h3>V2 prospective shadow history</h3>
       <div class="desc">Tracked exactly like v1—official result, regulation result, overtime and CLV—but never included in our real-model combined record.</div>
-      <div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Shadow</th><th>Entry</th><th>Close proxy</th><th>CLV</th><th>Official</th><th>Regulation</th><th>OT</th><th>Shadow P/L</th></tr></thead><tbody id="totals-v2-history"></tbody></table></div><div id="totals-v2-history-empty" class="empty" hidden>No tracked v2 shadow plays yet.</div></div>
+      <div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Shadow</th><th>Entry</th><th>Close proxy</th><th>Legacy CLV proxy</th><th>Official</th><th>Regulation</th><th>OT</th><th>Shadow P/L</th></tr></thead><tbody id="totals-v2-history"></tbody></table></div><div id="totals-v2-history-empty" class="empty" hidden>No tracked v2 shadow plays yet.</div></div>
     </div>
     <div>
       <h3>V2 weighting design</h3>
@@ -350,11 +356,11 @@ function totalStatus(p){return p.entry_total!=null?'<span class="badge bet">ACTI
 function cards(el,m,kind){
  let arr;
  if(kind==='COMBINED'){
-  arr=[['Total plays',m.entered_plays??0,'ATS + totals entries'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'combined'],['Profit',m.profit_units==null?'—':signed(m.profit_units,2)+'u','flat-unit result'],['ROI',pct(m.roi),'combined'],['Avg CLV',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
+  arr=[['Total plays',m.entered_plays??0,'ATS + totals entries'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'combined'],['Profit',m.profit_units==null?'—':signed(m.profit_units,2)+'u','flat-unit result'],['ROI',pct(m.roi),'combined'],['Legacy CLV proxy',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
  }else if(kind==='ATS'){
-  arr=[['Today actionable',m.today_actionable??0,'first qualified lines'],['Today review',m.today_review??0,'neutral/QC'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'ATS'],['ROI',pct(m.roi),'scanner-entry test'],['Avg CLV',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
+  arr=[['Today actionable',m.today_actionable??0,'first qualified lines'],['Today review',m.today_review??0,'neutral/QC'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'ATS'],['ROI',pct(m.roi),'scanner-entry test'],['Legacy CLV proxy',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
  }else{
-  arr=[['Today plays',m.today_actionable??0,'qualified totals'],['Tracked',m.tracked_candidates??0,'prospective candidates'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'O/U'],['ROI',pct(m.roi),'scanner-entry test'],['Avg CLV',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
+  arr=[['Today plays',m.today_actionable??0,'qualified totals'],['Tracked',m.tracked_candidates??0,'prospective candidates'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'O/U'],['ROI',pct(m.roi),'scanner-entry test'],['Legacy CLV proxy',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
  }
  document.getElementById(el).innerHTML=arr.map(c=>`<div class="card kpi"><div class="label">${c[0]}</div><div class="value">${c[1]}</div><div class="hint">${c[2]}</div></div>`).join('');
 }
@@ -377,7 +383,7 @@ function totalsV2Cards(m){
   ['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'shadow only'],
   ['Win rate',pct(m.win_pct),'not a betting record'],
   ['Shadow ROI',pct(m.roi),'diagnostic only'],
-  ['Avg CLV',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']
+  ['Legacy CLV proxy',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']
  ];
  document.getElementById('totals-v2-kpis').innerHTML=arr.map(c=>`<div class="card kpi"><div class="label">${c[0]}</div><div class="value">${c[1]}</div><div class="hint">${c[2]}</div></div>`).join('');
 }
@@ -420,6 +426,24 @@ async function boot(){
  try{
   const res=await fetch('data/state.json',{cache:'no-store'});if(!res.ok)throw new Error('State file unavailable');const s=await res.json();
   document.getElementById('updated').textContent=s.last_updated_pt?`Updated ${s.last_updated_pt.replace('T',' ')}`:'Not run yet';
+  const cq=s.clv_audit, mc=s.market_coverage;
+  const quality=document.getElementById('clv-quality-data');
+  if(cq?.status==='OK'){
+    const lines=Object.values(cq.models).map(m=>{
+      const c=m.coverage||{},g=m.performance_by_clv_sign||{};
+      return [m.name, 'entries '+m.entries, 'later same-book '+(c.later_same_book||0), 'near-tip '+(c.near_tip_proxy||0),
+        'response-timed '+(c.response_observation||0), 'mean points '+(m.observed_near_tip_mean_points??'—'),
+        'positive / flat / negative verified-final samples '+['positive','flat','negative'].map(k=>g[k]?.plays||0).join(' / ')].join(' · ');
+    });
+    quality.textContent=lines.join('\n'); quality.style.whiteSpace='pre-wrap';
+  }
+  const market=document.getElementById('market-coverage-data');
+  if(mc?.status==='OK'){
+    market.textContent=['Observed '+(mc.observed_at_utc||'no rows'),mc.games+' games across '+mc.provider_count+' providers',
+      mc.multi_book_games+' multi-book games; '+mc.total_disagreement_games+' with different totals',
+      ...Object.entries(mc.providers||{}).map(([k,v])=>k+': '+v.games+' games / '+v.totals+' totals / '+v.raw_spreads+' raw spreads')].join('\n');
+    market.style.whiteSpace='pre-wrap';
+  }
   cards('combined-kpis',s.combined_summary||{},'COMBINED');cards('ats-kpis',s.summary||{},'ATS');cards('totals-kpis',s.totals_summary||{},'TOTALS');totalsRegCards(s.totals_summary||{});totalsV2Cards(s.totals_v2_summary||{});
 
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
