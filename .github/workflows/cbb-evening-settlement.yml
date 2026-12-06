@@ -5,6 +5,8 @@ on:
     paths:
       - 'cbb_evening_settlement.py'
       - 'cbb_api_usage.py'
+      - 'cbb_qualification_funnel.py'
+      - 'test_cbb_qualification_funnel.py'
       - 'test_cbb_api_usage.py'
       - 'cbb_research_settlement.py'
       - 'cbb_public_settlement.py'
@@ -29,7 +31,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'numpy==2.4.1'
-      - run: python -m unittest -v test_cbb_public_settlement test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow test_cbb_api_usage
+      - run: python -m unittest -v test_cbb_public_settlement test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow test_cbb_api_usage test_cbb_qualification_funnel
   settle:
     needs: offline-tests
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
