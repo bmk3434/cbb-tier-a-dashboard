@@ -12,6 +12,8 @@ on:
     branches: [main]
     paths:
       - 'cbb_tierA_scanner.py'
+      - 'cbb_clv_audit.py'
+      - 'test_cbb_clv_audit.py'
       - 'cbb_qualification_funnel.py'
       - 'test_cbb_qualification_funnel.py'
       - 'cbb_api_usage.py'
@@ -119,7 +121,7 @@ jobs:
         if: steps.slot.outputs.skip != 'true'
         run: |
           python -m py_compile cbb_tierA_scanner.py dashboard_sync.py test_cbb_venue_qc.py test_dashboard_venue_qc.py test_cbb_line_shopping_watchlist.py
-          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage test_cbb_qualification_funnel
+          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit
           python - <<'PY'
           import base64, io, json, joblib
           from pathlib import Path
