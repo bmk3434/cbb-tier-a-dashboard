@@ -836,6 +836,7 @@ def main() -> int:
         {"season": SEASON, "startDateRange": start_utc, "endDateRange": end_utc},
         cbbd_key,
     )
+    quote_observed_utc = datetime.now(timezone.utc)
     if not isinstance(today_lines, list):
         raise RuntimeError("Unexpected CBBD lines response.")
 
@@ -844,7 +845,7 @@ def main() -> int:
         try:
             market_path.unlink(missing_ok=True)
             from cbb_market_history import capture
-            stats = capture(market_path, today_lines, target_date.isoformat(), datetime.now(timezone.utc))
+            stats = capture(market_path, today_lines, target_date.isoformat(), quote_observed_utc)
             print(f"MARKET_CAPTURE={stats}")
         except Exception:
             market_path.unlink(missing_ok=True)
@@ -1066,6 +1067,7 @@ def main() -> int:
 
         result = {
             "Run_Timestamp_PT": datetime.now(LOCAL_TZ).isoformat(timespec="seconds"),
+            "Quote_Observed_UTC": quote_observed_utc.isoformat(),
             "Game_Date": target_date.isoformat(),
             "Game_ID": game.get("gameId"),
             "Start_UTC": game.get("startDate"),
@@ -1153,7 +1155,7 @@ def main() -> int:
     totals_v3_candidates.sort(key=lambda r: (not bool(r["Totals_V3_Trackable_Shadow"]), -float(r["Totals_V3_Edge"]), str(r["Start_UTC"])))
 
     fields = [
-        "Run_Timestamp_PT", "Game_Date", "Game_ID", "Start_UTC", "Away_Team", "Home_Team",
+        "Run_Timestamp_PT", "Quote_Observed_UTC", "Game_Date", "Game_ID", "Start_UTC", "Away_Team", "Home_Team",
         "Neutral_Site", "CBBD_Neutral_Site", "KP_Location", "Venue_Verified", "Provider", "Provider_Status", "Home_Spread", "Market_Total",
         "Home_Moneyline", "Away_Moneyline", "Model_Bet", "Bet_Side", "Bet_Spread",
         "V4_Predicted_ATS_Edge", "V4_Edge", "V4_Home_Cover_Prob", "V4_Confidence",
