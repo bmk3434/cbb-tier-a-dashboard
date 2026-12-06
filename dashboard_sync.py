@@ -1063,6 +1063,11 @@ def main() -> int:
     state["line_shopping_watchlist"] = build_line_shopping_watchlist(target)
     from cbb_qualification_funnel import read_report
     state["qualification_funnel"] = read_report(OUTPUT, target)
+    from cbb_availability_shadow import read_public as read_availability
+    availability = read_availability(OUTPUT, target)
+    if availability["status"] == "UNAVAILABLE" and state.get("availability_shadow",{}).get("version"):
+        availability = {**state["availability_shadow"], "status":"STALE_OR_UNAVAILABLE"}
+    state["availability_shadow"] = availability
     from cbb_health_telemetry import usage_snapshot, model_integrity
     state["prediction_api_usage"] = usage_snapshot("prediction")
     state["model_integrity"] = model_integrity()
