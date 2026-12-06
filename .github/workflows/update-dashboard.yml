@@ -18,6 +18,8 @@ on:
       - 'test_cbb_qualification_funnel.py'
       - 'cbb_api_usage.py'
       - 'cbb_health_telemetry.py'
+      - 'cbb_availability_shadow.py'
+      - 'test_cbb_availability_shadow.py'
       - 'test_cbb_health_telemetry.py'
       - 'site/health.html'
       - 'site/health.js'
@@ -125,7 +127,7 @@ jobs:
         if: steps.slot.outputs.skip != 'true'
         run: |
           python -m py_compile cbb_tierA_scanner.py dashboard_sync.py test_cbb_venue_qc.py test_dashboard_venue_qc.py test_cbb_line_shopping_watchlist.py
-          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry
+          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry test_cbb_availability_shadow
           python - <<'PY'
           import base64, io, json, joblib
           from pathlib import Path
@@ -210,6 +212,14 @@ jobs:
           path: output/qualification_funnel_*.json
           if-no-files-found: warn
           retention-days: 90
+
+      - name: Evaluate private player-availability research (paper only)
+        if: github.ref == 'refs/heads/main' && steps.slot.outputs.skip != 'true' && steps.scanner.outputs.skipped != 'true'
+        continue-on-error: true
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+          CBB_TARGET_DATE: ${{ steps.date.outputs.today }}
+        run: python cbb_availability_shadow.py
 
       - name: Sync persistent dashboard state and settle games
         id: sync
