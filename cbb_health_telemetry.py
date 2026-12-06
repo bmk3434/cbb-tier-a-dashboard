@@ -18,5 +18,5 @@ def usage_snapshot(kind):
 def model_integrity():
     return {"status":"PASS" if os.getenv("CBB_MODEL_PREFLIGHT_PASSED")=="true" else "UNKNOWN",
             "workflow_run_id":os.getenv("GITHUB_RUN_ID"),"workflow_run_attempt":os.getenv("GITHUB_RUN_ATTEMPT"),
-            "commit_sha":os.getenv("GITHUB_SHA"),
+            "commit_sha":os.getenv("CBB_MODEL_PREFLIGHT_SHA"),
             "scope":"Locked dependency/runtime and frozen-model preflight in prediction workflow; not a profitability assessment."}
