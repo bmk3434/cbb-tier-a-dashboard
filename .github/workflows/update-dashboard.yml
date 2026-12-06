@@ -18,6 +18,7 @@ on:
       - 'test_cbb_qualification_funnel.py'
       - 'cbb_api_usage.py'
       - 'cbb_health_telemetry.py'
+      - 'test_cbb_health_telemetry.py'
       - 'site/health.html'
       - 'site/health.js'
       - 'test_cbb_api_usage.py'
@@ -124,7 +125,7 @@ jobs:
         if: steps.slot.outputs.skip != 'true'
         run: |
           python -m py_compile cbb_tierA_scanner.py dashboard_sync.py test_cbb_venue_qc.py test_dashboard_venue_qc.py test_cbb_line_shopping_watchlist.py
-          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit
+          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry
           python - <<'PY'
           import base64, io, json, joblib
           from pathlib import Path
@@ -153,6 +154,7 @@ jobs:
           print("Totals v3 experimental shadow preflight OK:", len(v3["features"]), "features, alpha", v3["ridge_alpha"], "priority", v3["priority_order"])
           PY
           echo "CBB_MODEL_PREFLIGHT_PASSED=true" >> "$GITHUB_ENV"
+          echo "CBB_MODEL_PREFLIGHT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
       - name: Restore CBBD team-history cache
         if: steps.slot.outputs.skip != 'true'
