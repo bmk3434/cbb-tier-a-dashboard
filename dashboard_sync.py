@@ -1050,6 +1050,10 @@ def main() -> int:
     state["runs"].append({
         "timestamp_pt": stamp,
         "date": target,
+        "scan_slot_pt": os.environ.get("CBB_SCAN_SLOT") or None,
+        "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+        "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        "workflow_trigger": os.environ.get("GITHUB_EVENT_NAME"),
         "new_candidates": created,
         "near_miss_ats": len(state["line_shopping_watchlist"]["near_miss_ats"]),
         "near_miss_totals": len(state["line_shopping_watchlist"]["near_miss_totals"]),
