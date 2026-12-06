@@ -77,6 +77,8 @@ def main():
     report=update_shadow(token,index,observed,days)
     if report is not None:
         (ds.SITE_DATA/"totals-v4-shadow.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
+    from cbb_health_telemetry import usage_snapshot
+    state["evening_api_usage"]=usage_snapshot("evening_settlement")
     serialized=json.dumps(state,indent=2,sort_keys=False,allow_nan=False)+"\n"
     ds.STATE_PATH.write_text(serialized,encoding="utf-8")
     ds.SITE_STATE_PATH.write_text(serialized,encoding="utf-8")
