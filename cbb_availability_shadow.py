@@ -161,7 +161,10 @@ def run_scan(token,day,path):
         if s["Game_Date"]!=day:raise ValueError("scan date mismatch")
         p,reason=evaluate(s,reports.get(s["Game_ID"]),datetime.now(timezone.utc))
         counts[reason]+=1
-        if p and p["gid"] not in ledger["entries"]:ledger["entries"][p["gid"]]=p
+        if p and p["gid"] not in ledger["entries"]:
+            # Freeze exact reviewed input alongside forecasts in the private ledger.
+            p["input_evidence"]=reports[p["gid"]]
+            ledger["entries"][p["gid"]]=p
     now=datetime.now(timezone.utc)
     ledger["last_scan"]={"date":day,"run":os.getenv("GITHUB_RUN_ID"),"attempt":os.getenv("GITHUB_RUN_ATTEMPT"),
                          "scored":len(rows),"coverage":dict(counts),"input_present":bool(obj)}
