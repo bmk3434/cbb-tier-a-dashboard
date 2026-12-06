@@ -70,6 +70,8 @@ def main():
     index=fetch_games(key,min(dates),max(dates))
     observed=datetime.now(timezone.utc)
     counts=apply_public(state,index,observed,days)
+    from cbb_clv_audit import summarize as summarize_clv
+    state['clv_audit']=summarize_clv(state,observed)
     for d,games in expected.items():
         if games:settle_day(token,d.isoformat(),games,index)
     report=update_shadow(token,index,observed,days)
