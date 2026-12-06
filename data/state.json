@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "last_updated_pt": "2026-12-06T15:13:14-08:00",
+  "last_updated_pt": "2026-12-06T15:35:02-08:00",
   "status": "OK",
   "plays": {
     "374584": {
@@ -696,7 +696,8 @@
       "latest_provider": "Draft Kings",
       "latest_edge": 2.0641478348408455,
       "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
-      "ats_margin_selected_side": 0.5
+      "ats_margin_selected_side": 0.5,
+      "settlement_source": "CBBD /games explicit final"
     },
     "372762": {
       "game_id": "372762",
@@ -877,7 +878,8 @@
       "latest_provider": "Draft Kings",
       "latest_edge": 2.298877501344701,
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "ats_margin_selected_side": 0.5
+      "ats_margin_selected_side": 0.5,
+      "settlement_source": "CBBD /games explicit final"
     },
     "374845": {
       "game_id": "374845",
@@ -1058,7 +1060,8 @@
       "latest_provider": "Draft Kings",
       "latest_edge": 2.2060765730539598,
       "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
-      "ats_margin_selected_side": -6.5
+      "ats_margin_selected_side": -6.5,
+      "settlement_source": "CBBD /games explicit final"
     },
     "374873": {
       "game_id": "374873",
@@ -1148,7 +1151,8 @@
       "latest_provider": "Draft Kings",
       "latest_edge": 1.7561571057210343,
       "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
-      "ats_margin_selected_side": -9.5
+      "ats_margin_selected_side": -9.5,
+      "settlement_source": "CBBD /games explicit final"
     },
     "374953": {
       "game_id": "374953",
@@ -1238,7 +1242,8 @@
       "latest_provider": "Draft Kings",
       "latest_edge": 2.393973353019823,
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "ats_margin_selected_side": 13.5
+      "ats_margin_selected_side": 13.5,
+      "settlement_source": "CBBD /games explicit final"
     },
     "372781": {
       "game_id": "372781",
@@ -1328,7 +1333,8 @@
       "latest_provider": "Draft Kings",
       "latest_edge": 2.1046652498957945,
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "ats_margin_selected_side": 1.5
+      "ats_margin_selected_side": 1.5,
+      "settlement_source": "CBBD /games explicit final"
     },
     "374924": {
       "game_id": "374924",
@@ -1405,7 +1411,8 @@
       "latest_provider": "Draft Kings",
       "latest_edge": 1.7811408317736963,
       "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
-      "ats_margin_selected_side": 14.5
+      "ats_margin_selected_side": 14.5,
+      "settlement_source": "CBBD /games explicit final"
     },
     "372820": {
       "game_id": "372820",
@@ -5232,6 +5239,25 @@
       "new_totals_v3_shadow_candidates": 0,
       "newly_settled_totals_v3_shadow": 1,
       "new_regulation_audits": 1
+    },
+    {
+      "timestamp_pt": "2026-12-06T15:35:02-08:00",
+      "date": "2026-12-06",
+      "scan_slot_pt": null,
+      "workflow_run_id": "47717019834",
+      "workflow_run_attempt": "1",
+      "workflow_trigger": "push",
+      "new_candidates": 0,
+      "near_miss_ats": 1,
+      "near_miss_totals": 1,
+      "newly_settled": 0,
+      "new_totals_candidates": 0,
+      "newly_settled_totals": 0,
+      "new_totals_v2_shadow_candidates": 0,
+      "newly_settled_totals_v2_shadow": 0,
+      "new_totals_v3_shadow_candidates": 0,
+      "newly_settled_totals_v3_shadow": 0,
+      "new_regulation_audits": 0
     }
   ],
   "summary": {
@@ -6976,7 +7002,8 @@
       "latest_model_total": 147.9638732804829,
       "latest_edge": 2.463873280482886,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374795": {
       "game_id": "374795",
@@ -7118,7 +7145,8 @@
       "latest_model_total": 145.83067602454005,
       "latest_edge": 2.3306760245400486,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372730": {
       "game_id": "372730",
@@ -7260,7 +7288,8 @@
       "latest_model_total": 146.81127456547114,
       "latest_edge": 2.3112745654711406,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374785": {
       "game_id": "374785",
@@ -7402,7 +7431,8 @@
       "latest_model_total": 155.740147016011,
       "latest_edge": 2.240147016011,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372729": {
       "game_id": "372729",
@@ -7544,7 +7574,8 @@
       "latest_model_total": 164.6322199170367,
       "latest_edge": 2.1322199170367027,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374798": {
       "game_id": "374798",
@@ -7686,7 +7717,8 @@
       "latest_model_total": 142.50178390800252,
       "latest_edge": 2.0017839080025306,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372753": {
       "game_id": "372753",
@@ -7850,7 +7882,8 @@
       "latest_model_total": 160.23748728185407,
       "latest_edge": 2.7374872818540688,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374837": {
       "game_id": "374837",
@@ -8014,7 +8047,8 @@
       "latest_model_total": 168.21641578036989,
       "latest_edge": 2.7164157803698794,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374853": {
       "game_id": "374853",
@@ -8178,7 +8212,8 @@
       "latest_model_total": 160.0524385020171,
       "latest_edge": 2.552438502017102,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372746": {
       "game_id": "372746",
@@ -8342,7 +8377,8 @@
       "latest_model_total": 149.9795292842696,
       "latest_edge": 2.479529284269603,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372757": {
       "game_id": "372757",
@@ -8506,7 +8542,8 @@
       "latest_model_total": 130.72908271150078,
       "latest_edge": 2.229082711500786,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372761": {
       "game_id": "372761",
@@ -8670,7 +8707,8 @@
       "latest_model_total": 160.5955855468379,
       "latest_edge": 2.0955855468379068,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372770": {
       "game_id": "372770",
@@ -8768,7 +8806,8 @@
       "latest_model_total": 160.50740287198016,
       "latest_edge": 3.0074028719801658,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00"
+      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372763": {
       "game_id": "372763",
@@ -8866,7 +8905,8 @@
       "latest_model_total": 140.98826663656823,
       "latest_edge": 2.4882666365682287,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00"
+      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374869": {
       "game_id": "374869",
@@ -8964,7 +9004,8 @@
       "latest_model_total": 154.6126374520193,
       "latest_edge": 2.1126374520192943,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00"
+      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374912": {
       "game_id": "374912",
@@ -9062,7 +9103,8 @@
       "latest_model_total": 163.12425618008595,
       "latest_edge": 2.624256180085952,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-12T14:30:25-08:00"
+      "latest_snapshot_pt": "2026-11-12T14:30:25-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374931": {
       "game_id": "374931",
@@ -9149,7 +9191,8 @@
       "latest_model_total": 164.11353830059994,
       "latest_edge": 3.6135383005999446,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372791": {
       "game_id": "372791",
@@ -9236,7 +9279,8 @@
       "latest_model_total": 160.05070509073795,
       "latest_edge": 2.5507050907379574,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372783": {
       "game_id": "372783",
@@ -9323,7 +9367,8 @@
       "latest_model_total": 135.88340264813107,
       "latest_edge": 2.383402648131057,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372780": {
       "game_id": "372780",
@@ -9410,7 +9455,8 @@
       "latest_model_total": 149.78971918664266,
       "latest_edge": 2.2897191866426514,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374943": {
       "game_id": "374943",
@@ -9497,7 +9543,8 @@
       "latest_model_total": 160.54981784804463,
       "latest_edge": 2.049817848044634,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372807": {
       "game_id": "372807",
@@ -9562,7 +9609,8 @@
       "latest_model_total": 155.87563981310726,
       "latest_edge": 2.375639813107269,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-14T07:50:10-08:00"
+      "latest_snapshot_pt": "2026-11-14T07:50:10-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374961": {
       "game_id": "374961",
@@ -9638,7 +9686,8 @@
       "latest_model_total": 152.8452425312634,
       "latest_edge": 2.3452425312634197,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-14T11:15:21-08:00"
+      "latest_snapshot_pt": "2026-11-14T11:15:21-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374975": {
       "game_id": "374975",
@@ -9768,7 +9817,8 @@
       "latest_model_total": 134.54807372520705,
       "latest_edge": 3.048073725207043,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-15T07:52:03-08:00"
+      "latest_snapshot_pt": "2026-11-15T07:52:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "375023": {
       "game_id": "375023",
@@ -9833,7 +9883,8 @@
       "latest_model_total": 139.73156878319926,
       "latest_edge": 2.2315687831992763,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-15T07:52:03-08:00"
+      "latest_snapshot_pt": "2026-11-15T07:52:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "375015": {
       "game_id": "375015",
@@ -9909,7 +9960,8 @@
       "latest_model_total": 140.54428078023042,
       "latest_edge": 2.0442807802304164,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-15T11:15:35-08:00"
+      "latest_snapshot_pt": "2026-11-15T11:15:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "375003": {
       "game_id": "375003",
@@ -12096,7 +12148,8 @@
       "latest_model_total": 145.81797403192178,
       "latest_edge": 2.3179740319217745,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372758": {
       "game_id": "372758",
@@ -12261,7 +12314,8 @@
       "latest_model_total": 159.8280619742333,
       "latest_edge": 2.3280619742332918,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372742": {
       "game_id": "372742",
@@ -12426,7 +12480,8 @@
       "latest_model_total": 168.67344931218318,
       "latest_edge": 2.173449312183174,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372751": {
       "game_id": "372751",
@@ -12591,7 +12646,8 @@
       "latest_model_total": 144.3326262627697,
       "latest_edge": 2.1673737372302866,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374837": {
       "game_id": "374837",
@@ -12756,7 +12812,8 @@
       "latest_model_total": 167.61361567005753,
       "latest_edge": 2.1136156700575195,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374853": {
       "game_id": "374853",
@@ -12921,7 +12978,8 @@
       "latest_model_total": 159.58693008110166,
       "latest_edge": 2.0869300811016624,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372753": {
       "game_id": "372753",
@@ -13086,7 +13144,8 @@
       "latest_model_total": 159.57106731080518,
       "latest_edge": 2.0710673108051765,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372770": {
       "game_id": "372770",
@@ -13185,7 +13244,8 @@
       "latest_model_total": 160.58687456048915,
       "latest_edge": 3.086874560489157,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00"
+      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372769": {
       "game_id": "372769",
@@ -13284,7 +13344,8 @@
       "latest_model_total": 153.51334026634277,
       "latest_edge": 2.0133402663427566,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00"
+      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374912": {
       "game_id": "374912",
@@ -13383,7 +13444,8 @@
       "latest_model_total": 162.58392351864148,
       "latest_edge": 2.0839235186414866,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-12T14:30:25-08:00"
+      "latest_snapshot_pt": "2026-11-12T14:30:25-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372783": {
       "game_id": "372783",
@@ -13471,7 +13533,8 @@
       "latest_model_total": 135.6413778257337,
       "latest_edge": 2.14137782573372,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374931": {
       "game_id": "374931",
@@ -13559,7 +13622,8 @@
       "latest_model_total": 162.62754733215675,
       "latest_edge": 2.1275473321567637,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372791": {
       "game_id": "372791",
@@ -13647,7 +13711,8 @@
       "latest_model_total": 159.53067532693004,
       "latest_edge": 2.030675326930029,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374943": {
       "game_id": "374943",
@@ -13735,7 +13800,8 @@
       "latest_model_total": 160.49776071632638,
       "latest_edge": 1.9977607163263784,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372818": {
       "game_id": "372818",
@@ -13801,7 +13867,8 @@
       "latest_model_total": 133.67262581962376,
       "latest_edge": 2.172625819623747,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-15T07:52:03-08:00"
+      "latest_snapshot_pt": "2026-11-15T07:52:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "375069": {
       "game_id": "375069",
@@ -16055,7 +16122,8 @@
       "latest_model_total": 148.1507359105253,
       "latest_edge": 2.650735910525288,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372736": {
       "game_id": "372736",
@@ -16199,7 +16267,8 @@
       "latest_model_total": 151.93207256867572,
       "latest_edge": 2.5679274313242804,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374785": {
       "game_id": "374785",
@@ -16343,7 +16412,8 @@
       "latest_model_total": 155.89052842468013,
       "latest_edge": 2.3905284246801375,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372737": {
       "game_id": "372737",
@@ -16487,7 +16557,8 @@
       "latest_model_total": 155.80378110132204,
       "latest_edge": 2.3037811013220395,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372729": {
       "game_id": "372729",
@@ -16631,7 +16702,8 @@
       "latest_model_total": 164.68749832108816,
       "latest_edge": 2.1874983210881496,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372730": {
       "game_id": "372730",
@@ -16775,7 +16847,8 @@
       "latest_model_total": 146.64823503739674,
       "latest_edge": 2.1482350373967547,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00"
+      "latest_snapshot_pt": "2026-11-09T14:32:41-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372753": {
       "game_id": "372753",
@@ -16941,7 +17014,8 @@
       "latest_model_total": 160.55756561424135,
       "latest_edge": 3.057565614241343,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374837": {
       "game_id": "374837",
@@ -17107,7 +17181,8 @@
       "latest_model_total": 168.30196123409672,
       "latest_edge": 2.8019612340967157,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374853": {
       "game_id": "374853",
@@ -17273,7 +17348,8 @@
       "latest_model_total": 160.22034786803698,
       "latest_edge": 2.7203478680369755,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372746": {
       "game_id": "372746",
@@ -17439,7 +17515,8 @@
       "latest_model_total": 150.13695260932954,
       "latest_edge": 2.636952609329545,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372757": {
       "game_id": "372757",
@@ -17605,7 +17682,8 @@
       "latest_model_total": 130.70765531213073,
       "latest_edge": 2.2076553121307336,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00"
+      "latest_snapshot_pt": "2026-11-10T14:27:00-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372770": {
       "game_id": "372770",
@@ -17705,7 +17783,8 @@
       "latest_model_total": 160.77358891157152,
       "latest_edge": 3.273588911571523,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00"
+      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372763": {
       "game_id": "372763",
@@ -17805,7 +17884,8 @@
       "latest_model_total": 141.2193464418562,
       "latest_edge": 2.7193464418562123,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00"
+      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374869": {
       "game_id": "374869",
@@ -17905,7 +17985,8 @@
       "latest_model_total": 154.5022852962339,
       "latest_edge": 2.002285296233897,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00"
+      "latest_snapshot_pt": "2026-11-11T14:39:29-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374912": {
       "game_id": "374912",
@@ -18005,7 +18086,8 @@
       "latest_model_total": 163.56837739068462,
       "latest_edge": 3.068377390684606,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-12T14:30:25-08:00"
+      "latest_snapshot_pt": "2026-11-12T14:30:25-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374910": {
       "game_id": "374910",
@@ -18105,7 +18187,8 @@
       "latest_model_total": 151.04097294620493,
       "latest_edge": 2.540972946204945,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-12T14:30:25-08:00"
+      "latest_snapshot_pt": "2026-11-12T14:30:25-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374931": {
       "game_id": "374931",
@@ -18194,7 +18277,8 @@
       "latest_model_total": 164.9719262180812,
       "latest_edge": 4.471926218081182,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372791": {
       "game_id": "372791",
@@ -18283,7 +18367,8 @@
       "latest_model_total": 160.49831279984923,
       "latest_edge": 2.9983127998492196,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372783": {
       "game_id": "372783",
@@ -18372,7 +18457,8 @@
       "latest_model_total": 135.98455899686644,
       "latest_edge": 2.4845589968664523,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372780": {
       "game_id": "372780",
@@ -18461,7 +18547,8 @@
       "latest_model_total": 149.91558765981293,
       "latest_edge": 2.4155876598129256,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374940": {
       "game_id": "374940",
@@ -18550,7 +18637,8 @@
       "latest_model_total": 156.6484569003066,
       "latest_edge": 2.1484569003065994,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00"
+      "latest_snapshot_pt": "2026-11-13T14:30:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374961": {
       "game_id": "374961",
@@ -18628,7 +18716,8 @@
       "latest_model_total": 153.20472084480105,
       "latest_edge": 2.7047208448010474,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-14T11:15:21-08:00"
+      "latest_snapshot_pt": "2026-11-14T11:15:21-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372807": {
       "game_id": "372807",
@@ -18695,7 +18784,8 @@
       "latest_model_total": 156.040323029713,
       "latest_edge": 2.540323029712987,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-14T07:50:10-08:00"
+      "latest_snapshot_pt": "2026-11-14T07:50:10-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "372799": {
       "game_id": "372799",
@@ -18795,7 +18885,8 @@
       "latest_model_total": 151.3347466017443,
       "latest_edge": 2.1652533982556785,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-14T14:22:46-08:00"
+      "latest_snapshot_pt": "2026-11-14T14:22:46-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374973": {
       "game_id": "374973",
@@ -18895,7 +18986,8 @@
       "latest_model_total": 159.65051639492228,
       "latest_edge": 2.1505163949222723,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-14T14:22:46-08:00"
+      "latest_snapshot_pt": "2026-11-14T14:22:46-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "374975": {
       "game_id": "374975",
@@ -19029,7 +19121,8 @@
       "latest_model_total": 135.23410329777263,
       "latest_edge": 3.734103297772636,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-15T07:52:03-08:00"
+      "latest_snapshot_pt": "2026-11-15T07:52:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "375015": {
       "game_id": "375015",
@@ -19107,7 +19200,8 @@
       "latest_model_total": 141.04571154674602,
       "latest_edge": 2.5457115467460145,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-15T11:15:35-08:00"
+      "latest_snapshot_pt": "2026-11-15T11:15:35-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "375023": {
       "game_id": "375023",
@@ -19174,7 +19268,8 @@
       "latest_model_total": 139.74780145193648,
       "latest_edge": 2.2478014519364793,
       "latest_provider": "Draft Kings",
-      "latest_snapshot_pt": "2026-11-15T07:52:03-08:00"
+      "latest_snapshot_pt": "2026-11-15T07:52:03-08:00",
+      "settlement_source": "CBBD /games explicit final"
     },
     "375041": {
       "game_id": "375041",
@@ -22440,7 +22535,7 @@
   "line_shopping_watchlist": {
     "scan_date": "2026-12-06",
     "status": "OK",
-    "scanner_timestamp_pt": "2026-12-06T15:13:14-08:00",
+    "scanner_timestamp_pt": "2026-12-06T15:35:02-08:00",
     "near_miss_ats": [
       {
         "game_id": "375673",
@@ -22452,15 +22547,15 @@
         "kp_location": "Home",
         "venue_verified": true,
         "provider": "Draft Kings",
-        "snapshot_pt": "2026-12-06T15:13:14-08:00",
+        "snapshot_pt": "2026-12-06T15:35:02-08:00",
         "actual_price_verified": false,
         "watch_only": true,
         "rescore_required": true,
         "model": "ATS v4",
         "side": "California",
         "scanner_line": 9.5,
-        "frozen_edge": 0.91,
-        "edge_gap_pts": 0.84,
+        "frozen_edge": 0.908,
+        "edge_gap_pts": 0.842,
         "underdog_gap_pts": 0.0,
         "one_point_better_example": 10.5,
         "qc_status": "OK_NON_NEUTRAL"
@@ -22477,18 +22572,18 @@
         "kp_location": "Home",
         "venue_verified": true,
         "provider": "Draft Kings",
-        "snapshot_pt": "2026-12-06T15:13:14-08:00",
+        "snapshot_pt": "2026-12-06T15:35:02-08:00",
         "actual_price_verified": false,
         "watch_only": true,
         "rescore_required": true,
         "model": "Totals v1",
         "side": "Over",
-        "scanner_line": 151.5,
-        "frozen_edge": 1.184,
-        "half_point_better_example": 151.0,
-        "one_point_better_example": 150.5,
+        "scanner_line": 150.5,
+        "frozen_edge": 1.19,
+        "half_point_better_example": 150.0,
+        "one_point_better_example": 149.5,
         "qc_status": "OK_TOTAL",
-        "edge_gap_pts": 0.816
+        "edge_gap_pts": 0.81
       }
     ],
     "qualified_line_shop_totals": [],
@@ -22499,27 +22594,23 @@
       "qualified_line_shop_totals": 0
     }
   },
-  "last_settlement_pt": "2026-12-06T15:13:14-08:00",
+  "last_settlement_pt": "2026-12-06T15:35:02-08:00",
   "settlement_status": {
     "source": "CBBD /games explicit final",
     "counts": {
-      "verified_unchanged": 67,
-      "schedule_mismatch": 3,
-      "regulation_updated": 1,
-      "totals_v3_plays_new": 1
+      "verified_unchanged": 76
     },
     "window": [
-      "2026-11-02",
-      "2026-11-03",
-      "2026-11-04",
-      "2026-11-05",
-      "2026-11-06",
-      "2026-11-07",
-      "2026-11-08",
-      "2026-12-06"
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-15"
     ],
-    "legacy_unverified_entries": 117,
-    "provider_requests": 2
+    "legacy_unverified_entries": 41,
+    "provider_requests": 1
   },
   "settlement_historical_attempts": {
     "2026-11-05": "2026-12-06",
@@ -22528,7 +22619,14 @@
     "2026-11-04": "2026-12-06",
     "2026-11-08": "2026-12-06",
     "2026-11-07": "2026-12-06",
-    "2026-11-02": "2026-12-06"
+    "2026-11-02": "2026-12-06",
+    "2026-11-15": "2026-12-06",
+    "2026-11-14": "2026-12-06",
+    "2026-11-09": "2026-12-06",
+    "2026-11-11": "2026-12-06",
+    "2026-11-12": "2026-12-06",
+    "2026-11-10": "2026-12-06",
+    "2026-11-13": "2026-12-06"
   },
-  "last_scan_regulation_audits": 1
+  "last_scan_regulation_audits": 0
 }
