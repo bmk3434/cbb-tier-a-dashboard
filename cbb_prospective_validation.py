@@ -35,7 +35,7 @@ def eligible(s,now):
         if spread is None or edge is None:return None
         if total is None or total<=0 or te is None or s["Totals_QC_Status"]!="OK_TOTAL":total=te=None
         return {"gid":s["Game_ID"],"day":s["Game_Date"],"home":s["Home_Team"],"away":s["Away_Team"],"tip":tip.isoformat(),
-                "observed_utc":obs.isoformat(),"recorded_utc":now.isoformat(),"spread":spread,"ats_edge":edge,
+                "observed_utc":obs.isoformat(),"recorded_utc":now.isoformat(),"run":os.getenv("GITHUB_RUN_ID"),"attempt":os.getenv("GITHUB_RUN_ATTEMPT"),"model_checkout":os.getenv("CBB_MODEL_PREFLIGHT_SHA"),"spread":spread,"ats_edge":edge,
                 "home_cover_prob":.5*(1+math.erf(edge/SIGMA/math.sqrt(2))),"total":total,"total_edge":te,"status":"pending"}
     except (KeyError,ValueError,AttributeError,TypeError):return None
 def add_rows(ledger,rows,now):
@@ -110,7 +110,9 @@ def update_finals(token,index,now,days):
 def merge(state,updates):
     days=state.setdefault("prospective_validation_days",{})
     days.update(updates)
+    previous=state.get("prospective_validation",{}).get("last_scan")
     state["prospective_validation"]=report(days)
+    if previous:state["prospective_validation"]["last_scan"]=previous
 if __name__=="__main__":
     day=os.environ["CBB_TARGET_DATE"];p=Path("output")/("prospective_"+day+".json");p.unlink(missing_ok=True)
     try:
