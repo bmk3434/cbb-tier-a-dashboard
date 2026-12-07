@@ -87,6 +87,15 @@ def main():
         if availability is not None:state["availability_shadow"]=availability
     except Exception as exc:
         print("AVAILABILITY_SETTLEMENT=UNAVAILABLE "+type(exc).__name__)
+    try:
+        from cbb_prospective_validation import update_finals, merge as merge_validation
+        updates=update_finals(token,index,observed,days)
+        if updates:merge_validation(state,updates)
+    except Exception as exc:
+        print("PROSPECTIVE_SETTLEMENT=UNAVAILABLE "+type(exc).__name__)
+        state.setdefault("prospective_validation",{})["status"]="STALE_OR_UNAVAILABLE"
+    from cbb_phase2_monitor import paper_report
+    state["paper_risk_drift"]=paper_report(state,observed)
     preserve(prior_state,state)
     write_pair(ds.STATE_PATH,ds.SITE_STATE_PATH,state)
     print("EVENING_SETTLEMENT=OK "+json.dumps(dict(counts),sort_keys=True)+" provider_requests=1")

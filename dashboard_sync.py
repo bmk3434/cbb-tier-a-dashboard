@@ -1101,6 +1101,20 @@ def main() -> int:
     })
     state["runs"] = state["runs"][-250:]
 
+    from cbb_phase2_monitor import market_report, paper_report
+    from cbb_prospective_validation import merge as merge_validation
+    try:
+        state["market_quality"] = market_report(OUTPUT,target,datetime.now(timezone.utc))
+    except (OSError,ValueError,KeyError,TypeError):
+        state["market_quality"] = {"status":"UNAVAILABLE","date":target}
+    try:
+        cohort=json.loads((OUTPUT / f"prospective_{target}.json").read_text())
+        if (cohort["day"],cohort["run"],cohort["attempt"])!=(target,os.getenv("GITHUB_RUN_ID"),os.getenv("GITHUB_RUN_ATTEMPT")):raise ValueError("stale cohort")
+        merge_validation(state,{target:cohort["summary"]})
+        state["prospective_validation"]["last_scan"]= {"day":target,"run":cohort["run"],"counts":cohort["counts"]}
+    except (OSError,ValueError,KeyError,TypeError):
+        state.setdefault("prospective_validation",{})["status"]="STALE_OR_UNAVAILABLE"
+    state["paper_risk_drift"]=paper_report(state)
     preserve(prior_state, state)
     write_pair(STATE_PATH, SITE_STATE_PATH, state)
     print(f"Dashboard sync: ATS {created} new / {settled} settled; Totals v1 {totals_created} new / {totals_settled} settled; Totals v2 shadow {totals_v2_created} new / {totals_v2_settled} settled; Totals v3 shadow {totals_v3_created} new / {totals_v3_settled} settled; regulation audits {regulation_audited}.")
