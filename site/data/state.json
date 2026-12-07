@@ -25643,24 +25643,18 @@
       "qualified_line_shop_totals": 0
     }
   },
-  "last_settlement_pt": "2026-12-07T01:18:25-08:00",
+  "last_settlement_pt": "2026-12-07T06:00:39-08:00",
   "settlement_status": {
     "source": "CBBD /games explicit final",
     "counts": {
-      "verified_unchanged": 108,
-      "schedule_mismatch": 3
+      "verified_unchanged": 4
     },
     "window": [
-      "2026-11-06",
-      "2026-11-07",
-      "2026-11-08",
-      "2026-11-09",
-      "2026-11-10",
-      "2026-11-11",
-      "2026-11-12"
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07"
     ],
-    "legacy_unverified_entries": 3,
-    "provider_requests": 1
+    "legacy_unverified_entries": 3
   },
   "settlement_historical_attempts": {
     "2026-11-05": "2026-12-06",
@@ -26007,20 +26001,20 @@
   },
   "availability_shadow": {
     "version": "availability-v1-hypothesis-2026-12-06",
-    "updated_utc": "2026-12-07T09:18:21.960967+00:00",
+    "updated_utc": "2026-12-07T14:00:39.992679+00:00",
     "status": "WAITING_FOR_VERIFIED_INPUTS",
     "last_scan": {
-      "date": "2026-12-07",
-      "run": "47788489746",
       "attempt": "1",
-      "scored": 13,
       "coverage": {
         "missing_availability": 13
       },
+      "date": "2026-12-07",
       "input_present": false,
       "intake": {
         "status": "WAITING_FOR_REVIEWED_REPORTS"
-      }
+      },
+      "run": "47788489746",
+      "scored": 13
     },
     "entries": 0,
     "finals": 0,
@@ -26245,7 +26239,7 @@
     }
   },
   "paper_risk_drift": {
-    "updated_utc": "2026-12-07T09:18:25.158339+00:00",
+    "updated_utc": "2026-12-07T14:00:39.992679+00:00",
     "risk": {
       "verified_entries": 76,
       "unique_games": 73,
@@ -26432,5 +26426,27 @@
       "coverage": 0.8
     },
     "note": "No automatic promotion. Fixed review after April 15, 2027; interim values descriptive. 2 registered comparisons, 2.5% one-sided lower bound, 7-day block bootstrap. Assumed -110 flat-to-win paper outcomes are not executable prices. Independent audit and explicit approval required."
+  },
+  "evening_api_usage": {
+    "status": "OK",
+    "kind": "evening_settlement",
+    "observed_at_utc": "2026-12-07T14:00:45.058378+00:00",
+    "workflow_run_id": "47836680072",
+    "workflow_run_attempt": "1",
+    "providers": {
+      "CBBD": {
+        "attempts": 1,
+        "responses": 1,
+        "rate_limits": 0,
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "budget_blocks": 0
+      }
+    },
+    "caps_configured": {
+      "CBBD": false,
+      "KENPOM": false
+    },
+    "scope": "Instrumented calls through this commit only; excludes other jobs and failed unsaved attempts. Counts are not billed credits."
   }
 }
