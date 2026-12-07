@@ -51,7 +51,9 @@ def main():
     raw=ds.STATE_PATH.read_text(encoding="utf-8")
     if json.loads(raw)!=json.loads(ds.SITE_STATE_PATH.read_text(encoding="utf-8")):
         raise ValueError("public state copies disagree")
-    state=json.loads(raw)
+    from cbb_ledger_integrity import load_pair,preserve,write_pair
+    state=load_pair(ds.STATE_PATH,ds.SITE_STATE_PATH)
+    prior_state=copy.deepcopy(state)
     if not state.get("last_updated_pt") or any(not isinstance(state.get(k),dict) for k in COLLECTIONS):
         raise ValueError("invalid committed state")
     today=datetime.now(PT).date()
@@ -85,9 +87,8 @@ def main():
         if availability is not None:state["availability_shadow"]=availability
     except Exception as exc:
         print("AVAILABILITY_SETTLEMENT=UNAVAILABLE "+type(exc).__name__)
-    serialized=json.dumps(state,indent=2,sort_keys=False,allow_nan=False)+"\n"
-    ds.STATE_PATH.write_text(serialized,encoding="utf-8")
-    ds.SITE_STATE_PATH.write_text(serialized,encoding="utf-8")
+    preserve(prior_state,state)
+    write_pair(ds.STATE_PATH,ds.SITE_STATE_PATH,state)
     print("EVENING_SETTLEMENT=OK "+json.dumps(dict(counts),sort_keys=True)+" provider_requests=1")
 
 if __name__=="__main__":main()

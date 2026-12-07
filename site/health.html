@@ -78,6 +78,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 </div></section>
 <section aria-labelledby="diagnostics"><div class="sectionhead"><h2 id="diagnostics">System diagnostics</h2><span class="caption">Green: verified check · yellow: review / insufficient evidence · red: failed check</span></div>
 <div class="health-grid">
+<article class="card"><div class="card-label">Historical box-score integrity</div><div class="metric metric-sm" id="history-integrity">—</div><div class="helper" id="history-integrity-detail">Awaiting versioned cache audit</div><p class="note">Internal completeness only. Missing fields flagged; frozen imputation semantics unchanged.</p></article>
 <article class="card"><div class="card-label">Model integrity</div><div class="metric metric-sm" id="integrity">—</div><div class="helper" id="integrity-detail">Awaiting committed preflight provenance</div></article>
 <article class="card"><div class="card-label">Qualification funnel</div><div class="metric metric-sm" id="funnel">—</div><div class="helper" id="funnel-detail">Awaiting reconciled scan</div><p class="note" id="funnel-reasons">—</p></article>
 <article class="card"><div class="card-label">API usage / cache</div><div class="metric metric-sm" id="api">—</div><div class="helper" id="api-detail">Awaiting instrumented commit</div><p class="note" id="api-history">—</p><p class="note">Requests, not billed credits. Successful committed scans only; failed attempts and other jobs are not included. No provider balance is inferred.</p></article>

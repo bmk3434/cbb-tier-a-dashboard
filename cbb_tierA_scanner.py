@@ -216,34 +216,34 @@ def fetch_teamstats_history(target_date: date, key: str, refresh: bool = False) 
     hist_dir = CACHE_DIR / "teamstats"
     hist_dir.mkdir(exist_ok=True)
 
+    from cbb_history_integrity import bounds, read, envelope
     for start, stop in fixed_chunks(SEASON_START, end, 10):
-        fn = hist_dir / f"teamstats_{start.isoformat()}_to_{stop.isoformat()}.json"
+        fn = hist_dir / f"teamstats_pt_v2_{start.isoformat()}_to_{stop.isoformat()}.json"
         if fn.exists() and not refresh:
             try:
-                with open(fn, encoding="utf-8") as f:
-                    data = json.load(f)
-                if isinstance(data, list):
-                    cache_event('CBBD', 'games/teams', True)
-                    all_rows.extend(data)
-                    continue
+                data = read(fn, start, stop, SEASON, datetime.now(timezone.utc))
+                cache_event("CBBD", "games/teams", True)
+                all_rows.extend(data)
+                continue
             except Exception:
                 pass
 
         cache_event("CBBD", "games/teams", False)
+        lo, hi = bounds(start, stop)
         data = cbbd_get(
             "/games/teams",
             {
                 "season": SEASON,
-                "startDateRange": start.isoformat() + "T00:00:00Z",
-                "endDateRange": stop.isoformat() + "T23:59:59Z",
+                "startDateRange": lo.isoformat(),
+                "endDateRange": hi.isoformat(),
             },
             key,
         )
-        if not isinstance(data, list):
-            raise RuntimeError(f"Unexpected CBBD team stats response for {start} to {stop}.")
+        checked = envelope(data, start, stop, SEASON, datetime.now(timezone.utc))
+        data = checked["rows"]
         temp = fn.with_suffix(".tmp")
         with open(temp, "w", encoding="utf-8") as f:
-            json.dump(data, f)
+            json.dump(checked, f, allow_nan=False)
         os.replace(temp, fn)
         all_rows.extend(data)
         time.sleep(0.25)
@@ -898,6 +898,11 @@ def main() -> int:
     print(f"KENPOM_RATINGS_TEAMS={len(archive)}")
 
     prior_rows = fetch_teamstats_history(target_date, cbbd_key, refresh=args.refresh_history)
+    from cbb_history_integrity import audit as audit_history
+    history_audit = audit_history(prior_rows)
+    history_audit.update(date=target_date.isoformat(), run=os.getenv("GITHUB_RUN_ID"), attempt=os.getenv("GITHUB_RUN_ATTEMPT"))
+    (OUTPUT_DIR / f"history_integrity_{target_date.isoformat()}.json").write_text(json.dumps(history_audit, allow_nan=False))
+    print("HISTORY_INTEGRITY="+json.dumps(history_audit, sort_keys=True))
     snapshots = build_snapshots(prior_rows)
     fm_idx = fanmatch_index(fanmatch)
     arch_idx = archive_lookup(archive)

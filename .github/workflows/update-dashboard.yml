@@ -18,6 +18,12 @@ on:
       - 'test_cbb_qualification_funnel.py'
       - 'cbb_api_usage.py'
       - 'cbb_health_telemetry.py'
+      - 'cbb_history_integrity.py'
+      - 'cbb_ledger_integrity.py'
+      - 'test_cbb_phase2_integrity.py'
+      - 'cbb_leakage_audit.py'
+      - 'cbb_actual_reconciliation.py'
+      - 'test_cbb_phase2_research.py'
       - 'cbb_availability_shadow.py'
       - 'test_cbb_availability_shadow.py'
       - 'test_cbb_health_telemetry.py'
@@ -127,7 +133,7 @@ jobs:
         if: steps.slot.outputs.skip != 'true'
         run: |
           python -m py_compile cbb_tierA_scanner.py dashboard_sync.py test_cbb_venue_qc.py test_dashboard_venue_qc.py test_cbb_line_shopping_watchlist.py
-          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry test_cbb_availability_shadow
+          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry test_cbb_availability_shadow test_cbb_phase2_integrity test_cbb_phase2_research
           python - <<'PY'
           import base64, io, json, joblib
           from pathlib import Path
@@ -163,9 +169,9 @@ jobs:
         uses: actions/cache@v6
         with:
           path: cache/teamstats
-          key: cbb-history-${{ github.run_number }}
+          key: cbb-history-pt-v2-${{ github.run_number }}
           restore-keys: |
-            cbb-history-
+            cbb-history-pt-v2-
 
       - name: Resolve Pacific date
         if: steps.slot.outputs.skip != 'true'
@@ -292,6 +298,13 @@ jobs:
           script: |
             const signal = require('./.github/scripts/cbb-scan-signal.cjs');
             await signal({ github, context, core });
+
+      - name: Reconcile optional private actual wagers
+        if: github.ref == 'refs/heads/main' && steps.scanner.outcome == 'success' && steps.scanner.outputs.skipped != 'true' && steps.commit.outcome == 'success'
+        continue-on-error: true
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+        run: python cbb_actual_reconciliation.py --private
 
       - name: Save derived pre-tip research to private repository
         if: github.ref == 'refs/heads/main' && steps.scanner.outcome == 'success' && steps.scanner.outputs.skipped != 'true' && steps.commit.outcome == 'success'
