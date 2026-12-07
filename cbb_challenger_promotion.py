@@ -1,7 +1,7 @@
 """Preregistered, research-only challenger review. Never promotes or places wagers."""
 import math,random
 from collections import defaultdict
-from datetime import date
+from datetime import date,timedelta
 POLICY="challenger-review-2026-12-06-v1"
 START="2026-12-07"
 END="2027-04-15"
@@ -52,7 +52,8 @@ def review(days,asof):
     denom=sum(v.get("totals",{}).get("n",0) for v in eligible.values())
     out={}
     for k in REGISTERED:
-        blocks=[v.get("promotion_pairs",{}).get(k,empty()) for d,v in sorted(eligible.items())]
+        first=date.fromisoformat(START);last=min(date.fromisoformat(asof),date.fromisoformat(END))
+        blocks=[eligible.get((first+timedelta(days=i)).isoformat(),{}).get("promotion_pairs",{}).get(k,empty()) for i in range(max(0,(last-first).days+1))]
         total=empty()
         for b in blocks:
             for f in total:total[f]+=b[f]
