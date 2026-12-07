@@ -21,10 +21,15 @@ test('manual scan and push are allowed; expired recovery cannot scan',()=>{
   assert.equal(decision({state:stale,now,event:'workflow_dispatch',recoverySlot:'2026-12-06T09:00'}).skip,true);
   assert.equal(decision({state:stale,now,event:'workflow_dispatch',recoverySlot:'2026-12-06T10:30'}).skip,false);
 });
-test('recovery waits forty minutes, only inside current window',()=>{
-  assert.equal(recoveryDecision({state:stale,runs:[],now:new Date('2026-12-06T19:09:00Z')}).dispatch,false);
-  assert.equal(recoveryDecision({state:stale,runs:[],now}).dispatch,true);
-  assert.equal(recoveryDecision({state:stale,runs:[],now:new Date('2026-12-06T20:01:00Z')}).dispatch,false);
+test('recovery starts after fifteen minutes and lasts until the next slot',()=>{
+  assert.equal(recoveryDecision({state:stale,runs:[],now:new Date('2026-12-06T18:44:00Z')}).dispatch,false);
+  assert.equal(recoveryDecision({state:stale,runs:[],now:new Date('2026-12-06T18:45:00Z')}).dispatch,true);
+  assert.equal(recoveryDecision({state:stale,runs:[],now:new Date('2026-12-06T20:01:00Z')}).dispatch,true);
+  assert.equal(recoveryDecision({state:stale,runs:[],now:new Date('2026-12-06T20:30:00Z')}).dispatch,false);
+  const midnight=new Date('2026-12-07T10:30:00Z');
+  assert.equal(recoveryDecision({state:stale,runs:[],now:midnight}).slot,'2026-12-07T00:05');
+  assert.equal(recoveryDecision({state:stale,runs:[],now:midnight}).dispatch,true);
+  assert.equal(recoveryDecision({state:stale,runs:[],now:new Date('2026-12-07T04:00:00Z')}).dispatch,false);
 });
 test('recovery never duplicates active, fresh or previously requested scan',()=>{
   assert.equal(recoveryDecision({state:fresh,runs:[],now}).dispatch,false);
