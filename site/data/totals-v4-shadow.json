@@ -1,14 +1,13 @@
 {
   "version": "situational-v4-frozen-2026-11-29",
   "started_utc": "2026-11-29T09:16:42.382121+00:00",
-  "updated_utc": "2026-12-07T00:00:49.845991+00:00",
+  "updated_utc": "2026-12-07T00:21:03.813734+00:00",
   "last_scan": {
     "day": "2026-12-06",
-    "source_run": "47719410594",
+    "source_run": "47721590691",
     "source_attempt": "1",
-    "scored_rows": 3,
+    "scored_rows": 1,
     "coverage": {
-      "stale_or_started": 2,
       "eligible": 1
     },
     "schedule_request_used": false
