@@ -55,20 +55,8 @@ def as_bool(v: Any) -> bool:
 
 
 def load_state() -> Dict[str, Any]:
-    if STATE_PATH.exists():
-        try:
-            obj = json.loads(STATE_PATH.read_text(encoding="utf-8"))
-            if isinstance(obj, dict):
-                obj.setdefault("plays", {})
-                obj.setdefault("totals_plays", {})
-                obj.setdefault("totals_v2_plays", {})
-                obj.setdefault("totals_v3_plays", {})
-                obj.setdefault("runs", [])
-                obj["version"] = max(int(obj.get("version", 1)), 4)
-                return obj
-        except Exception:
-            pass
-    return {"version": 4, "last_updated_pt": None, "status": "New", "plays": {}, "totals_plays": {}, "totals_v2_plays": {}, "totals_v3_plays": {}, "runs": []}
+    from cbb_ledger_integrity import load_pair
+    return load_pair(STATE_PATH, SITE_STATE_PATH)
 
 
 def read_csv(path: Path) -> List[Dict[str, str]]:
@@ -216,6 +204,8 @@ def create_or_update_candidates(state: Dict[str, Any], target_date: str, invalid
             plays[gid] = play
             created += 1
         play = plays[gid]
+        from cbb_ledger_integrity import match_row
+        match_row(play, r)
         actionable = as_bool(r.get("Actionable"))
         play["tier"] = r.get("Tier") or play.get("tier") or ""
         play["qc_status"] = r.get("QC_Status") or play.get("qc_status") or ""
@@ -224,6 +214,8 @@ def create_or_update_candidates(state: Dict[str, Any], target_date: str, invalid
         play["kp_location"] = r.get("KP_Location") or ""
         play["venue_verified"] = as_bool(r.get("Venue_Verified"))
         if actionable and play.get("entry_line") is None:
+            play["bet_team"] = r.get("Model_Bet") or ""
+            play["bet_side"] = r.get("Bet_Side") or ""
             play["first_actionable_pt"] = r.get("Run_Timestamp_PT") or now_pt().isoformat(timespec="seconds")
             play["entry_line"] = safe_float(r.get("Bet_Spread"))
             play["entry_edge"] = safe_float(r.get("V4_Edge"))
@@ -329,6 +321,8 @@ def create_or_update_totals_candidates(state: Dict[str, Any], target_date: str) 
             plays[gid] = play
             created += 1
         play = plays[gid]
+        from cbb_ledger_integrity import match_row
+        match_row(play, r)
         play["qc_status"] = r.get("Totals_QC_Status") or play.get("qc_status") or ""
         if actionable and play.get("entry_total") is None:
             play["first_actionable_pt"] = r.get("Run_Timestamp_PT") or now_pt().isoformat(timespec="seconds")
@@ -438,6 +432,8 @@ def create_or_update_totals_v2_candidates(state: Dict[str, Any], target_date: st
             plays[gid] = play
             created += 1
         play = plays[gid]
+        from cbb_ledger_integrity import match_row
+        match_row(play, r)
         play["qc_status"] = r.get("Totals_V2_QC_Status") or play.get("qc_status") or ""
         if trackable and play.get("entry_total") is None:
             play["first_actionable_pt"] = r.get("Run_Timestamp_PT") or now_pt().isoformat(timespec="seconds")
@@ -548,6 +544,8 @@ def create_or_update_totals_v3_candidates(state: Dict[str, Any], target_date: st
             plays[gid] = play
             created += 1
         play = plays[gid]
+        from cbb_ledger_integrity import match_row
+        match_row(play, r)
         play["qc_status"] = r.get("Totals_V3_QC_Status") or play.get("qc_status") or ""
         if trackable and play.get("entry_total") is None:
             play["first_actionable_pt"] = r.get("Run_Timestamp_PT") or now_pt().isoformat(timespec="seconds")
@@ -997,7 +995,10 @@ def main() -> int:
     if len(sys.argv) > 1 and sys.argv[1]:
         target = sys.argv[1]
 
+    import copy
+    from cbb_ledger_integrity import preserve, write_pair
     state = load_state()
+    prior_state = copy.deepcopy(state)
     pruned_post_tip = prune_post_tip_state(state)
     if pruned_post_tip:
         print(f"Forward-test QC: removed {pruned_post_tip} legacy post-tip candidate entries.")
@@ -1063,6 +1064,12 @@ def main() -> int:
     state["line_shopping_watchlist"] = build_line_shopping_watchlist(target)
     from cbb_qualification_funnel import read_report
     state["qualification_funnel"] = read_report(OUTPUT, target)
+    try:
+        hist = json.loads((OUTPUT / f"history_integrity_{target}.json").read_text())
+        if (hist["date"],hist["run"],hist["attempt"])!=(target,os.getenv("GITHUB_RUN_ID"),os.getenv("GITHUB_RUN_ATTEMPT")):raise ValueError("stale history audit")
+        state["history_integrity"] = hist
+    except (OSError,ValueError,KeyError,TypeError):
+        state["history_integrity"] = {"status":"UNAVAILABLE"}
     from cbb_availability_shadow import read_public as read_availability
     availability = read_availability(OUTPUT, target)
     if availability["status"] == "UNAVAILABLE" and state.get("availability_shadow",{}).get("version"):
@@ -1094,9 +1101,8 @@ def main() -> int:
     })
     state["runs"] = state["runs"][-250:]
 
-    text = json.dumps(state, indent=2, sort_keys=False)
-    STATE_PATH.write_text(text + "\n", encoding="utf-8")
-    SITE_STATE_PATH.write_text(text + "\n", encoding="utf-8")
+    preserve(prior_state, state)
+    write_pair(STATE_PATH, SITE_STATE_PATH, state)
     print(f"Dashboard sync: ATS {created} new / {settled} settled; Totals v1 {totals_created} new / {totals_settled} settled; Totals v2 shadow {totals_v2_created} new / {totals_v2_settled} settled; Totals v3 shadow {totals_v3_created} new / {totals_v3_settled} settled; regulation audits {regulation_audited}.")
     print(f"ATS tracked: {state['summary']['tracked_candidates']} | Totals v1 tracked: {state['totals_summary']['tracked_candidates']} | Totals v2 shadow tracked: {state['totals_v2_summary']['tracked_candidates']} | Totals v3 shadow tracked: {state['totals_v3_summary']['tracked_candidates']} | Combined entered: {state['combined_summary']['entered_plays']}")
     return 0
