@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "last_updated_pt": "2026-12-06T18:56:15-08:00",
+  "last_updated_pt": "2026-12-07T01:18:25-08:00",
   "status": "OK",
   "plays": {
     "374584": {
@@ -2022,12 +2022,6 @@
     }
   },
   "runs": [
-    {
-      "timestamp_pt": "2026-10-24T11:53:21-07:00",
-      "date": "2026-10-24",
-      "new_candidates": 0,
-      "newly_settled": 0
-    },
     {
       "timestamp_pt": "2026-10-24T12:57:36-07:00",
       "date": "2026-10-24",
@@ -6432,6 +6426,143 @@
       "new_candidates": 0,
       "near_miss_ats": 0,
       "near_miss_totals": 0,
+      "newly_settled": 0,
+      "new_totals_candidates": 0,
+      "newly_settled_totals": 0,
+      "new_totals_v2_shadow_candidates": 0,
+      "newly_settled_totals_v2_shadow": 0,
+      "new_totals_v3_shadow_candidates": 0,
+      "newly_settled_totals_v3_shadow": 0,
+      "new_regulation_audits": 0
+    },
+    {
+      "timestamp_pt": "2026-12-07T01:18:25-08:00",
+      "date": "2026-12-07",
+      "scan_slot_pt": "2026-12-07T00:05",
+      "workflow_run_id": "47788489746",
+      "workflow_run_attempt": "1",
+      "workflow_trigger": "schedule",
+      "qualification_funnel": {
+        "schema": 1,
+        "scan_date": "2026-12-07",
+        "scanner_timestamp_pt": "2026-12-07T01:18:20-08:00",
+        "workflow_run_id": "47788489746",
+        "workflow_run_attempt": "1",
+        "status": "OK",
+        "line_games": 20,
+        "fanmatch_rows": 14,
+        "early_exclusions": {
+          "missing_start": 0,
+          "already_started": 0,
+          "non_d1_proxy": 6,
+          "no_spread": 0,
+          "fanmatch_unmatched": 1,
+          "archive_unmatched": 0
+        },
+        "scored": 13,
+        "unaccounted_rows": 0,
+        "venue_qc_held": 0,
+        "venue_source_disagreement": 0,
+        "models": {
+          "ats_v4": {
+            "scored": 13,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 0,
+            "primary_reason": {
+              "not_underdog": 1,
+              "edge_below_threshold": 12
+            },
+            "overlapping_reasons": {
+              "not_underdog": 7,
+              "edge_below_threshold": 12,
+              "underdog_below_4": 2
+            },
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": false
+          },
+          "totals_v1": {
+            "scored": 13,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 2,
+            "primary_reason": {
+              "edge_below_threshold": 13
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 13
+            },
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": false
+          },
+          "totals_v2_shadow": {
+            "scored": 13,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 2,
+            "primary_reason": {
+              "edge_below_threshold": 13
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 13
+            },
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": true
+          },
+          "totals_v3_shadow": {
+            "scored": 13,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 5,
+            "primary_reason": {
+              "edge_below_threshold": 13
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 13
+            },
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": true
+          }
+        },
+        "note": "Counts are per scan, not unique season games. Primary reasons are exclusive; overlapping reasons are not. Near misses are diagnostic only, require fresh line and frozen-model rescore. No model or entry changes."
+      },
+      "api_usage": {
+        "status": "OK",
+        "kind": "prediction",
+        "observed_at_utc": "2026-12-07T09:18:25.157191+00:00",
+        "workflow_run_id": "47788489746",
+        "workflow_run_attempt": "1",
+        "providers": {
+          "CBBD": {
+            "attempts": 3,
+            "responses": 3,
+            "rate_limits": 0,
+            "cache_hits": 3,
+            "cache_misses": 1,
+            "budget_blocks": 0
+          },
+          "KENPOM": {
+            "attempts": 2,
+            "responses": 2,
+            "rate_limits": 0,
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "budget_blocks": 0
+          }
+        },
+        "caps_configured": {
+          "CBBD": false,
+          "KENPOM": false
+        },
+        "scope": "Instrumented calls through this commit only; excludes other jobs and failed unsaved attempts. Counts are not billed credits."
+      },
+      "new_candidates": 0,
+      "near_miss_ats": 0,
+      "near_miss_totals": 2,
       "newly_settled": 0,
       "new_totals_candidates": 0,
       "newly_settled_totals": 0,
@@ -25448,55 +25579,103 @@
     "overtime_games": 5,
     "ot_assisted_wins": 2,
     "avg_clv_proxy": -0.08139534883720931,
-    "today_candidates": 2,
-    "today_trackable": 2
+    "today_candidates": 0,
+    "today_trackable": 0
   },
   "line_shopping_watchlist": {
-    "scan_date": "2026-12-06",
+    "scan_date": "2026-12-07",
     "status": "OK",
-    "scanner_timestamp_pt": null,
+    "scanner_timestamp_pt": "2026-12-07T01:18:20-08:00",
     "near_miss_ats": [],
-    "near_miss_totals": [],
+    "near_miss_totals": [
+      {
+        "game_id": "373081",
+        "game_date": "2026-12-07",
+        "start_utc": "2026-12-08T00:00:00.000Z",
+        "away_team": "Fairleigh Dickinson",
+        "home_team": "Fordham",
+        "neutral_site": false,
+        "kp_location": "Home",
+        "venue_verified": true,
+        "provider": "Draft Kings",
+        "snapshot_pt": "2026-12-07T01:18:20-08:00",
+        "actual_price_verified": false,
+        "watch_only": true,
+        "rescore_required": true,
+        "model": "Totals v1",
+        "side": "Over",
+        "scanner_line": 139.5,
+        "frozen_edge": 1.286,
+        "half_point_better_example": 139.0,
+        "one_point_better_example": 138.5,
+        "qc_status": "OK_TOTAL",
+        "edge_gap_pts": 0.714
+      },
+      {
+        "game_id": "375702",
+        "game_date": "2026-12-07",
+        "start_utc": "2026-12-08T00:30:00.000Z",
+        "away_team": "Florida Gulf Coast",
+        "home_team": "Loyola Marymount",
+        "neutral_site": false,
+        "kp_location": "Home",
+        "venue_verified": true,
+        "provider": "Draft Kings",
+        "snapshot_pt": "2026-12-07T01:18:20-08:00",
+        "actual_price_verified": false,
+        "watch_only": true,
+        "rescore_required": true,
+        "model": "Totals v1",
+        "side": "Over",
+        "scanner_line": 145.5,
+        "frozen_edge": 1.196,
+        "half_point_better_example": 145.0,
+        "one_point_better_example": 144.5,
+        "qc_status": "OK_TOTAL",
+        "edge_gap_pts": 0.804
+      }
+    ],
     "qualified_line_shop_totals": [],
     "disclaimer": "WATCH ONLY. Indicative better lines, not playable-to prices. A real offered line requires fresh source/price, a frozen-model rescore, and independent QC. No automatic HIGH/MEDIUM promotion.",
     "counts": {
       "near_miss_ats": 0,
-      "near_miss_totals": 0,
+      "near_miss_totals": 2,
       "qualified_line_shop_totals": 0
     }
   },
-  "last_settlement_pt": "2026-12-06T15:45:59-08:00",
+  "last_settlement_pt": "2026-12-07T01:18:25-08:00",
   "settlement_status": {
     "source": "CBBD /games explicit final",
     "counts": {
-      "verified_unchanged": 13
+      "verified_unchanged": 108,
+      "schedule_mismatch": 3
     },
     "window": [
-      "2026-11-23",
-      "2026-11-24",
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-27",
-      "2026-11-28",
-      "2026-11-29"
+      "2026-11-06",
+      "2026-11-07",
+      "2026-11-08",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12"
     ],
     "legacy_unverified_entries": 3,
     "provider_requests": 1
   },
   "settlement_historical_attempts": {
     "2026-11-05": "2026-12-06",
-    "2026-11-06": "2026-12-06",
+    "2026-11-06": "2026-12-07",
     "2026-11-03": "2026-12-06",
     "2026-11-04": "2026-12-06",
-    "2026-11-08": "2026-12-06",
-    "2026-11-07": "2026-12-06",
+    "2026-11-08": "2026-12-07",
+    "2026-11-07": "2026-12-07",
     "2026-11-02": "2026-12-06",
     "2026-11-15": "2026-12-06",
     "2026-11-14": "2026-12-06",
-    "2026-11-09": "2026-12-06",
-    "2026-11-11": "2026-12-06",
-    "2026-11-12": "2026-12-06",
-    "2026-11-10": "2026-12-06",
+    "2026-11-09": "2026-12-07",
+    "2026-11-11": "2026-12-07",
+    "2026-11-12": "2026-12-07",
+    "2026-11-10": "2026-12-07",
     "2026-11-13": "2026-12-06",
     "2026-11-16": "2026-12-06",
     "2026-11-17": "2026-12-06",
@@ -25516,66 +25695,85 @@
   "last_scan_regulation_audits": 0,
   "qualification_funnel": {
     "schema": 1,
-    "scan_date": "2026-12-06",
-    "scanner_timestamp_pt": "2026-12-06T18:56:10-08:00",
-    "workflow_run_id": "47738874801",
+    "scan_date": "2026-12-07",
+    "scanner_timestamp_pt": "2026-12-07T01:18:20-08:00",
+    "workflow_run_id": "47788489746",
     "workflow_run_attempt": "1",
     "status": "OK",
-    "line_games": 41,
-    "fanmatch_rows": 34,
+    "line_games": 20,
+    "fanmatch_rows": 14,
     "early_exclusions": {
       "missing_start": 0,
-      "already_started": 41,
-      "non_d1_proxy": 0,
+      "already_started": 0,
+      "non_d1_proxy": 6,
       "no_spread": 0,
-      "fanmatch_unmatched": 0,
+      "fanmatch_unmatched": 1,
       "archive_unmatched": 0
     },
-    "scored": 0,
+    "scored": 13,
     "unaccounted_rows": 0,
     "venue_qc_held": 0,
     "venue_source_disagreement": 0,
     "models": {
       "ats_v4": {
-        "scored": 0,
+        "scored": 13,
         "qualified_before_qc": 0,
         "actionable_or_trackable": 0,
         "near_miss_within_one_point": 0,
-        "primary_reason": {},
-        "overlapping_reasons": {},
+        "primary_reason": {
+          "not_underdog": 1,
+          "edge_below_threshold": 12
+        },
+        "overlapping_reasons": {
+          "not_underdog": 7,
+          "edge_below_threshold": 12,
+          "underdog_below_4": 2
+        },
         "qc_hold_status": {},
         "flag_disagreements": 0,
         "shadow_only": false
       },
       "totals_v1": {
-        "scored": 0,
+        "scored": 13,
         "qualified_before_qc": 0,
         "actionable_or_trackable": 0,
-        "near_miss_within_one_point": 0,
-        "primary_reason": {},
-        "overlapping_reasons": {},
+        "near_miss_within_one_point": 2,
+        "primary_reason": {
+          "edge_below_threshold": 13
+        },
+        "overlapping_reasons": {
+          "edge_below_threshold": 13
+        },
         "qc_hold_status": {},
         "flag_disagreements": 0,
         "shadow_only": false
       },
       "totals_v2_shadow": {
-        "scored": 0,
+        "scored": 13,
         "qualified_before_qc": 0,
         "actionable_or_trackable": 0,
-        "near_miss_within_one_point": 0,
-        "primary_reason": {},
-        "overlapping_reasons": {},
+        "near_miss_within_one_point": 2,
+        "primary_reason": {
+          "edge_below_threshold": 13
+        },
+        "overlapping_reasons": {
+          "edge_below_threshold": 13
+        },
         "qc_hold_status": {},
         "flag_disagreements": 0,
         "shadow_only": true
       },
       "totals_v3_shadow": {
-        "scored": 0,
+        "scored": 13,
         "qualified_before_qc": 0,
         "actionable_or_trackable": 0,
-        "near_miss_within_one_point": 0,
-        "primary_reason": {},
-        "overlapping_reasons": {},
+        "near_miss_within_one_point": 5,
+        "primary_reason": {
+          "edge_below_threshold": 13
+        },
+        "overlapping_reasons": {
+          "edge_below_threshold": 13
+        },
         "qc_hold_status": {},
         "flag_disagreements": 0,
         "shadow_only": true
@@ -25748,30 +25946,41 @@
   },
   "market_coverage": {
     "status": "OK",
-    "date": "2026-12-06",
-    "observed_at_utc": null,
-    "games": 0,
-    "provider_count": 0,
-    "multi_book_games": 0,
-    "multi_total_games": 0,
-    "total_disagreement_games": 0,
-    "median_total_range_points": null,
-    "providers": {},
+    "date": "2026-12-07",
+    "observed_at_utc": "2026-12-07T09:18:19.131651+00:00",
+    "games": 14,
+    "provider_count": 2,
+    "multi_book_games": 14,
+    "multi_total_games": 14,
+    "total_disagreement_games": 3,
+    "median_total_range_points": 0.0,
+    "providers": {
+      "bovada": {
+        "games": 14,
+        "totals": 14,
+        "raw_spreads": 14
+      },
+      "draftkings": {
+        "games": 14,
+        "totals": 14,
+        "raw_spreads": 14
+      }
+    },
     "note": "Aggregate research only; raw spreads are unverified; no executable prices or actual wagers."
   },
   "prediction_api_usage": {
     "status": "OK",
     "kind": "prediction",
-    "observed_at_utc": "2026-12-07T02:56:15.614161+00:00",
-    "workflow_run_id": "47738874801",
+    "observed_at_utc": "2026-12-07T09:18:25.157191+00:00",
+    "workflow_run_id": "47788489746",
     "workflow_run_attempt": "1",
     "providers": {
       "CBBD": {
-        "attempts": 1,
-        "responses": 1,
+        "attempts": 3,
+        "responses": 3,
         "rate_limits": 0,
-        "cache_hits": 4,
-        "cache_misses": 0,
+        "cache_hits": 3,
+        "cache_misses": 1,
         "budget_blocks": 0
       },
       "KENPOM": {
@@ -25791,21 +26000,23 @@
   },
   "model_integrity": {
     "status": "PASS",
-    "workflow_run_id": "47738874801",
+    "workflow_run_id": "47788489746",
     "workflow_run_attempt": "1",
-    "commit_sha": "f4fa0f454e136aa443c9316df1b6f47d0f7622c8",
+    "commit_sha": "b72a0e890d020f48c4d0a6106193ee36864b689f",
     "scope": "Locked dependency/runtime and frozen-model preflight in prediction workflow; not a profitability assessment."
   },
   "availability_shadow": {
     "version": "availability-v1-hypothesis-2026-12-06",
-    "updated_utc": "2026-12-07T02:56:12.614029+00:00",
+    "updated_utc": "2026-12-07T09:18:21.960967+00:00",
     "status": "WAITING_FOR_VERIFIED_INPUTS",
     "last_scan": {
-      "date": "2026-12-06",
-      "run": "47738874801",
+      "date": "2026-12-07",
+      "run": "47788489746",
       "attempt": "1",
-      "scored": 0,
-      "coverage": {},
+      "scored": 13,
+      "coverage": {
+        "missing_availability": 13
+      },
       "input_present": false,
       "intake": {
         "status": "WAITING_FOR_REVIEWED_REPORTS"
@@ -25831,10 +26042,10 @@
   },
   "history_integrity": {
     "schema": 2,
-    "rows": 3904,
-    "played_rows": 3904,
+    "rows": 3986,
+    "played_rows": 3986,
     "no_score_rows": 0,
-    "games_with_played_rows": 1952,
+    "games_with_played_rows": 1993,
     "one_sided_games": 0,
     "rows_with_missing_or_invalid_fields": 22,
     "missing_fields": {
@@ -25877,17 +26088,24 @@
     },
     "status": "REVIEW",
     "note": "Internal row checks, not independent schedule completeness. Missing-value feature semantics remain frozen pending matched parity audit.",
-    "date": "2026-12-06",
-    "run": "47738874801",
+    "date": "2026-12-07",
+    "run": "47788489746",
     "attempt": "1"
   },
   "market_quality": {
-    "status": "NO_SCORED_GAMES",
-    "date": "2026-12-06",
-    "observed_at_utc": "2026-12-07T02:56:15.614430+00:00",
-    "counts": {},
-    "selected_books": {},
-    "max_response_age_minutes": null,
+    "status": "OBSERVED_NOT_VENDOR_VERIFIED",
+    "date": "2026-12-07",
+    "observed_at_utc": "2026-12-07T09:18:25.157544+00:00",
+    "counts": {
+      "scored": 13,
+      "multi_total_games": 13,
+      "provider_timestamp_unknown": 13,
+      "total_disagreement_ge_1": 2
+    },
+    "selected_books": {
+      "draftkings": 13
+    },
+    "max_response_age_minutes": 0.1,
     "independent_feed_count": 1,
     "note": "15-minute local response-age warning, not vendor quote freshness. No independent odds feed, spread-orientation confirmation or executable prices. No official flag changes."
   },
@@ -25940,13 +26158,62 @@
           "challenger_profit": 0.0
         }
       }
+    },
+    "2026-12-07": {
+      "day": "2026-12-07",
+      "entries": 13,
+      "finals": 0,
+      "pending": 13,
+      "cancelled": 0,
+      "ats": {
+        "n": 0,
+        "model_sq": 0.0,
+        "market_sq": 0.0,
+        "model_abs": 0.0,
+        "market_abs": 0.0,
+        "brier_sum": 0.0,
+        "prob_n": 0,
+        "pushes": 0,
+        "bins": {}
+      },
+      "totals": {
+        "n": 0,
+        "model_sq": 0.0,
+        "market_sq": 0.0,
+        "model_abs": 0.0,
+        "market_abs": 0.0
+      },
+      "promotion_pairs": {
+        "v2": {
+          "n": 0,
+          "base_sq": 0.0,
+          "challenger_sq": 0.0,
+          "base_abs": 0.0,
+          "challenger_abs": 0.0,
+          "base_entries": 0,
+          "challenger_entries": 0,
+          "base_profit": 0.0,
+          "challenger_profit": 0.0
+        },
+        "v3": {
+          "n": 0,
+          "base_sq": 0.0,
+          "challenger_sq": 0.0,
+          "base_abs": 0.0,
+          "challenger_abs": 0.0,
+          "base_entries": 0,
+          "challenger_entries": 0,
+          "base_profit": 0.0,
+          "challenger_profit": 0.0
+        }
+      }
     }
   },
   "prospective_validation": {
     "version": "first-eligible-pregame-2026-12-06-v1",
     "status": "COLLECTING",
-    "days": 1,
-    "entries": 0,
+    "days": 2,
+    "entries": 13,
     "finals": 0,
     "models": {
       "ats": {
@@ -25970,13 +26237,15 @@
     },
     "note": "First eligible non-neutral pre-tip forecasts, not only qualified plays. Matched market residual-zero baseline. Frozen forward evaluation, not historical walk-forward refitting. ATS probability calibration excludes pushes; totals has no fitted probability model. Not betting ROI.",
     "last_scan": {
-      "day": "2026-12-06",
-      "run": "47738874801",
-      "counts": {}
+      "day": "2026-12-07",
+      "run": "47788489746",
+      "counts": {
+        "new": 13
+      }
     }
   },
   "paper_risk_drift": {
-    "updated_utc": "2026-12-07T02:56:15.614678+00:00",
+    "updated_utc": "2026-12-07T09:18:25.158339+00:00",
     "risk": {
       "verified_entries": 76,
       "unique_games": 73,
@@ -25998,9 +26267,9 @@
       "note": "Flat 1u to win, assumed -110. Verified official paper entries only; no actual wagers. Day-end drawdown omits intraday losses. Resampling active days assumes empirical distribution persists, omits cross-day dependence and tail events; not a forecast."
     },
     "drift": {
-      "recent_start": "2026-11-22",
-      "recent_end": "2026-12-05",
-      "previous_start": "2026-11-08",
+      "recent_start": "2026-11-23",
+      "recent_end": "2026-12-06",
+      "previous_start": "2026-11-09",
       "models": {
         "ATS": {
           "recent": {
@@ -26058,16 +26327,16 @@
             "mean_edge": 2.229457283137865
           },
           "previous": {
-            "n": 38,
-            "wins": 21,
-            "losses": 17,
+            "n": 35,
+            "wins": 19,
+            "losses": 16,
             "pushes": 0,
-            "win_rate": 0.5526315789473685,
-            "roi": 0.05502392344497604,
+            "win_rate": 0.5428571428571428,
+            "roi": 0.03636363636363633,
             "sides": {
-              "Over": 38
+              "Over": 35
             },
-            "mean_edge": 2.4470075468556
+            "mean_edge": 2.4101900070337394
           },
           "season": {
             "n": 60,
@@ -26095,7 +26364,7 @@
     "policy": "challenger-review-2026-12-06-v1",
     "start": "2026-12-07",
     "end": "2027-04-15",
-    "asof": "2026-12-06",
+    "asof": "2026-12-07",
     "models": {
       "v2": {
         "status": "RESEARCH_ONLY_BLOCKED",
