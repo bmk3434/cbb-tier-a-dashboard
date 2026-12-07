@@ -1114,6 +1114,8 @@ def main() -> int:
         state["prospective_validation"]["last_scan"]= {"day":target,"run":cohort["run"],"counts":cohort["counts"]}
     except (OSError,ValueError,KeyError,TypeError):
         state.setdefault("prospective_validation",{})["status"]="STALE_OR_UNAVAILABLE"
+    from cbb_challenger_promotion import review as review_challengers
+    state["challenger_promotion"]=review_challengers(state.get("prospective_validation_days",{}),now_pt().date().isoformat())
     state["paper_risk_drift"]=paper_report(state)
     preserve(prior_state, state)
     write_pair(STATE_PATH, SITE_STATE_PATH, state)

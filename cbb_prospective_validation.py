@@ -36,7 +36,8 @@ def eligible(s,now):
         if total is None or total<=0 or te is None or s["Totals_QC_Status"]!="OK_TOTAL":total=te=None
         return {"gid":s["Game_ID"],"day":s["Game_Date"],"home":s["Home_Team"],"away":s["Away_Team"],"tip":tip.isoformat(),
                 "observed_utc":obs.isoformat(),"recorded_utc":now.isoformat(),"run":os.getenv("GITHUB_RUN_ID"),"attempt":os.getenv("GITHUB_RUN_ATTEMPT"),"model_checkout":os.getenv("CBB_MODEL_PREFLIGHT_SHA"),"spread":spread,"ats_edge":edge,
-                "home_cover_prob":.5*(1+math.erf(edge/SIGMA/math.sqrt(2))),"total":total,"total_edge":te,"status":"pending"}
+                "home_cover_prob":.5*(1+math.erf(edge/SIGMA/math.sqrt(2))),"total":total,"total_edge":te,
+                "challenger_edges":{k:num(s.get(f"Totals_{k.upper()}_Predicted_Edge")) if total is not None and s.get(f"Totals_{k.upper()}_QC_Status")==qc else None for k,qc in (("v2","SHADOW_OK"),("v3","EXPERIMENTAL_SHADOW_OK"))},"status":"pending"}
     except (KeyError,ValueError,AttributeError,TypeError):return None
 def add_rows(ledger,rows,now):
     c=Counter()
@@ -72,6 +73,8 @@ def summarize(ledger):
                 # Predicted side confidence, not a fitted recalibration.
                 conf=max(prob,1-prob);won=int((prob>=.5)==bool(actual));bucket="50–55%" if conf<.55 else "55–60%" if conf<.60 else "60%+"
                 b=m["bins"].setdefault(bucket,{"n":0,"wins":0,"sum_confidence":0.0});b["n"]+=1;b["wins"]+=won;b["sum_confidence"]+=conf
+    from cbb_challenger_promotion import paired_day
+    out['promotion_pairs']=paired_day(ledger)
     return out
 def report(days):
     out={"version":VERSION,"status":"COLLECTING","days":len(days),"entries":sum(v["entries"] for v in days.values()),"finals":sum(v["finals"] for v in days.values()),"models":{}}
@@ -113,6 +116,8 @@ def merge(state,updates):
     previous=state.get("prospective_validation",{}).get("last_scan")
     state["prospective_validation"]=report(days)
     if previous:state["prospective_validation"]["last_scan"]=previous
+    from cbb_challenger_promotion import review
+    state["challenger_promotion"]=review(days,datetime.now(PT).date().isoformat())
 if __name__=="__main__":
     day=os.environ["CBB_TARGET_DATE"];p=Path("output")/("prospective_"+day+".json");p.unlink(missing_ok=True)
     try:

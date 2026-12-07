@@ -47,6 +47,10 @@
   <p class="desc">Uncalibrated sensitivity experiment. Requires both teams' current official reports and pregame incremental rotation-impact estimates. Missing reports never mean healthy. No changes to official entries.</p>
   <div class="card" id="availability-data">Awaiting verified inputs.</div>
   </section>
+  <section class="section" id="challenger-review"><h3>Challenger promotion review · no automatic promotion</h3>
+    <p class="desc">Fixed forward review window December 7, 2026 – April 15, 2027. Minimum 300 paired finals, 45 active days, 100 qualified entries per model and 80% matched coverage. Interim results are descriptive. Independent leakage and price evidence and explicit approval remain mandatory.</p>
+    <div class="card" id="challenger-review-data" style="white-space:pre-wrap">Awaiting committed policy report.</div>
+  </section>
   <section class="section" id="phase2-validation"><h3>Prospective validation &amp; paper risk</h3>
     <p class="desc">Matched forecasts against the market, day-block stress tests, and directional drift. Research only; no official model changes or actual-wager results.</p>
     <div class="card" id="phase2-validation-data" style="white-space:pre-wrap">Awaiting committed monitoring report.</div>
@@ -434,6 +438,8 @@ async function boot(){
  try{
   const res=await fetch('data/state.json',{cache:'no-store'});if(!res.ok)throw new Error('State file unavailable');const s=await res.json();
   document.getElementById('updated').textContent=s.last_updated_pt?`Updated ${s.last_updated_pt.replace('T',' ')}`:'Not run yet';
+  const promotion=s.challenger_promotion||{},pm=promotion.models||{};
+  document.getElementById('challenger-review-data').textContent=[promotion.policy||'Policy report unavailable',...Object.entries(pm).map(([k,m])=>k+' · '+m.status+(m.reason?' · '+m.reason:' · '+m.matched_finals+' matched finals / '+m.active_days+' days · base/challenger RMSE '+(m.baseline_rmse?.toFixed(3)??'—')+' / '+(m.challenger_rmse?.toFixed(3)??'—')+' · passed '+Object.values(m.gates||{}).filter(Boolean).length+'/'+Object.keys(m.gates||{}).length+' gates'))].join('\n');
   const v=s.prospective_validation||{},risk=s.paper_risk_drift?.risk||{},drift=s.paper_risk_drift?.drift||{};
   const riskSim=risk.simulation||{};
   const modelLines=Object.entries(v.models||{}).flatMap(([k,m])=>[k.toUpperCase()+' matched finals '+m.n+' · RMSE model / market: '+(m.model_rmse??'—')+' / '+(m.market_rmse??'—'),...(k==='ats'?['Brier model / coin flip: '+(m.brier??'—')+' / '+(m.market_coinflip_brier??'—'),...Object.entries(m.bins||{}).map(([b,x])=>b+' n='+x.n+' · predicted '+pct(x.mean_confidence)+' · observed '+pct(x.observed_win_rate))]:[])]);
@@ -445,7 +451,7 @@ async function boot(){
     const target=document.getElementById('availability-data');
     target.textContent=[av.status,'Last scan '+(c.date||'—')+' · '+(c.scored??'—')+' scored · input '+(c.input_present?'present':'not verified'),
       ...Object.entries(c.coverage||{}).map(([k,v])=>k+': '+v),
-      'Matched final samples: '+(av.finals??0),
+      'Intake: '+(c.intake?.status||'unavailable'),...Object.entries(c.intake?.counts||{}).map(([k,v])=>k+': '+v),'Matched final samples: '+(av.finals??0),
       ...Object.entries(m).map(([k,v])=>k+' MAE baseline / challenger: '+(v.baseline_mae??'—')+' / '+(v.challenger_mae??'—'))].join('\n');
     target.style.whiteSpace='pre-wrap';
   }

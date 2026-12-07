@@ -69,7 +69,7 @@ def validate_team(report,team,day,now):
 def evaluate(s,report,now):
     try:
         tip=parse_time(s["Start_UTC"]);obs=parse_time(s["Quote_Observed_UTC"]);scored=parse_time(s["Run_Timestamp_PT"])
-        if not obs<=scored<=now<tip or now-obs>MARKET_AGE:return None,"stale_or_started"
+        if not obs<=now<tip or not obs-timedelta(seconds=1)<=scored<=now or now-obs>MARKET_AGE:return None,"stale_or_started"
         if s["Venue_Verified"].lower()!="true" or s["Provider_Status"]!="FROZEN_PRIORITY" or s["Totals_QC_Status"]!="OK_TOTAL" or s["QC_Status"] not in ("OK_NON_NEUTRAL","NEUTRAL_VERIFIED_OVERRIDE"):
             return None,"base_qc_hold"
         if report is None:return None,"missing_availability"
@@ -146,15 +146,8 @@ def save_ledger(token,ledger,sha):
 def run_scan(token,day,path):
     checked_repo(token)
     ledger,sha=load_ledger(token)
-    obj=read_contents(token,"availability_inputs/"+day+".json",True)
-    reports={}
-    if obj:
-        data=json.loads(decode_file(obj))
-        if data["date"]!=day:raise ValueError("input date mismatch")
-        for item in data["games"]:
-            gid=item["game_id"]
-            if gid in reports:raise ValueError("duplicate game input")
-            reports[gid]=item
+    from cbb_availability_intake import read_intake
+    reports,intake=read_intake(token,day,datetime.now(timezone.utc),os.getenv("GITHUB_RUN_ID"),os.getenv("GITHUB_RUN_ATTEMPT"))
     with open(path,newline="",encoding="utf-8") as f:rows=list(csv.DictReader(f))
     counts=Counter()
     for s in rows:
@@ -167,7 +160,7 @@ def run_scan(token,day,path):
             ledger["entries"][p["gid"]]=p
     now=datetime.now(timezone.utc)
     ledger["last_scan"]={"date":day,"run":os.getenv("GITHUB_RUN_ID"),"attempt":os.getenv("GITHUB_RUN_ATTEMPT"),
-                         "scored":len(rows),"coverage":dict(counts),"input_present":bool(obj)}
+                         "scored":len(rows),"coverage":dict(counts),"input_present":intake["status"]=="REVIEWED_INPUT_PRESENT","intake":{k:v for k,v in intake.items() if k!="source_sha"}}
     save_ledger(token,ledger,sha)
     return aggregate(ledger,now)
 
