@@ -2,11 +2,18 @@ name: Check basketball dashboard pages
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'site/index.html'
+      - 'site/research.html'
+      - '.github/scripts/test-research-lab.cjs'
+      - '.github/workflows/check-dashboard-pages.yml'
   push:
     branches: [main]
     paths:
       - 'site/index.html'
       - 'site/research.html'
+      - '.github/scripts/test-research-lab.cjs'
       - '.github/workflows/check-dashboard-pages.yml'
 
 permissions:
@@ -36,6 +43,7 @@ jobs:
           assert 'id="ats-kpis"' in lab
           assert 'id="totals-kpis"' in lab
           assert 'id="totals-v2-kpis"' in lab
+          assert 'id="totals-v3-kpis"' in lab
           assert 'combined_summary' in state and 'totals_summary' in state
           assert 'plays' in nba and 'summary' in nba
           for label,page in (("home",main),("lab",lab)):
@@ -46,3 +54,81 @@ jobs:
           PY
           node --check /tmp/home-dashboard.js
           node --check /tmp/lab-dashboard.js
+          node .github/scripts/test-research-lab.cjs
+
+  publish-page-only:
+    name: Publish validated page-only changes (no scanner)
+    needs: validate-pages
+    timeout-minutes: 15
+    concurrency:
+      group: cbb-dashboard-publish
+      cancel-in-progress: false
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy_first.outputs.page_url || steps.deploy_second.outputs.page_url || steps.deploy_final.outputs.page_url }}
+    steps:
+      # A deployment-only rerun publishes current committed data, never rescans
+      # or rolls the live site back to the original run's older snapshot.
+      - name: Checkout current saved dashboard
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload dashboard site
+        id: upload
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+          # Reruns cannot leave two identically named artifacts in one run.
+          name: github-pages-${{ github.run_attempt }}
+
+      - name: Wait for uploaded artifact to be visible
+        uses: actions/github-script@v7
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+          PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        with:
+          script: |
+            const wait = require('./.github/scripts/wait-pages-artifact.cjs');
+            await wait({ github, context, core });
+
+      - name: Deploy dashboard
+        id: deploy_first
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Wait before second publishing attempt
+        if: steps.deploy_first.outcome == 'failure'
+        run: sleep 15
+
+      - name: Retry dashboard publishing
+        id: deploy_second
+        if: steps.deploy_first.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Wait before final publishing attempt
+        if: steps.deploy_second.outcome == 'failure'
+        run: sleep 30
+
+      - name: Final dashboard publishing attempt
+        id: deploy_final
+        if: steps.deploy_second.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
