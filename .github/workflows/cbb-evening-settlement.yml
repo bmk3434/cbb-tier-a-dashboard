@@ -9,6 +9,9 @@ on:
       - 'cbb_history_integrity.py'
       - 'cbb_ledger_integrity.py'
       - 'test_cbb_phase2_integrity.py'
+      - 'cbb_leakage_audit.py'
+      - 'cbb_actual_reconciliation.py'
+      - 'test_cbb_phase2_research.py'
       - 'cbb_availability_shadow.py'
       - 'test_cbb_availability_shadow.py'
       - 'test_cbb_health_telemetry.py'
@@ -40,7 +43,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'numpy==2.4.1'
-      - run: python -m unittest -v test_cbb_public_settlement test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry test_cbb_availability_shadow test_cbb_phase2_integrity
+      - run: python -m unittest -v test_cbb_public_settlement test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry test_cbb_availability_shadow test_cbb_phase2_integrity test_cbb_phase2_research
   settle:
     needs: offline-tests
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
@@ -91,6 +94,13 @@ jobs:
             sleep 2
           done
           exit 1
+
+      - name: Reconcile optional private actual wagers
+        if: success()
+        continue-on-error: true
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+        run: python cbb_actual_reconciliation.py --private
 
       - name: Summarize provider request usage (including failures)
         if: ${{ always() }}
