@@ -6,6 +6,9 @@ on:
       - 'cbb_evening_settlement.py'
       - 'cbb_api_usage.py'
       - 'cbb_health_telemetry.py'
+      - 'cbb_history_integrity.py'
+      - 'cbb_ledger_integrity.py'
+      - 'test_cbb_phase2_integrity.py'
       - 'cbb_availability_shadow.py'
       - 'test_cbb_availability_shadow.py'
       - 'test_cbb_health_telemetry.py'
@@ -37,7 +40,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'numpy==2.4.1'
-      - run: python -m unittest -v test_cbb_public_settlement test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry test_cbb_availability_shadow
+      - run: python -m unittest -v test_cbb_public_settlement test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry test_cbb_availability_shadow test_cbb_phase2_integrity
   settle:
     needs: offline-tests
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
