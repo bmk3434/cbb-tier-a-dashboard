@@ -1,8 +1,8 @@
 // One daily Pacific-time slot policy, shared by the scanner and recovery workflow.
 const fs = require('node:fs');
 const SLOTS = ['00:05','07:15','09:00','10:30','12:30','14:00','15:30','17:00','18:30'];
-const GRACE_MINUTES = 40;
-const MAX_RECOVERY_MINUTES = 90;
+const GRACE_MINUTES = 15;
+const LAST_RECOVERY_CLOCK = '20:00';
 const formatter = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Los_Angeles', year:'numeric', month:'2-digit', day:'2-digit',
   hour:'2-digit', minute:'2-digit', hourCycle:'h23'
@@ -39,7 +39,7 @@ function decision({state,now=new Date(),event,recoverySlot=''}) {
 }
 function recoveryDecision({state,runs,now=new Date()}) {
   const slot=due(now);
-  if(!slot || slot.age<GRACE_MINUTES || slot.age>MAX_RECOVERY_MINUTES)
+  if(!slot || slot.age<GRACE_MINUTES || local(now).clock>=LAST_RECOVERY_CLOCK)
     return {dispatch:false,reason:'outside recovery window'};
   if(covered(state,slot,now)) return {dispatch:false,slot:slot.id,reason:'fresh committed scan'};
   if(!Array.isArray(runs)) throw new Error('Invalid workflow-run listing');

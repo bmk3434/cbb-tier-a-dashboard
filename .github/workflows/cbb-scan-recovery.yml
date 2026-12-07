@@ -10,14 +10,17 @@ on:
       - '.github/workflows/cbb-evening-settlement.yml'
   workflow_dispatch:
   schedule:
-    # Check each approved slot 40 minutes after its intended start.
-    - cron: '45 0 * * *'
+    # Recovery checks do not consume vendor calls unless the current slot is missing.
+    # Offset by 15 minutes; later checks are allowed until the next slot.
+    - cron: '20 0 * * *'
       timezone: 'America/Los_Angeles'
-    - cron: '55 7 * * *'
+    - cron: '30 7 * * *'
       timezone: 'America/Los_Angeles'
-    - cron: '40 9,14,17 * * *'
+    - cron: '15 9,14,17 * * *'
       timezone: 'America/Los_Angeles'
-    - cron: '10 11,13,16,19 * * *'
+    - cron: '45 10,12,15,18 * * *'
+      timezone: 'America/Los_Angeles'
+    - cron: '45 0,7,9,11,13,14,16,17,19 * * *'
       timezone: 'America/Los_Angeles'
 permissions:
   contents: read
