@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "last_updated_pt": "2026-12-06T17:17:00-08:00",
+  "last_updated_pt": "2026-12-06T17:50:20-08:00",
   "status": "OK",
   "plays": {
     "374584": {
@@ -6168,6 +6168,124 @@
         "kind": "prediction",
         "observed_at_utc": "2026-12-07T01:17:00.744071+00:00",
         "workflow_run_id": "47727949736",
+        "workflow_run_attempt": "1",
+        "providers": {
+          "CBBD": {
+            "attempts": 1,
+            "responses": 1,
+            "rate_limits": 0,
+            "cache_hits": 4,
+            "cache_misses": 0,
+            "budget_blocks": 0
+          },
+          "KENPOM": {
+            "attempts": 2,
+            "responses": 2,
+            "rate_limits": 0,
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "budget_blocks": 0
+          }
+        },
+        "caps_configured": {
+          "CBBD": false,
+          "KENPOM": false
+        },
+        "scope": "Instrumented calls through this commit only; excludes other jobs and failed unsaved attempts. Counts are not billed credits."
+      },
+      "new_candidates": 0,
+      "near_miss_ats": 0,
+      "near_miss_totals": 0,
+      "newly_settled": 0,
+      "new_totals_candidates": 0,
+      "newly_settled_totals": 0,
+      "new_totals_v2_shadow_candidates": 0,
+      "newly_settled_totals_v2_shadow": 0,
+      "new_totals_v3_shadow_candidates": 0,
+      "newly_settled_totals_v3_shadow": 0,
+      "new_regulation_audits": 0
+    },
+    {
+      "timestamp_pt": "2026-12-06T17:50:20-08:00",
+      "date": "2026-12-06",
+      "scan_slot_pt": null,
+      "workflow_run_id": "47731523344",
+      "workflow_run_attempt": "1",
+      "workflow_trigger": "push",
+      "qualification_funnel": {
+        "schema": 1,
+        "scan_date": "2026-12-06",
+        "scanner_timestamp_pt": "2026-12-06T17:50:15-08:00",
+        "workflow_run_id": "47731523344",
+        "workflow_run_attempt": "1",
+        "status": "OK",
+        "line_games": 41,
+        "fanmatch_rows": 34,
+        "early_exclusions": {
+          "missing_start": 0,
+          "already_started": 41,
+          "non_d1_proxy": 0,
+          "no_spread": 0,
+          "fanmatch_unmatched": 0,
+          "archive_unmatched": 0
+        },
+        "scored": 0,
+        "unaccounted_rows": 0,
+        "venue_qc_held": 0,
+        "venue_source_disagreement": 0,
+        "models": {
+          "ats_v4": {
+            "scored": 0,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 0,
+            "primary_reason": {},
+            "overlapping_reasons": {},
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": false
+          },
+          "totals_v1": {
+            "scored": 0,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 0,
+            "primary_reason": {},
+            "overlapping_reasons": {},
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": false
+          },
+          "totals_v2_shadow": {
+            "scored": 0,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 0,
+            "primary_reason": {},
+            "overlapping_reasons": {},
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": true
+          },
+          "totals_v3_shadow": {
+            "scored": 0,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 0,
+            "primary_reason": {},
+            "overlapping_reasons": {},
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": true
+          }
+        },
+        "note": "Counts are per scan, not unique season games. Primary reasons are exclusive; overlapping reasons are not. Near misses are diagnostic only, require fresh line and frozen-model rescore. No model or entry changes."
+      },
+      "api_usage": {
+        "status": "OK",
+        "kind": "prediction",
+        "observed_at_utc": "2026-12-07T01:50:20.518014+00:00",
+        "workflow_run_id": "47731523344",
         "workflow_run_attempt": "1",
         "providers": {
           "CBBD": {
@@ -25281,8 +25399,8 @@
   "qualification_funnel": {
     "schema": 1,
     "scan_date": "2026-12-06",
-    "scanner_timestamp_pt": "2026-12-06T17:16:55-08:00",
-    "workflow_run_id": "47727949736",
+    "scanner_timestamp_pt": "2026-12-06T17:50:15-08:00",
+    "workflow_run_id": "47731523344",
     "workflow_run_attempt": "1",
     "status": "OK",
     "line_games": 41,
@@ -25526,8 +25644,8 @@
   "prediction_api_usage": {
     "status": "OK",
     "kind": "prediction",
-    "observed_at_utc": "2026-12-07T01:17:00.744071+00:00",
-    "workflow_run_id": "47727949736",
+    "observed_at_utc": "2026-12-07T01:50:20.518014+00:00",
+    "workflow_run_id": "47731523344",
     "workflow_run_attempt": "1",
     "providers": {
       "CBBD": {
@@ -25555,22 +25673,25 @@
   },
   "model_integrity": {
     "status": "PASS",
-    "workflow_run_id": "47727949736",
+    "workflow_run_id": "47731523344",
     "workflow_run_attempt": "1",
-    "commit_sha": "835678b4c699a06822b72dd1a137395cc73c115b",
+    "commit_sha": "7416d1ffd628efa09384ca8e75e3eeb4b83fd671",
     "scope": "Locked dependency/runtime and frozen-model preflight in prediction workflow; not a profitability assessment."
   },
   "availability_shadow": {
     "version": "availability-v1-hypothesis-2026-12-06",
-    "updated_utc": "2026-12-07T01:16:57.581276+00:00",
+    "updated_utc": "2026-12-07T01:50:17.459160+00:00",
     "status": "WAITING_FOR_VERIFIED_INPUTS",
     "last_scan": {
       "date": "2026-12-06",
-      "run": "47727949736",
+      "run": "47731523344",
       "attempt": "1",
       "scored": 0,
       "coverage": {},
-      "input_present": false
+      "input_present": false,
+      "intake": {
+        "status": "WAITING_FOR_REVIEWED_REPORTS"
+      }
     },
     "entries": 0,
     "finals": 0,
@@ -25639,13 +25760,13 @@
     "status": "REVIEW",
     "note": "Internal row checks, not independent schedule completeness. Missing-value feature semantics remain frozen pending matched parity audit.",
     "date": "2026-12-06",
-    "run": "47727949736",
+    "run": "47731523344",
     "attempt": "1"
   },
   "market_quality": {
     "status": "NO_SCORED_GAMES",
     "date": "2026-12-06",
-    "observed_at_utc": "2026-12-07T01:17:00.744313+00:00",
+    "observed_at_utc": "2026-12-07T01:50:20.518301+00:00",
     "counts": {},
     "selected_books": {},
     "max_response_age_minutes": null,
@@ -25676,6 +25797,30 @@
         "market_sq": 0.0,
         "model_abs": 0.0,
         "market_abs": 0.0
+      },
+      "promotion_pairs": {
+        "v2": {
+          "n": 0,
+          "base_sq": 0.0,
+          "challenger_sq": 0.0,
+          "base_abs": 0.0,
+          "challenger_abs": 0.0,
+          "base_entries": 0,
+          "challenger_entries": 0,
+          "base_profit": 0.0,
+          "challenger_profit": 0.0
+        },
+        "v3": {
+          "n": 0,
+          "base_sq": 0.0,
+          "challenger_sq": 0.0,
+          "base_abs": 0.0,
+          "challenger_abs": 0.0,
+          "base_entries": 0,
+          "challenger_entries": 0,
+          "base_profit": 0.0,
+          "challenger_profit": 0.0
+        }
       }
     }
   },
@@ -25708,12 +25853,12 @@
     "note": "First eligible non-neutral pre-tip forecasts, not only qualified plays. Matched market residual-zero baseline. Frozen forward evaluation, not historical walk-forward refitting. ATS probability calibration excludes pushes; totals has no fitted probability model. Not betting ROI.",
     "last_scan": {
       "day": "2026-12-06",
-      "run": "47727949736",
+      "run": "47731523344",
       "counts": {}
     }
   },
   "paper_risk_drift": {
-    "updated_utc": "2026-12-07T01:17:00.744428+00:00",
+    "updated_utc": "2026-12-07T01:50:20.518636+00:00",
     "risk": {
       "verified_entries": 76,
       "unique_games": 73,
@@ -25827,5 +25972,78 @@
       },
       "note": "Two 14-day calendar windows ending yesterday PT; verified settled paper entries only. Heuristic alarms (30 per window, 10pp drop, 85% directional concentration with >=20 season entries), not statistical proof or automatic retuning."
     }
+  },
+  "challenger_promotion": {
+    "policy": "challenger-review-2026-12-06-v1",
+    "start": "2026-12-07",
+    "end": "2027-04-15",
+    "asof": "2026-12-06",
+    "models": {
+      "v2": {
+        "status": "RESEARCH_ONLY_BLOCKED",
+        "matched_finals": 0,
+        "active_days": 0,
+        "coverage": null,
+        "baseline_qualified": 0,
+        "challenger_qualified": 0,
+        "baseline_rmse": null,
+        "challenger_rmse": null,
+        "paired_mse_gain_lower_bound": null,
+        "baseline_paper_profit_u": 0.0,
+        "challenger_paper_profit_u": 0.0,
+        "gates": {
+          "minimum_matched_sample": false,
+          "fixed_review_window_closed": false,
+          "paired_rmse_improvement": false,
+          "paired_mae_not_worse": false,
+          "block_lower_bound_positive": false,
+          "paper_profit_positive_and_not_worse": false,
+          "independent_leakage_and_price_evidence": false,
+          "explicit_human_approval": false
+        }
+      },
+      "v3": {
+        "status": "RESEARCH_ONLY_BLOCKED",
+        "matched_finals": 0,
+        "active_days": 0,
+        "coverage": null,
+        "baseline_qualified": 0,
+        "challenger_qualified": 0,
+        "baseline_rmse": null,
+        "challenger_rmse": null,
+        "paired_mse_gain_lower_bound": null,
+        "baseline_paper_profit_u": 0.0,
+        "challenger_paper_profit_u": 0.0,
+        "gates": {
+          "minimum_matched_sample": false,
+          "fixed_review_window_closed": false,
+          "paired_rmse_improvement": false,
+          "paired_mae_not_worse": false,
+          "block_lower_bound_positive": false,
+          "paper_profit_positive_and_not_worse": false,
+          "independent_leakage_and_price_evidence": false,
+          "explicit_human_approval": false
+        }
+      },
+      "situational_v4": {
+        "status": "RESEARCH_ONLY_BLOCKED",
+        "reason": "Requires separately preregistered, matched full forecast cohort and independent price/provenance evidence; existing selected-play or manual-impact samples insufficient."
+      },
+      "availability_ats": {
+        "status": "RESEARCH_ONLY_BLOCKED",
+        "reason": "Requires separately preregistered, matched full forecast cohort and independent price/provenance evidence; existing selected-play or manual-impact samples insufficient."
+      },
+      "availability_totals": {
+        "status": "RESEARCH_ONLY_BLOCKED",
+        "reason": "Requires separately preregistered, matched full forecast cohort and independent price/provenance evidence; existing selected-play or manual-impact samples insufficient."
+      }
+    },
+    "requirements": {
+      "matched_finals": 300,
+      "active_days": 45,
+      "qualified_each": 100,
+      "coverage": 0.8
+    },
+    "note": "No automatic promotion. Fixed review after April 15, 2027; interim values descriptive. 2 registered comparisons, 2.5% one-sided lower bound, 7-day block bootstrap. Assumed -110 flat-to-win paper outcomes are not executable prices. Independent audit and explicit approval required."
   }
 }
