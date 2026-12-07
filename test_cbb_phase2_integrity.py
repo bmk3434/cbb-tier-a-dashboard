@@ -34,4 +34,9 @@ class Integrity(unittest.TestCase):
         with self.assertRaises(ValueError):preserve(s,q)
         q=copy.deepcopy(s);q["plays"]["1"]["bet_team"]="H"
         with self.assertRaises(ValueError):validate(q)
+    def test_committed_state_pair(self):
+        root=Path(__file__).resolve().parent
+        state=load_pair(root/"data/state.json",root/"site/data/state.json")
+        self.assertGreater(len(state["runs"]),0)
+        preserve(state,copy.deepcopy(state))
 if __name__=="__main__":unittest.main()
