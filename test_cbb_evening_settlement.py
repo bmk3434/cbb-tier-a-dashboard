@@ -1,7 +1,7 @@
 import copy
 import unittest
 from datetime import datetime,timezone,timedelta
-from cbb_evening_settlement import apply_public,verified_row,shadow_rows
+from cbb_evening_settlement import apply_public,verified_row,shadow_rows,choose_backfill,research_pending_days
 
 class EveningTests(unittest.TestCase):
     def setUp(self):
@@ -54,4 +54,17 @@ class EveningTests(unittest.TestCase):
         self.assertEqual(rows[0]["final_observed_utc"],self.now.isoformat())
         self.assertEqual(shadow_rows(l,{"1":{**self.g,"status":"in_progress"}},self.now,{self.day}),[])
 
+    def test_research_only_work_and_bounded_backfill(self):
+        from datetime import date
+        today=date(2026,12,7);recent=[today-timedelta(days=i) for i in (2,1,0)]
+        state={"prospective_validation_days":{"2026-12-01":{"pending":3},"2026-12-02":{"pending":2}}}
+        p={"2026-12-07":{"entries":{"1":{"day":"2026-12-07","status":"pending"}}}}
+        a={"entries":{"2":{"day":"2026-12-04","status":"review"}}}
+        days=research_pending_days(state,recent,p,a,None)
+        self.assertEqual(days,{"2026-12-01","2026-12-02","2026-12-04","2026-12-07"})
+        self.assertEqual(choose_backfill(state,days,today,recent),date(2026,12,1))
+        state["research_backfill"].update(last_attempt_day=today.isoformat(),attempts={"2026-12-01":today.isoformat()})
+        self.assertIsNone(choose_backfill(state,days,today,recent))
+        tomorrow=today+timedelta(days=1)
+        self.assertEqual(choose_backfill(state,days,tomorrow,[tomorrow-timedelta(days=i) for i in (2,1,0)]),date(2026,12,2))
 if __name__=="__main__":unittest.main()
