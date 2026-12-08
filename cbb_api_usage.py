@@ -60,6 +60,11 @@ def measured_open(opener, request, timeout, provider, endpoint):
         if used >= int(cap):
             record(provider, endpoint, "budget_block")
             raise RuntimeError(provider+" per-attempt request budget exhausted")
+    # A reported zero remaining request quota is a conservative stop for this attempt.
+    remaining={"x-ratelimit-remaining","ratelimit-remaining","x-requests-remaining"}
+    if any(x["provider"]==provider and any(k in remaining and v==0 for k,v in x.get("quota",{}).items()) for x in events()):
+        record(provider,endpoint,"budget_block")
+        raise RuntimeError(provider+" reported zero remaining requests")
     # Once a provider throttles this attempt, do not hammer it again.
     if any(x["provider"]==provider and x.get("status")==429 for x in events()):
         record(provider, endpoint, "rate_limit_block")
