@@ -34,10 +34,10 @@ test('reports saved scans separately and never calls stale or failed data fresh'
   const now = new Date().toISOString();
   Object.assign(process.env, {
     CBB_JOB_STATUS: 'success', CBB_SCANNER_OUTCOME: 'success', CBB_SYNC_OUTCOME: 'success',
-    CBB_COMMIT_OUTCOME: 'success', CBB_SKIPPED: 'false', CBB_TARGET_DATE: now.slice(0, 10)
+    CBB_COMMIT_OUTCOME: 'success', CBB_SKIPPED: 'false', CBB_TARGET_DATE: now.slice(0, 10), GITHUB_RUN_ATTEMPT:'2'
   });
   let body;
-  let state = { status: 'OK', last_updated_pt: now, runs: [{ date: now.slice(0, 10) }] };
+  let state = { status: 'OK', last_updated_pt: now, runs: [{ date: now.slice(0, 10), timestamp_pt:now, workflow_run_id:'123', workflow_run_attempt:'2' }] };
   const github = { rest: {
     repos: { getContent: async () => ({ data: { content: Buffer.from(JSON.stringify(state)).toString('base64') } }) },
     actions: { getWorkflowRun: async () => ({ data: { run_started_at: now } }) },
@@ -47,6 +47,11 @@ test('reports saved scans separately and never calls stale or failed data fresh'
   assert.match(body, /Result:\*\* SUCCESS/);
   assert.match(body, /FRESH_COMMITTED_STATE/);
   assert.match(body, /PENDING_SEPARATE_JOB/);
+  for(const [key,value] of [['workflow_run_id','999'],['workflow_run_attempt','1'],['timestamp_pt','2000-01-01T00:00:00Z'],['date','2000-01-01']]){
+    const old=state.runs[0][key];state.runs[0][key]=value;
+    await signal({github,context,core});assert.match(body,/STALE_OR_UNVERIFIED/);
+    state.runs[0][key]=old;
+  }
   state.last_updated_pt = '2000-01-01T00:00:00Z';
   await signal({ github, context, core });
   assert.match(body, /STALE_OR_UNVERIFIED/);
