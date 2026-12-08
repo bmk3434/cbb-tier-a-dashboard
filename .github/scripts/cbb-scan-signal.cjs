@@ -26,7 +26,12 @@ module.exports = async ({ github, context, core }) => {
   const updated = state?.last_updated_pt || 'unavailable';
   const dataMs = Date.parse(updated);
   const startedMs = Date.parse(sourceRun.run_started_at || sourceRun.created_at || '');
-  const fresh = result === 'SUCCESS' && state?.status === 'OK' &&
+  const last = state?.runs?.at(-1);
+  const attempt = String(process.env.GITHUB_RUN_ATTEMPT || '');
+  const provenance = !!attempt && String(last?.workflow_run_id) === String(context.runId) &&
+    String(last?.workflow_run_attempt) === attempt && last?.timestamp_pt === updated &&
+    last?.date === process.env.CBB_TARGET_DATE;
+  const fresh = result === 'SUCCESS' && state?.status === 'OK' && provenance &&
     Number.isFinite(dataMs) && Number.isFinite(startedMs) &&
     dataMs >= startedMs - 3 * 60000 && dataMs <= Date.now() + 60000 &&
     updated.slice(0, 10) === process.env.CBB_TARGET_DATE;
