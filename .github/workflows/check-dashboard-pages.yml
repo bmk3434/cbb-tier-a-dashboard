@@ -5,6 +5,8 @@ on:
   pull_request:
     paths:
       - 'site/index.html'
+      - 'site/health.html'
+      - 'site/health.js'
       - 'site/research.html'
       - '.github/scripts/test-research-lab.cjs'
       - '.github/workflows/check-dashboard-pages.yml'
@@ -12,6 +14,8 @@ on:
     branches: [main]
     paths:
       - 'site/index.html'
+      - 'site/health.html'
+      - 'site/health.js'
       - 'site/research.html'
       - '.github/scripts/test-research-lab.cjs'
       - '.github/workflows/check-dashboard-pages.yml'
@@ -34,6 +38,8 @@ jobs:
           state = json.loads(Path("site/data/state.json").read_text(encoding="utf-8"))
           nba = json.loads(Path("site/data/nba_plays.json").read_text(encoding="utf-8"))
           assert 'id="season-records"' in main
+          assert 'id="run-cbb-scan"' in main and 'actions/workflows/update-dashboard.yml' in main
+          assert 'Reload data' in main
           assert 'id="qualified-plays"' in main
           assert 'id="recent-results"' in main
           assert 'research.html' in main

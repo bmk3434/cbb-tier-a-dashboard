@@ -7,7 +7,7 @@ test('Pacific time handles PST and PDT',()=>{
 test('schedule uses separate windows, not trigger attribution',()=>{
  const runs=[{timestamp_pt:'2026-12-03T00:19:05-08:00'},{timestamp_pt:'2026-12-03T02:08:18-08:00'},{timestamp_pt:'2026-12-03T09:18:57-08:00'},{timestamp_pt:'2026-12-03T11:49:31-08:00'},{timestamp_pt:'2026-12-02T07:15:10-08:00'}];
  const x=scheduleRows(runs,'2026-12-03T12:12:00-08:00');
- assert.equal(x[0].delay,14);assert.equal(x[1].status,'Window missed');assert.equal(x[2].delay,18);assert.equal(x[3].delay,79);assert.equal(x[4].status,'Upcoming');
+ assert.equal(x.length,3);assert.equal(x[0].delay,14);assert.equal(x[1].delay,123);assert.equal(x[2].status,'Upcoming');
  assert.equal(scheduleRows([],'2026-12-03T00:15:00-08:00')[0].status,'Grace period');
 });
 test('settlement cannot make stale scan fresh',()=>{
@@ -50,9 +50,9 @@ test('committed usage deduplicates attempts and excludes other days',()=>{
  assert.equal(aggregateUsage([r,r,{...r,date:'2026-12-05'}],'2026-12-06').providers.CBBD.attempts,3);
 });
 test('recovery provenance requires matching run ID, fifteen minute grace',()=>{
- const runs=[{timestamp_pt:'2026-12-06T09:42:00-08:00',workflow_run_id:'55',workflow_trigger:'workflow_dispatch'}];
- const rows=scheduleRows(runs,'2026-12-06T09:50:00-08:00',undefined,[{id:55,display_title:'CBB recovery 2026-12-06T09:00'}]);
+ const runs=[{timestamp_pt:'2026-12-06T12:46:00-08:00',workflow_run_id:'55',workflow_trigger:'workflow_dispatch'}];
+ const rows=scheduleRows(runs,'2026-12-06T12:50:00-08:00',undefined,[{id:55,display_title:'CBB recovery 2026-12-06T12:30'}]);
  assert.equal(rows[2].provenance,'Automatic recovery');assert.equal(rows[2].status,'Observed late');
- assert.equal(scheduleRows([],'2026-12-06T09:14:00-08:00')[2].status,'Grace period');
- assert.equal(scheduleRows([],'2026-12-06T09:15:00-08:00')[2].status,'No observation yet');
+ assert.equal(scheduleRows([],'2026-12-06T12:44:00-08:00')[2].status,'Grace period');
+ assert.equal(scheduleRows([],'2026-12-06T12:45:00-08:00')[2].status,'No observation yet');
 });
