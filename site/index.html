@@ -211,9 +211,9 @@ function gather(cbb,nba){
    date:p.game_date||'',type:'CBB ATS',away:p.away_team,home:p.home_team,pick:p.bet_team||'—',
    line:signed(p.entry_line,1),latestLine:signed(p.latest_line??p.entry_line,1),latestEdge:p.latest_edge??p.entry_edge,
    entryEdge:p.entry_edge??p.first_edge,result:p.result||null,units:p.profit_units,kind:'cbb',
-   venueVerified:p.venue_verified===true,qcExcluded:!!p.qc_excluded,qcStatus:snap?.qc_status_now||p.qc_status||'',
+   venueVerified:p.venue_verified===true,qcExcluded:!!p.qc_excluded,qcStatus:p.schedule_hold?'REVIEW_SCHEDULE_CHANGE':(snap?.qc_status_now||p.qc_status||''),
    latestSnapshot:p.latest_snapshot_pt||snap?.timestamp_pt,latestProvider:p.latest_provider||p.entry_provider||'',
-   latestActionable:snap?.actionable_now,latestBet:snap?.model_bet_now,startUTC:p.start_utc
+   latestActionable:!p.schedule_hold&&snap?.actionable_now,latestBet:snap?.model_bet_now,startUTC:p.start_utc
   });
  }
  for(const p of totals){
@@ -223,9 +223,9 @@ function gather(cbb,nba){
    line:number(p.entry_total,1),latestLine:number(p.latest_total??p.entry_total,1),
    latestEdge:p.latest_edge??p.entry_edge,entryEdge:p.entry_edge??p.first_edge,
    result:p.result||null,units:p.profit_units,kind:'cbb',
-   qcExcluded:!!p.qc_excluded,qcStatus:snap?.qc_status_now||p.qc_status||'',
+   qcExcluded:!!p.qc_excluded,qcStatus:p.schedule_hold?'REVIEW_SCHEDULE_CHANGE':(snap?.qc_status_now||p.qc_status||''),
    latestSnapshot:p.latest_snapshot_pt||snap?.timestamp_pt,latestProvider:p.latest_provider||p.entry_provider||'',
-   latestActionable:snap?.actionable_now,latestBet:snap?.model_bet_now,startUTC:p.start_utc
+   latestActionable:!p.schedule_hold&&snap?.actionable_now,latestBet:snap?.model_bet_now,startUTC:p.start_utc
   });
  }
  for(const p of Array.isArray(nba?.plays)?nba.plays:[]){
