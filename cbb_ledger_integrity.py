@@ -53,3 +53,19 @@ def match_row(p,r):
     for a,b in (("game_id","Game_ID"),("game_date","Game_Date"),("home_team","Home_Team"),("away_team","Away_Team")):
         if str(p.get(a))!=str(r.get(b)):raise ValueError("candidate identity changed")
     if stamp(p["start_utc"])!=stamp(r["Start_UTC"]):raise ValueError("candidate scheduled tip changed")
+
+def quarantine_conflict(state, gid, row, observed_at):
+    """Hold a conflicting game across all ledgers; leave frozen entries untouched."""
+    existing=[state.get(k,{}).get(gid) for k in KEYS]
+    existing=[p for p in existing if p is not None]
+    holds=state.setdefault("schedule_quarantine",{})
+    if gid in holds:return True
+    for p in existing:
+        try:match_row(p,row)
+        except (ValueError,KeyError,TypeError,AttributeError):
+            holds[gid]={"status":"REVIEW_REQUIRED","observed_at":observed_at,
+                "original":{"date":p.get("game_date"),"start_utc":p.get("start_utc"),"home":p.get("home_team"),"away":p.get("away_team")},
+                "observed":{"date":row.get("Game_Date"),"start_utc":row.get("Start_UTC"),"home":row.get("Home_Team"),"away":row.get("Away_Team")}}
+            for q in existing:q["schedule_hold"]=True
+            return True
+    return False
