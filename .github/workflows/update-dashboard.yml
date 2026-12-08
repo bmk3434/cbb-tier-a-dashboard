@@ -19,6 +19,10 @@ on:
       - 'cbb_api_usage.py'
       - 'cbb_health_telemetry.py'
       - 'cbb_history_integrity.py'
+      - 'cbb_input_sensitivity.py'
+      - 'cbb_restore_drill.py'
+      - 'cbb_public_file_guard.py'
+      - 'test_cbb_infrastructure.py'
       - 'cbb_ledger_integrity.py'
       - 'test_cbb_phase2_integrity.py'
       - 'cbb_leakage_audit.py'
@@ -60,19 +64,20 @@ on:
       timezone: 'America/Los_Angeles'
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
-  issues: write
-  actions: read
-  pull-requests: write
+  contents: read
 
 jobs:
   update-and-deploy:
     name: Scan and save CBB results
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      actions: read
     env:
-      CBB_CBBD_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_CBBD_MAX_REQUESTS_PER_RUN }}
-      CBB_KENPOM_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_KENPOM_MAX_REQUESTS_PER_RUN }}
+      CBB_CBBD_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_CBBD_MAX_REQUESTS_PER_RUN || '24' }}
+      CBB_KENPOM_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_KENPOM_MAX_REQUESTS_PER_RUN || '2' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     concurrency:
@@ -153,6 +158,13 @@ jobs:
           PY
           echo "CBB_MODEL_PREFLIGHT_PASSED=true" >> "$GITHUB_ENV"
           echo "CBB_MODEL_PREFLIGHT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Audit public files and restore committed ledger in scratch
+        if: steps.slot.outputs.skip != 'true'
+        run: |
+          python cbb_public_file_guard.py
+          python cbb_restore_drill.py
+          python -m unittest -v test_cbb_infrastructure
 
       - name: Restore CBBD team-history cache
         if: steps.slot.outputs.skip != 'true'
@@ -344,6 +356,13 @@ jobs:
 
   deploy:
     name: Publish saved dashboard (safe to retry alone)
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      issues: write
+      pull-requests: write
+      actions: read
     needs: update-and-deploy
     timeout-minutes: 15
     concurrency:
@@ -361,6 +380,9 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: main
+
+      - name: Guard public publish tree
+        run: python3 cbb_public_file_guard.py
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6

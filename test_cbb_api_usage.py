@@ -47,6 +47,13 @@ class UsageTests(unittest.TestCase):
         self.assertEqual(summarize(events())["CBBD"]["rate_limits"],1)
         with measured_open(lambda *a,**k:Response(b"[]"),self.req,1,"KENPOM","fanmatch"): pass
         self.assertEqual(summarize(events())["KENPOM"]["attempts"],1)
+    def test_zero_remaining_stops_before_next_request(self):
+        class EmptyQuota(Response):
+            headers={"x-ratelimit-remaining":"0"}
+        with measured_open(lambda *a,**k:EmptyQuota(b"[]"),self.req,1,"CBBD","lines"):pass
+        with self.assertRaisesRegex(RuntimeError,"zero remaining"):
+            with measured_open(lambda *a,**k:self.fail("network called"),self.req,1,"CBBD","games"):pass
+        self.assertEqual(summarize(events())["CBBD"]["budget_blocks"],1)
     def test_network_failure_counts_attempt(self):
         def fail(*a,**k): raise TimeoutError()
         with self.assertRaises(TimeoutError):

@@ -136,9 +136,12 @@ def http_json(url: str, params: Dict[str, Any], api_key: str, timeout: int = 60)
                 pass
         if e.code == 429:
             raise RuntimeError("API rate limit reached (HTTP 429). Stop and run the scanner later.") from e
-        raise RuntimeError(f"HTTP {e.code} from {full}: {body[:400]}") from e
-    except URLError as e:
-        raise RuntimeError(f"Network error calling {full}: {e}") from e
+        # Preserve the exact known archive-not-ready signal without dumping vendor bodies or URLs.
+        if provider=="KENPOM" and endpoint=="archive" and e.code==404 and "Data not found" in body:
+            raise RuntimeError("HTTP 404 from kenpom.com: Data not found") from None
+        raise RuntimeError(f"HTTP {e.code} from {provider}/{endpoint}") from None
+    except URLError:
+        raise RuntimeError(f"Network error calling {provider}/{endpoint}") from None
 
 
 def cbbd_get(endpoint: str, params: Dict[str, Any], key: str) -> Any:
@@ -904,6 +907,10 @@ def main() -> int:
     (OUTPUT_DIR / f"history_integrity_{target_date.isoformat()}.json").write_text(json.dumps(history_audit, allow_nan=False))
     print("HISTORY_INTEGRITY="+json.dumps(history_audit, sort_keys=True))
     snapshots = build_snapshots(prior_rows)
+    from cbb_input_sensitivity import partition, sensitivity, finish
+    clean_rows, affected_ids, input_review = partition(prior_rows)
+    alternate_snapshots = build_snapshots(clean_rows) if affected_ids else {}
+    input_review.update(status="RESEARCH_ONLY",scored_affected_games=0,failed_comparisons=0)
     fm_idx = fanmatch_index(fanmatch)
     arch_idx = archive_lookup(archive)
 
@@ -1070,6 +1077,23 @@ def main() -> int:
             totals_v3_trackable = totals_v3_qualified and provider_status == "FROZEN_PRIORITY" and venue_actionable
             totals_v3_qc_status = ("EXPERIMENTAL_SHADOW_OK" if provider_status == "FROZEN_PRIORITY" else "EXPERIMENTAL_SHADOW_REVIEW_PROVIDER") if venue_actionable else qc_status
 
+        # Compare a research-only complete-row subset; never use alternate predictions for entries.
+        home_id,away_id=str(game.get("homeTeamId")),str(game.get("awayTeamId"))
+        if home_id in affected_ids or away_id in affected_ids:
+            input_review["scored_affected_games"]+=1
+            try:
+                ah=alternate_snapshots.get(home_id,empty_snapshot())
+                aa=alternate_snapshots.get(away_id,empty_snapshot())
+                af=derive_features(effective_game,selected,fm,orientation,harch,aarch,ah,aa,target_date)
+                alt=float(model.predict(np.array([[af.get(feat,math.nan) for feat in features]],dtype=float))[0])
+                alt_qual=abs(alt)>=1.75 and (home_spread if alt>=0 else -home_spread)>=4
+                sensitivity(input_review,"ats",mu,alt,tier_a,alt_qual)
+                if math.isfinite(totals_pred_edge):
+                    atf=derive_total_features(effective_game,selected,af,ah,aa,target_date)
+                    at=float(totals_model.predict(np.array([[atf.get(feat,math.nan) for feat in totals_features]],dtype=float))[0])
+                    sensitivity(input_review,"totals",totals_pred_edge,at,totals_qualified,abs(at)>=2)
+            except Exception:
+                input_review["failed_comparisons"]+=1
         result = {
             "Run_Timestamp_PT": datetime.now(LOCAL_TZ).isoformat(timespec="seconds"),
             "Quote_Observed_UTC": quote_observed_utc.isoformat(),
@@ -1153,6 +1177,9 @@ def main() -> int:
             if totals_v3_trackable:
                 counts["totals_v3_trackable"] += 1
 
+    history_audit['input_sensitivity']=finish(input_review)
+    (OUTPUT_DIR / f"history_integrity_{target_date.isoformat()}.json").write_text(json.dumps(history_audit,allow_nan=False))
+    print('INPUT_SENSITIVITY='+json.dumps(history_audit['input_sensitivity'],sort_keys=True))
     scored.sort(key=lambda r: (-float(r["V4_Edge"]), str(r["Start_UTC"])))
     candidates.sort(key=lambda r: (not bool(r["Actionable"]), -float(r["V4_Edge"]), str(r["Start_UTC"])))
     totals_candidates.sort(key=lambda r: (not bool(r["Totals_Actionable"]), -float(r["Totals_Edge"]), str(r["Start_UTC"])))

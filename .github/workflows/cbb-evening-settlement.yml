@@ -7,6 +7,10 @@ on:
       - 'cbb_api_usage.py'
       - 'cbb_health_telemetry.py'
       - 'cbb_history_integrity.py'
+      - 'cbb_input_sensitivity.py'
+      - 'cbb_restore_drill.py'
+      - 'cbb_public_file_guard.py'
+      - 'test_cbb_infrastructure.py'
       - 'cbb_ledger_integrity.py'
       - 'test_cbb_phase2_integrity.py'
       - 'cbb_leakage_audit.py'
@@ -49,7 +53,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'numpy==2.4.1'
-      - run: python -m unittest -v test_cbb_public_settlement test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry test_cbb_availability_shadow test_cbb_phase2_integrity test_cbb_phase2_research test_cbb_phase2_monitor test_cbb_final_research
+      - run: python -m unittest -v test_cbb_public_settlement test_cbb_evening_settlement test_cbb_research_settlement test_cbb_totals_v4_shadow test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry test_cbb_availability_shadow test_cbb_phase2_integrity test_cbb_phase2_research test_cbb_phase2_monitor test_cbb_final_research test_cbb_infrastructure
   settle:
     needs: offline-tests
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
@@ -58,8 +62,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      CBB_CBBD_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_CBBD_MAX_REQUESTS_PER_RUN }}
-      CBB_KENPOM_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_KENPOM_MAX_REQUESTS_PER_RUN }}
+      CBB_CBBD_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_CBBD_MAX_REQUESTS_PER_RUN || '2' }}
+      CBB_KENPOM_MAX_REQUESTS_PER_RUN: ${{ vars.CBB_KENPOM_MAX_REQUESTS_PER_RUN || '0' }}
     concurrency:
       group: cbb-tier-a-dashboard
       cancel-in-progress: false
@@ -75,6 +79,10 @@ jobs:
       - run: pip install 'numpy==2.4.1'
       - name: Initialize provider request telemetry
         run: echo "CBB_API_EVENT_LOG=$RUNNER_TEMP/cbb-api-events.jsonl" >> "$GITHUB_ENV"
+      - name: Audit public files and restore committed ledger in scratch
+        run: |
+          python cbb_public_file_guard.py
+          python cbb_restore_drill.py
       - name: Settle all ledgers from explicit finals
         env:
           CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
@@ -155,6 +163,8 @@ jobs:
         with:
           ref: main
 
+      - name: Guard public publish tree
+        run: python3 cbb_public_file_guard.py
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 

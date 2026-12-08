@@ -11,3 +11,15 @@ research_private/
 *.sqlite3
 *.sqlite-*
 *.sqlite3-*
+
+# Never commit credentials, private intake or recovery exports.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+actual_wagers/
+availability_intake/
+availability_intake_archive/
+availability_inputs/
+prospective_validation/

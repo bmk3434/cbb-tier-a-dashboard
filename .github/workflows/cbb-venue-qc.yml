@@ -44,6 +44,9 @@ jobs:
             subprocess.run(['node', '--check'], input=match.group(1), text=True, check=True)
           PY
       - name: Check real KenPom FanMatch site classification
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         env:
+          CBB_KENPOM_MAX_REQUESTS_PER_RUN: '1'
+          CBB_API_EVENT_LOG: ${{ runner.temp }}/venue-probe-usage.jsonl
           KENPOM_API_KEY: ${{ secrets.KENPOM_API_KEY }}
         run: python test_cbb_venue_live.py
