@@ -49,7 +49,7 @@ function decision({state,now=new Date(),event,recoverySlot=''}) {
 function recoveryCommentSlot(payload) {
   const c=payload?.comment, i=payload?.issue;
   if(payload?.action!=='created' || i?.number!==4 || !i?.pull_request || c?.user?.id!==347531833 || c.user.type!=='User' || c.author_association!=='OWNER') return '';
-  const m=/^CBB_RECOVERY_CHECK (\d{4}-\d{2}-\d{2}T\d{2}:\d{2})$/.exec(c.body||'');
+  const m=/^CBB_RECOVERY_CHECK (\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(?: RETRY)?$/.exec(c.body||'');
   return m && SLOTS.includes(m[1].slice(-5)) ? m[1] : '';
 }
 function recoveryDecision({state,runs,now=new Date(),requestedSlot=''}) {
@@ -61,8 +61,14 @@ function recoveryDecision({state,runs,now=new Date(),requestedSlot=''}) {
   if(!Array.isArray(runs)) throw new Error('Invalid workflow-run listing');
   if(runs.some(r=>['queued','in_progress','waiting','pending','requested'].includes(r.status)))
     return {dispatch:false,slot:slot.id,reason:'scanner already active'};
-  if(runs.some(r=>r.display_title==='CBB recovery '+slot.id))
-    return {dispatch:false,slot:slot.id,reason:'recovery already requested for slot'};
+  const prior=runs.filter(r=>r.display_title==='CBB recovery '+slot.id);
+  // Count explicit reruns too; no retry on success, skipped, or unknown outcomes.
+  if(prior.length) {
+    if(prior.length!==1 || Number(prior[0].run_attempt)!==1 || prior[0].status!=='completed' ||
+       !['failure','timed_out','cancelled'].includes(prior[0].conclusion))
+      return {dispatch:false,slot:slot.id,reason:'recovery already requested or retry budget exhausted'};
+    return {dispatch:true,slot:slot.id,reason:'one bounded retry after verified failed recovery'};
+  }
   return {dispatch:true,slot:slot.id,reason:'missing committed scan after grace period'};
 }
 function stateFromDisk() {

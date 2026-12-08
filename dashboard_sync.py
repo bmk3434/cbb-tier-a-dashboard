@@ -162,6 +162,9 @@ def create_or_update_candidates(state: Dict[str, Any], target_date: str, invalid
         gid = str(r.get("Game_ID") or "").strip()
         if not gid:
             continue
+        from cbb_ledger_integrity import quarantine_conflict
+        if quarantine_conflict(state,gid,r,now_pt().isoformat(timespec="seconds")):
+            continue
         if candidate_row_is_post_tip(r):
             continue
         if gid in invalid_ids:
@@ -233,6 +236,8 @@ def merge_current_snapshots(state: Dict[str, Any], target_date: Optional[str] = 
     for gid, play in state["plays"].items():
         r = by_id.get(gid)
         if r:
+            from cbb_ledger_integrity import quarantine_conflict
+            if quarantine_conflict(state,gid,r,now_pt().isoformat(timespec="seconds")):continue
             append_snapshot(play, r)
 
 
@@ -275,6 +280,9 @@ def create_or_update_totals_candidates(state: Dict[str, Any], target_date: str) 
     for r in candidates:
         gid = str(r.get("Game_ID") or "").strip()
         if not gid:
+            continue
+        from cbb_ledger_integrity import quarantine_conflict
+        if quarantine_conflict(state,gid,r,now_pt().isoformat(timespec="seconds")):
             continue
         if candidate_row_is_post_tip(r):
             continue
@@ -344,6 +352,8 @@ def merge_current_totals_snapshots(state: Dict[str, Any], target_date: Optional[
     for gid, play in state["totals_plays"].items():
         r = by_id.get(gid)
         if r:
+            from cbb_ledger_integrity import quarantine_conflict
+            if quarantine_conflict(state,gid,r,now_pt().isoformat(timespec="seconds")):continue
             append_totals_snapshot(play, r)
 
 
@@ -385,6 +395,9 @@ def create_or_update_totals_v2_candidates(state: Dict[str, Any], target_date: st
     for r in candidates:
         gid = str(r.get("Game_ID") or "").strip()
         if not gid:
+            continue
+        from cbb_ledger_integrity import quarantine_conflict
+        if quarantine_conflict(state,gid,r,now_pt().isoformat(timespec="seconds")):
             continue
         if candidate_row_is_post_tip(r):
             continue
@@ -455,6 +468,8 @@ def merge_current_totals_v2_snapshots(state: Dict[str, Any], target_date: Option
     for gid, play in state["totals_v2_plays"].items():
         r = by_id.get(gid)
         if r:
+            from cbb_ledger_integrity import quarantine_conflict
+            if quarantine_conflict(state,gid,r,now_pt().isoformat(timespec="seconds")):continue
             append_totals_v2_snapshot(play, r)
 
 
@@ -496,6 +511,9 @@ def create_or_update_totals_v3_candidates(state: Dict[str, Any], target_date: st
     for r in candidates:
         gid = str(r.get("Game_ID") or "").strip()
         if not gid:
+            continue
+        from cbb_ledger_integrity import quarantine_conflict
+        if quarantine_conflict(state,gid,r,now_pt().isoformat(timespec="seconds")):
             continue
         if candidate_row_is_post_tip(r):
             continue
@@ -567,6 +585,8 @@ def merge_current_totals_v3_snapshots(state: Dict[str, Any], target_date: Option
     for gid, play in state["totals_v3_plays"].items():
         r = by_id.get(gid)
         if r:
+            from cbb_ledger_integrity import quarantine_conflict
+            if quarantine_conflict(state,gid,r,now_pt().isoformat(timespec="seconds")):continue
             append_totals_v3_snapshot(play, r)
 
 def parse_iso(s: str) -> Optional[datetime]:
@@ -796,7 +816,7 @@ def summarize(state: Dict[str, Any]) -> Dict[str, Any]:
         "avg_clv_proxy": avg_clv,
         "positive_clv_proxy_pct": pos_clv,
         "today_candidates": len(today_plays),
-        "today_actionable": sum(p.get("entry_line") is not None for p in today_plays),
+        "today_actionable": sum(p.get("entry_line") is not None and not p.get("schedule_hold") for p in today_plays),
         "today_review": sum(p.get("entry_line") is None for p in today_plays),
     }
 
@@ -851,7 +871,7 @@ def summarize_totals(state: Dict[str, Any]) -> Dict[str, Any]:
         "avg_clv_proxy": avg_clv,
         "positive_clv_proxy_pct": pos_clv,
         "today_candidates": len(today_plays),
-        "today_actionable": sum(p.get("entry_total") is not None for p in today_plays),
+        "today_actionable": sum(p.get("entry_total") is not None and not p.get("schedule_hold") for p in today_plays),
     }
 
 
@@ -971,8 +991,8 @@ def summarize_combined(state: Dict[str, Any]) -> Dict[str, Any]:
     pos_clv = sum(x > 0 for x in clvs) / len(clvs) if clvs else None
 
     today = now_pt().date().isoformat()
-    ats_today = [p for p in ats_entered if p.get("game_date") == today]
-    totals_today = [p for p in totals_entered if p.get("game_date") == today]
+    ats_today = [p for p in ats_entered if p.get("game_date") == today and not p.get("schedule_hold")]
+    totals_today = [p for p in totals_entered if p.get("game_date") == today and not p.get("schedule_hold")]
 
     return {
         "entered_plays": len(entered),
@@ -999,6 +1019,11 @@ def main() -> int:
     from cbb_ledger_integrity import preserve, write_pair
     state = load_state()
     prior_state = copy.deepcopy(state)
+    from cbb_ledger_integrity import quarantine_conflict
+    # Evaluate the full current scored slate before touching any candidate ledger.
+    for row in read_csv(OUTPUT / f"all_scored_{target}.csv"):
+        gid=str(row.get("Game_ID") or "").strip()
+        if gid:quarantine_conflict(state,gid,row,now_pt().isoformat(timespec="seconds"))
     pruned_post_tip = prune_post_tip_state(state)
     if pruned_post_tip:
         print(f"Forward-test QC: removed {pruned_post_tip} legacy post-tip candidate entries.")
@@ -1062,6 +1087,11 @@ def main() -> int:
     except (OSError, ValueError, KeyError, TypeError):
         state["market_coverage"] = {"status":"INVALID_MARKET_CAPTURE","date":target}
     state["line_shopping_watchlist"] = build_line_shopping_watchlist(target)
+    watch=state["line_shopping_watchlist"]
+    for k in ("near_miss_ats","near_miss_totals","qualified_line_shop_totals"):
+        watch[k]=[p for p in watch[k] if p["game_id"] not in state.get("schedule_quarantine",{})]
+        watch["counts"][k]=len(watch[k])
+    state["schedule_quarantine_status"]={"held_games":len(state.get("schedule_quarantine",{})),"status":"REVIEW" if state.get("schedule_quarantine") else "CLEAR"}
     from cbb_qualification_funnel import read_report
     state["qualification_funnel"] = read_report(OUTPUT, target)
     try:

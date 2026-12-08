@@ -56,7 +56,9 @@ def settle(ledger,index,now):
             if p["status"]=="pending":p["status"]="cancelled"
             continue
         if p.get("settled_utc") and stamp(p["settled_utc"])>now:continue
-        p.update(status="final",home_score=int(row["home_score"]),away_score=int(row["away_score"]),settled_utc=now.isoformat())
+        h,a=int(row["home_score"]),int(row["away_score"])
+        if (p.get("status"),p.get("home_score"),p.get("away_score"))!=("final",h,a):
+            p.update(status="final",home_score=h,away_score=a,settled_utc=now.isoformat())
 def summarize(ledger):
     es=list(ledger["entries"].values());out={"day":ledger["day"],"entries":len(es),"finals":0,"pending":0,"cancelled":0,
           "ats":{"n":0,"model_sq":0.0,"market_sq":0.0,"model_abs":0.0,"market_abs":0.0,"brier_sum":0.0,"prob_n":0,"pushes":0,"bins":{}},

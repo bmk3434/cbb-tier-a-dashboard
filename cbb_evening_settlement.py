@@ -40,6 +40,28 @@ def update_shadow(token,index,observed,days):
         return report
     raise ValueError("shadow conflict")
 
+def pending_days(ledger):
+    return {p["day"] for p in (ledger or {}).get("entries",{}).values() if p.get("status") in ("pending","review")}
+
+def choose_backfill(state, candidates, today, recent):
+    """At most one older date per Pacific day; rotate least recently attempted."""
+    audit=state.setdefault("research_backfill",{"attempts":{}})
+    if audit.get("last_attempt_day")==today.isoformat():return None
+    season=lambda d:d.year+(d.month>=7)
+    eligible=[]
+    for value in candidates:
+        try:d=date.fromisoformat(value)
+        except (TypeError,ValueError):continue
+        if d<min(recent) and season(d)==season(today):eligible.append(d)
+    if not eligible:return None
+    return min(eligible,key=lambda d:(audit["attempts"].get(d.isoformat(),""),d))
+
+def research_pending_days(state, recent, prospective, availability, shadow_ledger):
+    older={day for day,s in state.get("prospective_validation_days",{}).items() if s.get("pending",0)>0}
+    return older | pending_days(availability) | pending_days(shadow_ledger) | {
+        day for day,ledger in prospective.items() if ledger and pending_days(ledger)
+    }
+
 def main():
     token=os.environ["CBB_RESEARCH_TOKEN"].strip()
     key=os.environ["CBBD_API_KEY"].strip()
@@ -65,13 +87,40 @@ def main():
     public_needed=any(p.get("game_date") in days and p.get("entry_line" if k=="plays" else "entry_total") is not None
                       for k in COLLECTIONS for p in state[k].values())
     shadow_needed=bool(ledger and any(p["day"] in days for p in ledger["entries"].values()))
-    if not (any(expected.values()) or public_needed or shadow_needed):
+    # Inspect recent private ledgers directly, even if a public aggregate was never committed.
+    from cbb_prospective_validation import load as load_prospective
+    from cbb_availability_shadow import load_ledger as load_availability
+    prospective={d:load_prospective(token,d)[0] for d in days}
+    availability_ledger,_=load_availability(token)
+    pending=research_pending_days(state,dates,prospective,availability_ledger,ledger)
+    recent_needed=bool(any(expected.values()) or public_needed or shadow_needed or pending.intersection(days))
+    older=choose_backfill(state,pending,today,dates)
+    if not recent_needed and older is None:
         print("EVENING_SETTLEMENT=NO_GAMES no_provider_request")
         return
-    # Exactly one bounded result request shared by all three ledgers.
-    index=fetch_games(key,min(dates),max(dates))
+    index=fetch_games(key,min(dates),max(dates)) if recent_needed else {}
+    provider_requests=int(recent_needed)
+    if older is not None:
+        old=older.isoformat()
+        audit=state["research_backfill"]
+        audit["last_attempt_day"]=today.isoformat()
+        audit["attempts"][old]=today.isoformat()
+        audit["last_date"]=old
+        provider_requests+=1
+        try:
+            old_expected=expected_games(token,old)
+            old_index=fetch_games(key,older,older)
+            if set(index).intersection(old_index):raise ValueError("overlapping game IDs")
+            index.update(old_index)
+            days.add(old)
+            expected[older]=old_expected
+            audit["status"]="FETCHED_FOR_REVIEW"
+        except Exception as exc:
+            audit["status"]="UNAVAILABLE"
+            audit["error_type"]=type(exc).__name__
     observed=datetime.now(timezone.utc)
     counts=apply_public(state,index,observed,days)
+    state.setdefault("research_backfill",{"attempts":{}})["pending_date_count"]=len(pending)
     from cbb_clv_audit import summarize as summarize_clv
     state['clv_audit']=summarize_clv(state,observed)
     for d,games in expected.items():
@@ -98,6 +147,6 @@ def main():
     state["paper_risk_drift"]=paper_report(state,observed)
     preserve(prior_state,state)
     write_pair(ds.STATE_PATH,ds.SITE_STATE_PATH,state)
-    print("EVENING_SETTLEMENT=OK "+json.dumps(dict(counts),sort_keys=True)+" provider_requests=1")
+    print("EVENING_SETTLEMENT=OK "+json.dumps(dict(counts),sort_keys=True)+" provider_requests="+str(provider_requests))
 
 if __name__=="__main__":main()
