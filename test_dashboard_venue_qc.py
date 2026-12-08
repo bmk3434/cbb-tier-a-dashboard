@@ -38,10 +38,7 @@ class TestDashboardVenueException(unittest.TestCase):
         self.assertEqual(combined["losses"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-class ScheduleQuarantineTests(__import__("unittest").TestCase):
+class ScheduleQuarantineTests(unittest.TestCase):
     def test_conflict_holds_all_models_without_rewriting_frozen_fields(self):
         from cbb_ledger_integrity import quarantine_conflict,preserve
         import copy
@@ -55,3 +52,7 @@ class ScheduleQuarantineTests(__import__("unittest").TestCase):
         preserve(old,s)
         self.assertFalse(quarantine_conflict(s,"2",{**r,"Game_ID":"2"},"2026-12-07T12:00:00-08:00"))
         self.assertTrue(quarantine_conflict(s,"1",{**r,"Start_UTC":p["start_utc"]},"2026-12-07T12:00:00-08:00"))
+
+
+if __name__ == "__main__":
+    unittest.main()
