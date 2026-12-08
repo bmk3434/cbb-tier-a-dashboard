@@ -45,3 +45,13 @@ test('future and inconsistent state cannot count as coverage',()=>{
  assert.equal(decision({state:state('2026-12-08T12:46:00-08:00'),now,event:'schedule'}).skip,false);
  assert.equal(decision({state:{...fresh,runs:[{date:'2026-12-08',timestamp_pt:'2026-12-08T12:40:00-08:00'}]},now,event:'schedule'}).skip,false);
 });
+test('exactly one retry after completed failed recovery; unknown/success or repeated attempt blocked',()=>{
+ const prior={display_title:'CBB recovery 2026-12-08T12:30',status:'completed',conclusion:'failure',run_attempt:1};
+ assert.equal(recoveryDecision({state:stale,runs:[prior],now}).dispatch,true);
+ for(const change of [{run_attempt:2},{run_attempt:undefined},{conclusion:'success'},{conclusion:null},{conclusion:'skipped'},{status:'in_progress'}])
+   assert.equal(recoveryDecision({state:stale,runs:[{...prior,...change}],now}).dispatch,false);
+ assert.equal(recoveryDecision({state:stale,runs:[prior,prior],now}).dispatch,false);
+ assert.equal(recoveryDecision({state:fresh,runs:[prior],now}).dispatch,false);
+ const p={action:'created',issue:{number:4,pull_request:{}},comment:{user:{id:347531833,type:'User'},author_association:'OWNER',body:'CBB_RECOVERY_CHECK 2026-12-08T12:30 RETRY'}};
+ assert.equal(recoveryCommentSlot(p),'2026-12-08T12:30');
+});
