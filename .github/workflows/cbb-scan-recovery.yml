@@ -9,23 +9,22 @@ on:
       - '.github/workflows/update-dashboard.yml'
       - '.github/workflows/cbb-evening-settlement.yml'
   workflow_dispatch:
+  issue_comment:
+    types: [created]
   schedule:
-    # Recovery checks do not consume vendor calls unless the current slot is missing.
-    # Offset by 15 minutes; later checks are allowed until the next slot.
+    # Two guarded opportunities per slot. No vendor calls unless missing.
     - cron: '20 0 * * *'
       timezone: 'America/Los_Angeles'
     - cron: '30 7 * * *'
       timezone: 'America/Los_Angeles'
-    - cron: '15 9,14,17 * * *'
-      timezone: 'America/Los_Angeles'
-    - cron: '45 10,12,15,18 * * *'
-      timezone: 'America/Los_Angeles'
-    - cron: '45 0,7,9,11,13,14,16,17,19 * * *'
+    - cron: '45 0,7,12,13 * * *'
       timezone: 'America/Los_Angeles'
 permissions:
   contents: read
 jobs:
   tests:
+    # Only the repository owner's authenticated recovery request can run jobs.
+    if: github.event_name != 'issue_comment' || (github.event.issue.number == 4 && github.event.issue.pull_request && github.event.comment.user.id == 347531833 && github.event.comment.user.type == 'User' && github.event.comment.author_association == 'OWNER' && startsWith(github.event.comment.body, 'CBB_RECOVERY_CHECK '))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -53,12 +52,14 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const { recoveryDecision, stateFromDisk } = require('./.github/scripts/cbb-scan-slots.cjs');
+            const { recoveryDecision, stateFromDisk, recoveryCommentSlot } = require('./.github/scripts/cbb-scan-slots.cjs');
             const { owner, repo } = context.repo;
+            const requestedSlot = context.eventName === 'issue_comment' ? recoveryCommentSlot(context.payload) : '';
+            if (context.eventName === 'issue_comment' && !requestedSlot) { core.info('Rejected unauthorized or malformed recovery request'); return; }
             const response = await github.rest.actions.listWorkflowRuns({
               owner, repo, workflow_id: 'update-dashboard.yml', branch: 'main', per_page: 100
             });
-            const result = recoveryDecision({state: stateFromDisk(), runs: response.data.workflow_runs});
+            const result = recoveryDecision({state: stateFromDisk(), runs: response.data.workflow_runs, requestedSlot});
             core.info(JSON.stringify(result));
             await core.summary.addRaw(JSON.stringify(result)).write();
             if (result.dispatch) {
