@@ -54,6 +54,14 @@ class EveningTests(unittest.TestCase):
         self.assertEqual(rows[0]["final_observed_utc"],self.now.isoformat())
         self.assertEqual(shadow_rows(l,{"1":{**self.g,"status":"in_progress"}},self.now,{self.day}),[])
 
+    def test_quarantined_game_does_not_block_unrelated_final(self):
+        s=self.state()
+        s["totals_plays"]["1"]["schedule_hold"]=True
+        s["totals_plays"]["2"]={**self.p,"game_id":"2"}
+        counts=apply_public(s,{"1":self.g,"2":{**self.g,"id":2}},self.now,{self.day})
+        self.assertEqual(counts["schedule_review"],1)
+        self.assertIsNone(s["totals_plays"]["1"]["result"])
+        self.assertEqual(s["totals_plays"]["2"]["result"],"W")
     def test_research_only_work_and_bounded_backfill(self):
         from datetime import date
         today=date(2026,12,7);recent=[today-timedelta(days=i) for i in (2,1,0)]
