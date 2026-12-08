@@ -1,5 +1,5 @@
 'use strict';
-const SLOTS=['00:05','07:15','09:00','10:30','12:30','14:00','15:30','17:00','18:30'];
+const SLOTS=['00:05','07:15','12:30'];
 const WORKFLOWS={
  'update-dashboard.yml':'Prediction + publish',
  'cbb-scan-recovery.yml':'Scan recovery check',
@@ -26,7 +26,7 @@ function scheduleRows(runs,now,slots=SLOTS,github=[]){
  if(!current)throw new Error('Invalid current time');
  const observed=(runs||[]).map(r=>({r,p:r.timestamp_pt?ptParts(r.timestamp_pt):null})).filter(x=>x.p&&x.p.day===current.day&&Date.parse(x.r.timestamp_pt)<=Number(new Date(now))).sort((a,b)=>Date.parse(a.r.timestamp_pt)-Date.parse(b.r.timestamp_pt));
  return slots.map((slot,i)=>{
-  const start=minutes(slot),end=i+1<slots.length?minutes(slots[i+1]):1440;
+  const start=minutes(slot),end=i+1<slots.length?minutes(slots[i+1]):900;
   const hit=observed.find(x=>x.p.minute>=start&&x.p.minute<end);
   if(hit){const delay=hit.p.minute-start;const run=github.find(g=>String(g.id)===String(hit.r.workflow_run_id));const provenance=run?.display_title?.startsWith('CBB recovery ')?'Automatic recovery':run?.event||hit.r.workflow_trigger||'Unknown / legacy';return {slot,stamp:hit.r.timestamp_pt,delay,status:delay<=15?'Observed':'Observed late',tone:delay<=15?'green':'gold',provenance};}
   if(current.minute<start)return {slot,status:'Upcoming',tone:''};
