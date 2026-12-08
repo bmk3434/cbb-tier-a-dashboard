@@ -67,5 +67,5 @@ jobs:
                 owner, repo, workflow_id: 'update-dashboard.yml', ref: 'main',
                 inputs: { recovery_slot: result.slot }
               });
-              core.info('Requested one recovery for ' + result.slot);
+              core.info('Requested guarded recovery for ' + result.slot);
             }
