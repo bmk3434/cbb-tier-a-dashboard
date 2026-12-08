@@ -42,6 +42,9 @@ def apply_public(state,index,observed,days):
             if p.get("game_date") not in days:continue
             ats=collection=="plays"
             if p.get("qc_excluded"):continue
+            if p.get("schedule_hold") or gid in state.get("schedule_quarantine",{}):
+                counts["schedule_review"]+=1
+                continue
             line=p.get("entry_line" if ats else "entry_total")
             if line is None:continue
             try:
