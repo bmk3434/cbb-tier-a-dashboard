@@ -55,7 +55,7 @@ tbody tr:last-child td{border-bottom:0}
 .footer a{color:var(--blue);text-decoration:none;font-weight:750}
 @media(max-width:940px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}header{flex-direction:column}nav{justify-content:flex-start}}
 @media(max-width:540px){main{padding:22px 13px 45px}.cards{gap:9px}.card{padding:14px}.metric{font-size:28px}.metric-sm{font-size:23px}.statusbar{align-items:flex-start}}
-</style>
+.manual-scan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.manual-scan a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;background:var(--blue);color:#0b1627;font-weight:800;text-decoration:none;border-radius:10px}.manual-scan small{display:block;color:var(--muted);margin-top:4px}@media(max-width:540px){.manual-scan a{width:100%}}</style>
 </head>
 <body>
 <main>
@@ -74,9 +74,10 @@ tbody tr:last-child td{border-bottom:0}
 </header>
 <div class="statusbar">
  <div><span class="live-dot" aria-hidden="true"></span><span id="feed-status" role="status">Loading live records…</span></div>
- <div><span id="last-updated">Latest data pending</span> <button type="button" id="refresh">Refresh</button></div>
+ <div><span id="last-updated">Latest data pending</span> <button type="button" id="refresh">Reload data</button></div>
 </div>
 <div id="errors" role="alert"></div>
+<div class="manual-scan"><div><strong>Hybrid CBB scanner</strong><small>Auto: 12:05 AM · 7:15 AM · 12:30 PM PT. Manual scans whenever needed. Reload data only reloads saved results.</small><small>GitHub sign-in required: select Run workflow, main branch, leave recovery slot blank, then confirm.</small></div><a id="run-cbb-scan" href="https://github.com/bmk3434/cbb-tier-a-dashboard/actions/workflows/update-dashboard.yml" target="_blank" rel="noopener noreferrer">Run CBB scan ↗</a></div>
 <p class="note" style="margin:0 0 18px">Actual-wager tracking: <a href="https://app.actionnetwork.com/4zu6/1oebgbs7" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:750">View My Action on Action Network ↗</a>. This is an external shared link, not an automatic bet sync. Model results and actual wagers remain separate.</p>
 
 <section aria-labelledby="record-title" id="season-records">
