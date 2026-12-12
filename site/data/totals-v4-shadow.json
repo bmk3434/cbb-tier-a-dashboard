@@ -1,18 +1,18 @@
 {
   "version": "situational-v4-frozen-2026-11-29",
   "started_utc": "2026-11-29T09:16:42.382121+00:00",
-  "updated_utc": "2026-12-11T19:59:03.420851+00:00",
+  "updated_utc": "2026-12-12T09:46:12.336454+00:00",
   "last_scan": {
-    "coverage": {
-      "base_qc_hold": 1,
-      "eligible": 10,
-      "missing_situational_data": 3
-    },
-    "day": "2026-12-11",
-    "schedule_request_used": true,
-    "scored_rows": 14,
+    "day": "2026-12-12",
+    "source_run": "48959323184",
     "source_attempt": "1",
-    "source_run": "48742281466"
+    "scored_rows": 91,
+    "coverage": {
+      "base_qc_hold": 15,
+      "missing_situational_data": 21,
+      "eligible": 55
+    },
+    "schedule_request_used": true
   },
   "models": {
     "v1_matched": {
@@ -37,20 +37,20 @@
       "stale_pending": 0
     },
     "v4_combined": {
-      "entries": 9,
+      "entries": 10,
       "official": {
-        "wins": 5,
+        "wins": 6,
         "losses": 2,
         "pushes": 0,
-        "profit": 2.5455,
-        "roi": 0.3636363636363636
+        "profit": 3.4545,
+        "roi": 0.43181818181818177
       },
       "regulation": {
         "wins": 5,
-        "losses": 2,
+        "losses": 3,
         "pushes": 0,
-        "profit": 2.5455,
-        "roi": 0.3636363636363636
+        "profit": 1.5455,
+        "roi": 0.19318181818181812
       },
       "pending": 1,
       "review": 1,
@@ -79,20 +79,20 @@
       "stale_pending": 0
     },
     "v4_altitude": {
-      "entries": 9,
+      "entries": 10,
       "official": {
-        "wins": 5,
+        "wins": 6,
         "losses": 3,
         "pushes": 0,
-        "profit": 1.5455,
-        "roi": 0.19318181818181812
+        "profit": 2.4545,
+        "roi": 0.2727272727272727
       },
       "regulation": {
         "wins": 5,
-        "losses": 3,
+        "losses": 4,
         "pushes": 0,
-        "profit": 1.5455,
-        "roi": 0.19318181818181812
+        "profit": 0.5455,
+        "roi": 0.06060606060606055
       },
       "pending": 1,
       "review": 0,
@@ -100,6 +100,5 @@
       "stale_pending": 0
     }
   },
-  "notes": "Paper only. First eligible pre-tip entry per game and configuration, no wagers. 3+ is an overlapping subset; never combine records. Matched v1 includes only games with complete features. Flat one unit risk at assumed -110. City elevation/travel proxies, no actual itinerary. Missing features excluded.",
-  "last_settlement_utc": "2026-12-11T19:59:03.420851+00:00"
+  "notes": "Paper only. First eligible pre-tip entry per game and configuration, no wagers. 3+ is an overlapping subset; never combine records. Matched v1 includes only games with complete features. Flat one unit risk at assumed -110. City elevation/travel proxies, no actual itinerary. Missing features excluded."
 }
