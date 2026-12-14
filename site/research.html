@@ -41,7 +41,7 @@
   <div class="model-head" style="margin-top:18px">
     <div>
       <div class="model-title">Combined Performance</div>
-      <div class="model-desc">ATS v4 + Totals v1 only. Two entries can share a game; outcomes are not necessarily independent. Original paper accounting risks 1u per entry at assumed -110.</div>
+      <div class="model-desc">ATS v4 + Totals v1 only. Two entries can share a game; outcomes are not necessarily independent. Paper accounting targets 1u to win per entry at assumed -110 (1.10u risk).</div>
     </div>
     <div class="tag">ATS + Totals</div>
   </div>
@@ -95,7 +95,7 @@
   <div class="section split">
     <div>
       <h3>ATS forward-test history</h3>
-      <div class="desc">Clean model history excludes QC-invalid entries. P/L is original flat-risk paper units; excluded entries remain in the audit below.</div>
+      <div class="desc">Clean model history excludes QC-invalid entries. P/L is flat 1u to win at assumed -110; excluded entries remain in the audit below.</div>
       <div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Bet</th><th>Entry</th><th>Close proxy</th><th>Legacy CLV proxy</th><th>Result</th><th>P/L</th></tr></thead><tbody id="ats-history"></tbody></table></div><div id="ats-history-empty" class="empty" hidden>No tracked ATS plays yet.</div></div><p class="lab-foot" id="ats-excluded-note"></p><details class="lab-detail"><summary>QC exclusions — audit only</summary><div id="ats-excluded-list"></div></details>
     </div>
     <div>
@@ -104,7 +104,7 @@
         <div class="rule"><span>V4 edge</span><strong>≥ 1.75 pts</strong></div>
         <div class="rule"><span>Selected side</span><strong>Underdog +4.0+</strong></div>
         <div class="rule"><span>Neutral site</span><strong>Verify orientation</strong></div>
-        <div class="rule"><span>Staking</span><strong>Flat units</strong></div>
+        <div class="rule"><span>Staking</span><strong>Flat 1u to win</strong></div>
         <div class="rule"><span>Moneyline</span><strong>No auto add-on</strong></div>
         <div class="rule"><span>Historical research</span><strong>50–40 combined</strong></div>
       </div>
@@ -143,7 +143,7 @@
         <div class="rule"><span>Absolute edge</span><strong>≥ 2.00 pts</strong></div>
         <div class="rule"><span>Side</span><strong>Sign chooses O/U</strong></div>
         <div class="rule"><span>Side restriction</span><strong>None</strong></div>
-        <div class="rule"><span>Staking</span><strong>Flat units</strong></div>
+        <div class="rule"><span>Staking</span><strong>Flat 1u to win</strong></div>
         <div class="rule"><span>Dev OOF</span><strong>191–151 (55.85%)</strong></div>
         <div class="rule"><span>2025–26 holdout</span><strong>65–51 (56.03%)</strong></div>
       </div>
@@ -237,7 +237,7 @@
 
   <div class="model-head"><div><div class="model-title">Totals — v3 Challenger</div><div class="model-desc">Experimental Over-thesis model. Research only, never actionable and excluded from combined results.</div></div><div class="tag">SHADOW ONLY</div></div>
 <div class="grid" id="totals-v3-kpis"></div>
-<div class="section"><h3>V3 prospective shadow history</h3><p class="desc">Original flat-risk paper units. Regulation and overtime tracked separately. Latest 100 entries.</p><div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Matchup / side</th><th>Entry</th><th>Official</th><th>Regulation</th><th>OT</th><th>Shadow P/L</th></tr></thead><tbody id="totals-v3-history"></tbody></table></div><div id="totals-v3-history-empty" class="empty" hidden>No v3 shadow entries yet.</div></div></div><p class="lab-foot">Situational v4 is a separate selected-entry cohort: <a href="totals-v4-shadow.html" style="color:var(--blue)">view paper shadow</a>.</p>
+<div class="section"><h3>V3 prospective shadow history</h3><p class="desc">Flat 1u to win at assumed -110. Regulation and overtime tracked separately. Latest 100 entries.</p><div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Matchup / side</th><th>Entry</th><th>Official</th><th>Regulation</th><th>OT</th><th>Shadow P/L</th></tr></thead><tbody id="totals-v3-history"></tbody></table></div><div id="totals-v3-history-empty" class="empty" hidden>No v3 shadow entries yet.</div></div></div><p class="lab-foot">Situational v4 is a separate selected-entry cohort: <a href="totals-v4-shadow.html" style="color:var(--blue)">view paper shadow</a>.</p>
 </details><details class="lab-detail" id="nba-lab"><summary>NBA research · separate from CBB</summary>
   <div class="model-head">
     <div><div class="model-title">NBA — Moneyline Confidence Lab</div>
@@ -316,7 +316,7 @@
   <div class="section">
     <h3>NBA prospective paper-tracker</h3>
     <div class="desc">A historical game is entered only when the rule and selected sportsbook quote qualified before tip. First-qualifying price is frozen; final wins and losses are settled automatically. Never mixed into college-basketball statistics.</div>
-    <div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Matchup</th><th>Entry ML</th><th>Book</th><th>Result</th><th>Units</th></tr></thead><tbody id="nba-history-body"></tbody></table></div><div class="empty" id="nba-history-empty">No verified-price prospective NBA entries yet. A selected sportsbook API key is required for automatic moneyline entries.</div></div>
+    <div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Matchup</th><th>Entry ML</th><th>Book</th><th>Result</th><th>P/L (1u to win)</th></tr></thead><tbody id="nba-history-body"></tbody></table></div><div class="empty" id="nba-history-empty">No verified-price prospective NBA entries yet. A selected sportsbook API key is required for automatic moneyline entries.</div></div>
   </div>
 
   <div class="section split">
@@ -354,15 +354,15 @@
   <div class="section"><h3>Back-to-back research reference</h3>
     <div class="desc">Visiting favorite at -250 or shorter against a home team on game two of a back-to-back after a previous-night loss; visitor not on a back-to-back. Historical average prices, not verified book-specific closes.</div>
     <div class="grid">
-      <div class="card kpi"><div class="label">Recent 5 seasons</div><div class="value green">+10.73%</div><div class="hint">90–10 · 100 bets</div></div>
-      <div class="card kpi"><div class="label">Prior 5 seasons</div><div class="value red">-17.69%</div><div class="hint">50–24 · 74 bets</div></div>
-      <div class="card kpi"><div class="label">All 10 seasons</div><div class="value red">-1.36%</div><div class="hint">140–34 · 174 bets</div></div>
+      <div class="card kpi"><div class="label">Recent 5 seasons</div><div class="value">90–10</div><div class="hint">100 bets</div></div>
+      <div class="card kpi"><div class="label">Prior 5 seasons</div><div class="value">50–24</div><div class="hint">74 bets</div></div>
+      <div class="card kpi"><div class="label">All 10 seasons</div><div class="value">140–34</div><div class="hint">174 bets</div></div>
       <div class="card kpi"><div class="label">Confidence status</div><div class="value yellow" style="font-size:19px">PAPER-TRACK</div><div class="hint">Retrospectively discovered</div></div>
     </div>
-    <div class="desc">These are historical research figures, not current predictions, and are not counted as actionable NBA or CBB plays.</div>
+    <div class="desc">Historical ROI is not shown because the individual historical moneylines are not available here for flat-to-win recalculation. These are historical research figures, not current predictions, and are not counted as actionable NBA or CBB plays.</div>
   </div>
 
-  </details><div class="note">Simulated research results, not guarantees or confirmed wagers. “Close” is a snapshot proxy, not a certified closing price. Original risk-1u paper P/L unless explicitly labelled flat-to-win.</div>
+  </details><div class="note">Simulated research results, not guarantees or confirmed wagers. “Close” is a snapshot proxy, not a certified closing price. CBB paper P/L is flat 1u to win at assumed -110; NBA paper entries use their recorded moneyline to target 1u to win.</div>
 </div>
 <script>
 const f=(x,d=2)=>x==null||Number.isNaN(Number(x))?'—':Number(x).toFixed(d);
@@ -372,10 +372,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&
 function resultBadge(r){if(!r)return '<span class="badge">OPEN</span>';let c=r==='W'?'win':r==='L'?'loss':'push';return `<span class="badge ${c}">${r}</span>`}
 function atsStatus(p){return p.entry_line!=null?'<span class="badge bet">ACTIONABLE</span>':'<span class="badge review">REVIEW</span>'}
 function totalStatus(p){return p.entry_total!=null?'<span class="badge bet">ACTIONABLE</span>':'<span class="badge review">REVIEW</span>'}
+const cbbToWinProfit=r=>r==='W'?1:r==='L'?-1.1:r==='P'?0:null;
+const cbbToWinSummary=m=>m?.wins==null||m?.losses==null?null:Number(m.wins)-1.1*Number(m.losses);
 function cards(el,m,kind){
  let arr;
  if(kind==='COMBINED'){
-  arr=[['Total plays',m.entered_plays??0,'ATS + totals entries'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'combined'],['Paper profit',m.profit_units==null?'—':signed(m.profit_units,2)+'u','risk 1u per entry'],['Paper ROI',pct(m.roi),'return on assumed risk'],['Legacy CLV proxy',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
+  arr=[['Total plays',m.entered_plays??0,'ATS + totals entries'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'combined'],['Paper profit',cbbToWinSummary(m)==null?'—':signed(cbbToWinSummary(m),2)+'u','flat 1u to win'],['Paper ROI',pct(m.roi),'return on assumed risk'],['Legacy CLV proxy',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
  }else if(kind==='ATS'){
   arr=[['Today actionable',m.today_actionable??0,'first qualified lines'],['Today review',m.today_review??0,'neutral/QC'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'ATS'],['ROI',pct(m.roi),'scanner-entry test'],['Legacy CLV proxy',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
  }else{
@@ -446,7 +448,7 @@ function labGroup(title,rows,note=''){return '<div class="card lab-group"><h4>'+
 function labStatus(x){return ({WAITING_FOR_VERIFIED_INPUTS:'Awaiting reviewed inputs',WAITING_FOR_REVIEWED_REPORTS:'Awaiting reviewed reports',REVIEWED_INPUT_PRESENT:'Reviewed reports present',COLLECTING:'Collecting forecasts',RESEARCH_ONLY_BLOCKED:'Research only — not approved',DESCRIPTIVE_STRESS_ONLY:'Historical paper stress test',INSUFFICIENT_DATA:'Insufficient sample',OBSERVED_NOT_VENDOR_VERIFIED:'Vendor quote time unknown',REVIEW:'Review needed',NO_SCORED_GAMES:'No scored games',NO_HEURISTIC_ALERT:'No heuristic alert',STALE_OR_UNAVAILABLE:'Stale or unavailable',UNAVAILABLE:'Unavailable',TRACKING:'Collecting injury forecasts',OK:'Available'})[x]||'Not available'}
 function renderLabOverview(s){
  const models=[['ATS v4','Official frozen model',s.summary,'ats-kpis'],['Totals v1','Official frozen model',s.totals_summary,'totals-kpis'],['Totals v2','Shadow only',s.totals_v2_summary,'totals-v2-kpis'],['Totals v3','Shadow only',s.totals_v3_summary,'totals-v3-kpis']];
- document.getElementById('lab-model-overview').innerHTML=models.map(([name,tag,m,id])=>'<article class="card lab-model"><h3>'+esc(name)+'</h3><span class="lab-foot">'+esc(tag)+'</span><div class="lab-record">'+esc(m?m.wins+'–'+m.losses+(m.pushes?'–'+m.pushes:''):'—')+'</div><div class="lab-statline"><span>Win <strong>'+pct(m?.win_pct)+'</strong></span><span>ROI <strong>'+pct(m?.roi)+'</strong></span></div><div class="lab-statline"><span>Entries <strong>'+esc(m?.entered_plays??'—')+'</strong></span><span>P/L <strong>'+esc(m?.profit_units==null?'—':signed(m.profit_units,2)+'u')+'</strong></span></div><a href="#'+id+'" class="lab-foot" style="color:var(--blue)">View history</a></article>').join('');
+ document.getElementById('lab-model-overview').innerHTML=models.map(([name,tag,m,id])=>'<article class="card lab-model"><h3>'+esc(name)+'</h3><span class="lab-foot">'+esc(tag)+'</span><div class="lab-record">'+esc(m?m.wins+'–'+m.losses+(m.pushes?'–'+m.pushes:''):'—')+'</div><div class="lab-statline"><span>Win <strong>'+pct(m?.win_pct)+'</strong></span><span>ROI <strong>'+pct(m?.roi)+'</strong></span></div><div class="lab-statline"><span>Entries <strong>'+esc(m?.entered_plays??'—')+'</strong></span><span>P/L <strong>'+esc(cbbToWinSummary(m)==null?'—':signed(cbbToWinSummary(m),2)+'u')+'</strong></span></div><a href="#'+id+'" class="lab-foot" style="color:var(--blue)">View history</a></article>').join('');
  const p=s.prospective_validation||{},av=s.availability_shadow||{},q=s.qualification_funnel||{};
  document.getElementById('lab-status-overview').textContent=(q.status==='OK'?q.scored+' games scored in latest scan; '+((q.models?.ats_v4?.actionable_or_trackable??0)+(q.models?.totals_v1?.actionable_or_trackable??0))+' official-model qualifications. ':'Latest scan counts unavailable. ')+'New validation cohort: '+(p.entries??'—')+' forecasts, '+(p.finals??'—')+' verified finals. Availability: '+labStatus(av.status)+'.';
 }
@@ -488,7 +490,7 @@ async function boot(){
   const atsHist=ats.filter(p=>p.entry_line!=null&&!p.qc_excluded).slice(0,100),ahb=document.getElementById('ats-history');
   if(!atsHist.length){document.getElementById('ats-history-empty').hidden=false;ahb.innerHTML=''}else{
    document.getElementById('ats-history-empty').hidden=true;
-   ahb.innerHTML=atsHist.map(p=>`<tr><td>${esc(p.game_date)}</td><td><span class="team">${esc(p.bet_team)}</span><div style="color:var(--muted);font-size:12px">${esc(p.away_team)} @ ${esc(p.home_team)}</div></td><td>${signed(p.entry_line)}</td><td>${signed(p.closing_proxy_line)}</td><td class="${(p.clv_proxy_points??0)>0?'green':(p.clv_proxy_points??0)<0?'red':''}">${p.clv_proxy_points==null?'—':signed(p.clv_proxy_points)}</td><td>${resultBadge(p.result)}</td><td class="${(p.profit_units??0)>0?'green':(p.profit_units??0)<0?'red':''}">${p.profit_units==null?'—':f(p.profit_units,2)+'u'}</td></tr>`).join('');
+   ahb.innerHTML=atsHist.map(p=>`<tr><td>${esc(p.game_date)}</td><td><span class="team">${esc(p.bet_team)}</span><div style="color:var(--muted);font-size:12px">${esc(p.away_team)} @ ${esc(p.home_team)}</div></td><td>${signed(p.entry_line)}</td><td>${signed(p.closing_proxy_line)}</td><td class="${(p.clv_proxy_points??0)>0?'green':(p.clv_proxy_points??0)<0?'red':''}">${p.clv_proxy_points==null?'—':signed(p.clv_proxy_points)}</td><td>${resultBadge(p.result)}</td><td class="${(cbbToWinProfit(p.result)??0)>0?'green':(cbbToWinProfit(p.result)??0)<0?'red':''}">${cbbToWinProfit(p.result)==null?'—':f(cbbToWinProfit(p.result),2)+'u'}</td></tr>`).join('');
   }
 
   const totals=Object.values(s.totals_plays||{}).sort((a,b)=>(b.game_date||'').localeCompare(a.game_date||'')||(b.first_seen_pt||'').localeCompare(a.first_seen_pt||''));
@@ -500,7 +502,7 @@ async function boot(){
   const totalHist=totals.filter(p=>p.entry_total!=null&&!p.qc_excluded).slice(0,100),thb=document.getElementById('totals-history');
   if(!totalHist.length){document.getElementById('totals-history-empty').hidden=false;thb.innerHTML=''}else{
    document.getElementById('totals-history-empty').hidden=true;
-   thb.innerHTML=totalHist.map(p=>{const ot=p.went_overtime===true?(p.ot_assisted_win?'<span class="badge review">OT ASSISTED</span>':'<span class="badge">OT</span>'):'—';return `<tr><td>${esc(p.game_date)}</td><td><span class="team">${esc(p.bet_side)} ${f(p.entry_total,1)}</span><div style="color:var(--muted);font-size:12px">${esc(p.away_team)} @ ${esc(p.home_team)}</div></td><td>${f(p.entry_total,1)}</td><td>${f(p.closing_proxy_total,1)}</td><td class="${(p.clv_proxy_points??0)>0?'green':(p.clv_proxy_points??0)<0?'red':''}">${p.clv_proxy_points==null?'—':signed(p.clv_proxy_points)}</td><td>${resultBadge(p.result)}</td><td>${resultBadge(p.regulation_result)}</td><td>${ot}</td><td class="${(p.profit_units??0)>0?'green':(p.profit_units??0)<0?'red':''}">${p.profit_units==null?'—':f(p.profit_units,2)+'u'}</td></tr>`}).join('');
+   thb.innerHTML=totalHist.map(p=>{const ot=p.went_overtime===true?(p.ot_assisted_win?'<span class="badge review">OT ASSISTED</span>':'<span class="badge">OT</span>'):'—';return `<tr><td>${esc(p.game_date)}</td><td><span class="team">${esc(p.bet_side)} ${f(p.entry_total,1)}</span><div style="color:var(--muted);font-size:12px">${esc(p.away_team)} @ ${esc(p.home_team)}</div></td><td>${f(p.entry_total,1)}</td><td>${f(p.closing_proxy_total,1)}</td><td class="${(p.clv_proxy_points??0)>0?'green':(p.clv_proxy_points??0)<0?'red':''}">${p.clv_proxy_points==null?'—':signed(p.clv_proxy_points)}</td><td>${resultBadge(p.result)}</td><td>${resultBadge(p.regulation_result)}</td><td>${ot}</td><td class="${(cbbToWinProfit(p.result)??0)>0?'green':(cbbToWinProfit(p.result)??0)<0?'red':''}">${cbbToWinProfit(p.result)==null?'—':f(cbbToWinProfit(p.result),2)+'u'}</td></tr>`}).join('');
   }
 
   const v2=Object.values(s.totals_v2_plays||{}).sort((a,b)=>(b.game_date||'').localeCompare(a.game_date||'')||(b.first_seen_pt||'').localeCompare(a.first_seen_pt||''));
@@ -512,12 +514,12 @@ async function boot(){
   const v2Hist=v2.filter(p=>p.entry_total!=null&&!p.qc_excluded).slice(0,100),v2hb=document.getElementById('totals-v2-history');
   if(!v2Hist.length){document.getElementById('totals-v2-history-empty').hidden=false;v2hb.innerHTML=''}else{
    document.getElementById('totals-v2-history-empty').hidden=true;
-   v2hb.innerHTML=v2Hist.map(p=>{const ot=p.went_overtime===true?(p.ot_assisted_win?'<span class="badge review">OT ASSISTED</span>':'<span class="badge">OT</span>'):'—';return `<tr><td>${esc(p.game_date)}</td><td><span class="team">${esc(p.bet_side)} ${f(p.entry_total,1)}</span><div style="color:var(--muted);font-size:12px">${esc(p.away_team)} @ ${esc(p.home_team)}</div></td><td>${f(p.entry_total,1)}</td><td>${f(p.closing_proxy_total,1)}</td><td class="${(p.clv_proxy_points??0)>0?'green':(p.clv_proxy_points??0)<0?'red':''}">${p.clv_proxy_points==null?'—':signed(p.clv_proxy_points)}</td><td>${resultBadge(p.result)}</td><td>${resultBadge(p.regulation_result)}</td><td>${ot}</td><td class="${(p.profit_units??0)>0?'green':(p.profit_units??0)<0?'red':''}">${p.profit_units==null?'—':f(p.profit_units,2)+'u'}</td></tr>`}).join('');
+   v2hb.innerHTML=v2Hist.map(p=>{const ot=p.went_overtime===true?(p.ot_assisted_win?'<span class="badge review">OT ASSISTED</span>':'<span class="badge">OT</span>'):'—';return `<tr><td>${esc(p.game_date)}</td><td><span class="team">${esc(p.bet_side)} ${f(p.entry_total,1)}</span><div style="color:var(--muted);font-size:12px">${esc(p.away_team)} @ ${esc(p.home_team)}</div></td><td>${f(p.entry_total,1)}</td><td>${f(p.closing_proxy_total,1)}</td><td class="${(p.clv_proxy_points??0)>0?'green':(p.clv_proxy_points??0)<0?'red':''}">${p.clv_proxy_points==null?'—':signed(p.clv_proxy_points)}</td><td>${resultBadge(p.result)}</td><td>${resultBadge(p.regulation_result)}</td><td>${ot}</td><td class="${(cbbToWinProfit(p.result)??0)>0?'green':(cbbToWinProfit(p.result)??0)<0?'red':''}">${cbbToWinProfit(p.result)==null?'—':f(cbbToWinProfit(p.result),2)+'u'}</td></tr>`}).join('');
   }
 
   const v3=Object.values(s.totals_v3_plays||{}).filter(p=>p.entry_total!=null&&!p.qc_excluded).sort((a,b)=>(b.game_date||'').localeCompare(a.game_date||'')||(b.first_seen_pt||'').localeCompare(a.first_seen_pt||'')).slice(0,100);
   document.getElementById('totals-v3-history-empty').hidden=v3.length>0;
-  document.getElementById('totals-v3-history').innerHTML=v3.map(p=>'<tr><td>'+esc(p.game_date)+'</td><td>'+esc(p.away_team)+' @ '+esc(p.home_team)+'<div class="team">'+esc(p.bet_side)+'</div></td><td>'+f(p.entry_total,1)+'</td><td>'+resultBadge(p.result)+'</td><td>'+resultBadge(p.regulation_result)+'</td><td>'+(p.ot_assisted_win?'OT assisted':p.went_overtime?'OT':'—')+'</td><td>'+esc(p.profit_units==null?'—':signed(p.profit_units,2)+'u')+'</td></tr>').join('');
+  document.getElementById('totals-v3-history').innerHTML=v3.map(p=>'<tr><td>'+esc(p.game_date)+'</td><td>'+esc(p.away_team)+' @ '+esc(p.home_team)+'<div class="team">'+esc(p.bet_side)+'</div></td><td>'+f(p.entry_total,1)+'</td><td>'+resultBadge(p.result)+'</td><td>'+resultBadge(p.regulation_result)+'</td><td>'+(p.ot_assisted_win?'OT assisted':p.went_overtime?'OT':'—')+'</td><td>'+esc(cbbToWinProfit(p.result)==null?'—':signed(cbbToWinProfit(p.result),2)+'u')+'</td></tr>').join('');
  }catch(e){document.getElementById('error').innerHTML=`<div class="error">Dashboard could not load: ${esc(e.message)}</div>`}
 }
 
@@ -640,7 +642,8 @@ function nbaRenderSchedule(){
  hs.innerHTML=history.map(p=>{
   const ml=Number(p.entry_moneyline??p.moneyline);
   const status=p.result==='W'?'W':p.result==='L'?'L':'OPEN';
-  const units=p.result==='W'?(ml>0?ml/100:100/-ml):p.result==='L'?-1:null;
+  const validPrice=Number.isFinite(ml)&&Math.abs(ml)>=100;
+   const units=!validPrice?null:p.result==='W'?1:p.result==='L'?-(ml>0?100/ml:-ml/100):null;
   return '<tr><td>'+esc(p.game_date)+'</td><td><span class="team">'+esc(p.away_team)+' @ '+esc(p.home_team)+'</span></td><td>'+esc((ml>0?'+':'')+ml)+'</td><td>'+esc(p.odds_source||'—')+'</td><td>'+resultBadge(status==='OPEN'?null:status)+'</td><td class="'+(units>0?'green':units<0?'red':'')+'">'+(units===null?'—':(units>=0?'+':'')+units.toFixed(2)+'u')+'</td></tr>';
  }).join('');
 }
@@ -692,7 +695,7 @@ function nbaRender(){
  for(const p of nbaPublished.concat(nbaLocal))if(nbaValid(p))m.set([p.game_date,p.away_team,p.home_team,p.bet_team].join('|'),p);
  const plays=[...m.values()].sort((a,b)=>String(b.game_date).localeCompare(String(a.game_date)));
  const rated=plays.filter(p=>nbaScore(p).conf!==null).length;
- const cards=[['NBA plays',plays.length,'published + local'],['Model confidence available',rated,'requires independent model validation'],['Model-unrated',plays.length-rated,'no guessed model probabilities'],['B2B setup research','24/100','LOW · historical 10yr ROI -1.36%'],['API budget',((nbaFeedMeta.odds_budget||{}).credits_this_month??0)+'/120','credits used by this feed this month'],['Status','RESEARCH','no automatic wagers']];
+ const cards=[['NBA plays',plays.length,'published + local'],['Model confidence available',rated,'requires independent model validation'],['Model-unrated',plays.length-rated,'no guessed model probabilities'],['B2B setup research','24/100','LOW · historical 10yr evidence'],['API budget',((nbaFeedMeta.odds_budget||{}).credits_this_month??0)+'/120','credits used by this feed this month'],['Status','RESEARCH','no automatic wagers']];
  document.getElementById('nba-kpis').innerHTML=cards.map(x=>'<div class="card kpi"><div class="label">'+esc(x[0])+'</div><div class="value">'+esc(x[1])+'</div><div class="hint">'+esc(x[2])+'</div></div>').join('');
  document.getElementById('nba-playgrid').innerHTML=plays.map(nbaCard).join('');
  document.getElementById('nba-empty').hidden=plays.length>0;

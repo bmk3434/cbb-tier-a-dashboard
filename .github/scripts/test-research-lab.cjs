@@ -21,8 +21,14 @@ const clean=(k,entry)=>Object.values(state[k]||{}).filter(p=>p[entry]!=null&&!p.
  assert.match(get('lab-model-overview'),/Totals v3/);
  assert.ok(get('lab-model-overview').includes(state.totals_v3_summary.wins+'–'+state.totals_v3_summary.losses));
  assert.ok(get('combined-kpis').includes(state.combined_summary.wins+'-'+state.combined_summary.losses));
- assert.match(get('combined-kpis'),/risk 1u per entry/);
+ assert.match(get('combined-kpis'),/flat 1u to win/);
  assert.match(get('phase2-validation-data'),/flat 1u to win/);
+ const expected=(state.combined_summary.wins-1.1*state.combined_summary.losses).toFixed(2);
+ assert.ok(get('combined-kpis').includes(expected+'u'),'combined flat-to-win profit');
+ assert.equal(vm.runInContext("cbbToWinProfit('W')",ctx),1);
+ assert.equal(vm.runInContext("cbbToWinProfit('L')",ctx),-1.1);
+ assert.equal(vm.runInContext("cbbToWinProfit('P')",ctx),0);
+ assert.equal(vm.runInContext("cbbToWinProfit(null)",ctx),null);
  assert.ok(!get('availability-data').includes('WAITING_FOR_VERIFIED_INPUTS'));
  for(const p of Object.values(state.plays).filter(p=>p.qc_excluded)){
    assert.ok(get('ats-excluded-list').includes(p.game_date),'excluded row retained for audit');

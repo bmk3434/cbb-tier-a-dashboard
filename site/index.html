@@ -81,22 +81,12 @@ tbody tr:last-child td{border-bottom:0}
 <p class="note" style="margin:0 0 18px">Actual-wager tracking: <a href="https://app.actionnetwork.com/4zu6/1oebgbs7" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:750">View My Action on Action Network ↗</a>. This is an external shared link, not an automatic bet sync. Model results and actual wagers remain separate.</p>
 
 <section aria-labelledby="record-title" id="season-records">
- <div class="sectionhead"><h2 id="record-title">Records at a glance</h2><span class="caption">CBB ATS v4 + Totals v1 only · challenger models excluded</span></div>
+ <div class="sectionhead"><h2 id="record-title">Records at a glance</h2><span class="caption">CBB ATS v4 + Totals v1 · flat 1u to win at assumed -110</span></div>
  <div class="cards">
-  <article class="card"><div class="card-label">CBB · Official model entries</div><div class="metric" id="rec-combined">—</div><div class="helper" id="combined-meta">ATS + Totals v1</div><div class="mini"><span>Profit / loss</span><strong id="units-combined">—</strong></div></article>
-  <article class="card"><div class="card-label">CBB · ATS Tier A</div><div class="metric" id="rec-ats">—</div><div class="helper" id="ats-meta">Frozen ATS strategy</div><div class="mini"><span>ROI</span><strong id="roi-ats">—</strong></div></article>
-  <article class="card"><div class="card-label">CBB · Totals v1</div><div class="metric" id="rec-totals">—</div><div class="helper" id="totals-meta">Over / Under</div><div class="mini"><span>ROI</span><strong id="roi-totals">—</strong></div></article>
+  <article class="card"><div class="card-label">CBB · Official model entries</div><div class="metric" id="rec-combined">—</div><div class="helper" id="combined-meta">ATS + Totals v1</div><div class="mini"><span>Profit / loss · 1u to win</span><strong id="units-combined">—</strong></div></article>
+  <article class="card"><div class="card-label">CBB · ATS Tier A</div><div class="metric" id="rec-ats">—</div><div class="helper" id="ats-meta">Frozen ATS strategy</div><div class="mini"><span>ROI</span><strong id="roi-ats">—</strong></div><div class="mini"><span>Profit / loss</span><strong id="units-ats">—</strong></div></article>
+  <article class="card"><div class="card-label">CBB · Totals v1</div><div class="metric" id="rec-totals">—</div><div class="helper" id="totals-meta">Over / Under</div><div class="mini"><span>ROI</span><strong id="roi-totals">—</strong></div><div class="mini"><span>Profit / loss</span><strong id="units-totals">—</strong></div></article>
  </div>
-</section>
-<section id="tier-sizing-summary" aria-labelledby="tier-heading">
- <div class="sectionhead"><h2 id="tier-heading">Flat 1u-to-win test summary</h2><span class="caption">Hypothetical -110 lines · separate from flat-unit model tracking</span></div>
- <div class="cards">
-  <article class="card"><div class="card-label">CBB · Combined</div><div class="metric" id="tier-combined">—</div><div class="helper" id="tier-combined-info">—</div><div class="mini"><span>Return on risk</span><strong id="tier-combined-roi">—</strong></div></article>
-  <article class="card"><div class="card-label">CBB · ATS v4</div><div class="metric" id="tier-ats">—</div><div class="helper" id="tier-ats-info">—</div><div class="mini"><span>Return on risk</span><strong id="tier-ats-roi">—</strong></div></article>
-  <article class="card"><div class="card-label">CBB · Totals v1</div><div class="metric" id="tier-totals">—</div><div class="helper" id="tier-totals-info">—</div><div class="mini"><span>Return on risk</span><strong id="tier-totals-roi">—</strong></div></article>
-  <article class="card"><div class="card-label">Fixed target stake</div><div class="metric metric-sm">1.00u to win</div><div class="helper">All confidence levels</div><div class="mini"><span>1.00u to win</span><strong>$100</strong></div></article>
- </div>
- <p class="note">Simulated historical outcomes at assumed -110, graded using each model's original entry edge. All confidence levels target 1u to win; losses cost 1.10u at assumed -110. Actual wager records and prices are not included, so these are NOT verified cash results. Original flat-risk model record above remains unchanged. Totals v2/v3 are excluded.</p>
 </section>
 <section id="qualified-plays" aria-labelledby="qualified-title">
  <div class="sectionhead"><h2 id="qualified-title">Current qualified plays</h2><span class="caption" id="play-count">Awaiting data</span></div>
@@ -104,13 +94,13 @@ tbody tr:last-child td{border-bottom:0}
   <table><thead><tr><th>Date</th><th>Model</th><th>Matchup</th><th>Pick</th><th>Entry / latest</th><th>Latest edge</th><th>Confidence / test size</th><th>QC / freshness</th></tr></thead><tbody id="plays-rows"></tbody></table>
  </div>
  <div class="empty" id="plays-empty" hidden><strong>No qualified plays currently on the board</strong>Only recorded model entries appear here. Candidate reviews and all shadow forecasts are on the <a href="research.html">Research Lab</a>.</div>
- <p class="note"><strong>Test sizing (to-win basis, 1u = $100):</strong> HIGH, MEDIUM and LOW TEST all target 1.00u ($100 to win). At an <em>illustrative</em> -110 price, risk would be $110; actual risk depends on verified sportsbook odds. Grades measure model-edge buffer above frozen qualification thresholds (ATS 1.75 points, Totals v1 2.00 points): LOW &lt; 0.50-point buffer, MEDIUM ≥ 0.50, HIGH ≥ 1.00. A QC failure, stale scan (&gt; 3 hours), or started game makes the play <strong>HOLD</strong> regardless of grade. Grades are not calibrated win probabilities. “Qualified” means a model entry, not a confirmed wager. Records and ROI retain the original flat-risk-unit model accounting, independent of suggested real-money sizing.</p>
+ <p class="note"><strong>Test sizing (to-win basis, 1u = $100):</strong> HIGH, MEDIUM and LOW TEST all target 1.00u ($100 to win). At an <em>illustrative</em> -110 price, risk would be $110; actual risk depends on verified sportsbook odds. Grades measure model-edge buffer above frozen qualification thresholds (ATS 1.75 points, Totals v1 2.00 points): LOW &lt; 0.50-point buffer, MEDIUM ≥ 0.50, HIGH ≥ 1.00. A QC failure, stale scan (&gt; 3 hours), or started game makes the play <strong>HOLD</strong> regardless of grade. Grades are not calibrated win probabilities. “Qualified” means a model entry, not a confirmed wager. All displayed model P/L assumes flat 1u to win at -110; actual wager prices and cash results are not included.</p>
 </section>
 
 <section id="recent-results" aria-labelledby="results-title">
- <div class="sectionhead"><h2 id="results-title">Recent results</h2><span class="caption">Original flat-risk model P/L vs hypothetical flat 1u-to-win test P/L</span></div>
+ <div class="sectionhead"><h2 id="results-title">Recent results</h2><span class="caption">Flat 1u to win · assumed -110 · model results, not cash wagers</span></div>
  <div class="tablewrap" id="results-wrap" hidden>
-  <table><thead><tr><th>Date</th><th>Model</th><th>Matchup</th><th>Pick</th><th>Result</th><th>Flat model P/L</th><th>Test grade / size</th><th>Test P/L at -110</th></tr></thead><tbody id="results-rows"></tbody></table>
+  <table><thead><tr><th>Date</th><th>Model</th><th>Matchup</th><th>Pick</th><th>Result</th><th>Test grade / size</th><th>P/L at -110</th></tr></thead><tbody id="results-rows"></tbody></table>
  </div>
  <div class="empty" id="results-empty" hidden><strong>No graded entries yet</strong>Results will appear when an entered play is settled. Research-model winner predictions do not count as betting results.</div>
 </section>
@@ -138,13 +128,18 @@ const pacificDate=()=>{
 const dateLabel=s=>s?String(s):'—';
 function write(id,text){$(id).textContent=text}
 function pill(s,kind=''){return '<span class="pill '+kind+'">'+safe(s)+'</span>'}
+const toWinProfit=r=>r==='W'?1:r==='L'?-1.1:r==='P'?0:null;
+const toWinSummary=m=>m?.wins==null||m?.losses==null?null:Number(m.wins)-1.1*Number(m.losses);
 function recordCards(cbb){
  const c=cbb?.combined_summary||{},ats=cbb?.summary||{},tot=cbb?.totals_summary||{};
  const yes=!!cbb;
  write('rec-combined',yes?record(c):'—');
  write('rec-ats',yes?record(ats):'—');
  write('rec-totals',yes?record(tot):'—');
- write('units-combined',yes?signed(c.profit_units)+'u':'—');
+ for(const [id,m] of [['combined',c],['ats',ats],['totals',tot]]){
+  const profit=toWinSummary(m);
+  write('units-'+id,yes&&profit!==null?signed(profit)+'u':'—');
+ }
  write('roi-ats',yes?fraction(ats.roi):'—');
  write('roi-totals',yes?fraction(tot.roi):'—');
  write('combined-meta',yes?(c.entered_plays??0)+' recorded entries · '+(c.completed_plays??0)+' graded':'ATS + Totals v1');
@@ -166,17 +161,6 @@ function tierOutcome(p){
  const t=entryTier(p);
  if(!t||!['W','L','P'].includes(p.result))return null;
  return {...t,profit:t.units*(p.result==='W'?1:p.result==='L'?-1.1:0),risk:t.units*1.1};
-}
-function renderTierSummary(all){
- const cbb=all.filter(p=>p.kind==='cbb');
- for(const [name,plays] of [['combined',cbb],['ats',cbb.filter(p=>p.type==='CBB ATS')],['totals',cbb.filter(p=>p.type==='CBB Totals')]]){
-  const x=plays.map(tierOutcome).filter(Boolean);
-  const profit=x.reduce((v,p)=>v+p.profit,0);
-  const risk=x.reduce((v,p)=>v+p.risk,0);
-  write('tier-'+name,x.length?signed(profit)+'u':'—');
-  write('tier-'+name+'-info',x.length+' graded · '+signed(profit*100)+' dollars simulated');
-  write('tier-'+name+'-roi',risk?ratio(profit/risk*100)+' ROI':'—');
- }
 }
 function testPlan(p){
  if(p.kind!=='cbb')return null;
@@ -207,7 +191,7 @@ function gather(cbb){
   all.push({
    date:p.game_date||'',type:'CBB ATS',away:p.away_team,home:p.home_team,pick:p.bet_team||'—',
    line:signed(p.entry_line,1),latestLine:signed(p.latest_line??p.entry_line,1),latestEdge:p.latest_edge??p.entry_edge,
-   entryEdge:p.entry_edge??p.first_edge,result:p.result||null,units:p.profit_units,kind:'cbb',
+   entryEdge:p.entry_edge??p.first_edge,result:p.result||null,units:toWinProfit(p.result),kind:'cbb',
    venueVerified:p.venue_verified===true,qcExcluded:!!p.qc_excluded,qcStatus:p.schedule_hold?'REVIEW_SCHEDULE_CHANGE':(snap?.qc_status_now||p.qc_status||''),
    latestSnapshot:p.latest_snapshot_pt||snap?.timestamp_pt,latestProvider:p.latest_provider||p.entry_provider||'',
    latestActionable:!p.schedule_hold&&snap?.actionable_now,latestBet:snap?.model_bet_now,startUTC:p.start_utc
@@ -219,7 +203,7 @@ function gather(cbb){
    date:p.game_date||'',type:'CBB Totals',away:p.away_team,home:p.home_team,pick:p.bet_side||'—',
    line:number(p.entry_total,1),latestLine:number(p.latest_total??p.entry_total,1),
    latestEdge:p.latest_edge??p.entry_edge,entryEdge:p.entry_edge??p.first_edge,
-   result:p.result||null,units:p.profit_units,kind:'cbb',
+   result:p.result||null,units:toWinProfit(p.result),kind:'cbb',
    qcExcluded:!!p.qc_excluded,qcStatus:p.schedule_hold?'REVIEW_SCHEDULE_CHANGE':(snap?.qc_status_now||p.qc_status||''),
    latestSnapshot:p.latest_snapshot_pt||snap?.timestamp_pt,latestProvider:p.latest_provider||p.entry_provider||'',
    latestActionable:!p.schedule_hold&&snap?.actionable_now,latestBet:snap?.model_bet_now,startUTC:p.start_utc
@@ -252,8 +236,8 @@ function renderPlays(all){
  $('results-rows').innerHTML=graded.map(p=>{
   const w=tierOutcome(p);
   const tier=w?pill(w.grade,w.grade==='HIGH TEST'?'green':w.grade==='MEDIUM TEST'?'gold':'')+' <small>'+w.units.toFixed(2)+'u to win</small>':'Ungraded / QC';
-  const weighted=w?signed(w.profit)+'u · '+signed(w.profit*TEST_UNIT_DOLLARS)+' dollars':'—';
-  return '<tr><td>'+safe(p.date)+'</td><td>'+pill(p.type)+'</td><td>'+safe(p.away)+' @ '+safe(p.home)+'</td><td class="bold">'+safe(p.pick)+' <span class="subline">'+safe(p.line)+(p.qcExcluded?' · QC EXCEPTION':'')+'</span></td><td>'+pill(p.result,p.result==='W'?'green':p.result==='L'?'red':'')+'</td><td class="'+(num(p.units)>0?'green':num(p.units)<0?'red':'')+'">'+(num(p.units)==null?'—':signed(p.units)+'u')+'</td><td>'+tier+'</td><td class="'+(w&&w.profit>0?'green':w&&w.profit<0?'red':'')+'">'+safe(weighted)+'</td></tr>';
+  const weighted=p.qcExcluded||p.units===null?'—':signed(p.units)+'u · '+signed(p.units*TEST_UNIT_DOLLARS)+' dollars';
+  return '<tr><td>'+safe(p.date)+'</td><td>'+pill(p.type)+'</td><td>'+safe(p.away)+' @ '+safe(p.home)+'</td><td class="bold">'+safe(p.pick)+' <span class="subline">'+safe(p.line)+(p.qcExcluded?' · QC EXCEPTION':'')+'</span></td><td>'+pill(p.result,p.result==='W'?'green':p.result==='L'?'red':'')+'</td><td>'+tier+'</td><td class="'+(!p.qcExcluded&&p.units>0?'green':!p.qcExcluded&&p.units<0?'red':'')+'">'+safe(weighted)+'</td></tr>';
  }).join('');
 }
 async function loadJSON(path){
@@ -272,7 +256,7 @@ async function refresh(){
  recordCards(cbb);
  const all=gather(cbb);
  renderPlays(all);
- renderTierSummary(all);
+ 
  const a=cbb?.last_updated_pt;
  const detail=[];
  if(a)detail.push('CBB '+new Date(a).toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
