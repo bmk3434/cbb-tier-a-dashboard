@@ -27,7 +27,7 @@ h2{font-size:20px;letter-spacing:-.025em;margin:0}
 section{margin-top:30px}
 .sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}
 .caption{font-size:12px;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#season-records .cards{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:940px){#season-records .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){#season-records .cards{grid-template-columns:1fr}}
 .card{border:1px solid var(--line);background:linear-gradient(165deg,var(--panel2),var(--panel));border-radius:17px;padding:18px;min-width:0}
 .card-label{font-size:11px;text-transform:uppercase;letter-spacing:.085em;font-weight:800;color:var(--muted)}
 .metric{font-size:32px;line-height:1.1;font-weight:840;letter-spacing:-.045em;margin:11px 0 4px}
@@ -81,12 +81,11 @@ tbody tr:last-child td{border-bottom:0}
 <p class="note" style="margin:0 0 18px">Actual-wager tracking: <a href="https://app.actionnetwork.com/4zu6/1oebgbs7" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:750">View My Action on Action Network ↗</a>. This is an external shared link, not an automatic bet sync. Model results and actual wagers remain separate.</p>
 
 <section aria-labelledby="record-title" id="season-records">
- <div class="sectionhead"><h2 id="record-title">Records at a glance</h2><span class="caption">CBB combined record excludes NBA paper plays and challenger models</span></div>
+ <div class="sectionhead"><h2 id="record-title">Records at a glance</h2><span class="caption">CBB ATS v4 + Totals v1 only · challenger models excluded</span></div>
  <div class="cards">
   <article class="card"><div class="card-label">CBB · Official model entries</div><div class="metric" id="rec-combined">—</div><div class="helper" id="combined-meta">ATS + Totals v1</div><div class="mini"><span>Profit / loss</span><strong id="units-combined">—</strong></div></article>
   <article class="card"><div class="card-label">CBB · ATS Tier A</div><div class="metric" id="rec-ats">—</div><div class="helper" id="ats-meta">Frozen ATS strategy</div><div class="mini"><span>ROI</span><strong id="roi-ats">—</strong></div></article>
   <article class="card"><div class="card-label">CBB · Totals v1</div><div class="metric" id="rec-totals">—</div><div class="helper" id="totals-meta">Over / Under</div><div class="mini"><span>ROI</span><strong id="roi-totals">—</strong></div></article>
-  <article class="card"><div class="card-label">NBA · Qualifying paper plays</div><div class="metric" id="rec-nba">—</div><div class="helper">Separate experimental ledger</div><div class="mini"><span>Paper profit / loss</span><strong id="units-nba">—</strong></div></article>
  </div>
 </section>
 <section id="tier-sizing-summary" aria-labelledby="tier-heading">
@@ -105,7 +104,7 @@ tbody tr:last-child td{border-bottom:0}
   <table><thead><tr><th>Date</th><th>Model</th><th>Matchup</th><th>Pick</th><th>Entry / latest</th><th>Latest edge</th><th>Confidence / test size</th><th>QC / freshness</th></tr></thead><tbody id="plays-rows"></tbody></table>
  </div>
  <div class="empty" id="plays-empty" hidden><strong>No qualified plays currently on the board</strong>Only recorded model entries appear here. Candidate reviews and all shadow forecasts are on the <a href="research.html">Research Lab</a>.</div>
- <p class="note"><strong>Test sizing (to-win basis, 1u = $100):</strong> HIGH, MEDIUM and LOW TEST all target 1.00u ($100 to win). At an <em>illustrative</em> -110 price, risk would be $110; actual risk depends on verified sportsbook odds. Grades measure model-edge buffer above frozen qualification thresholds (ATS 1.75 points, Totals v1 2.00 points): LOW &lt; 0.50-point buffer, MEDIUM ≥ 0.50, HIGH ≥ 1.00. A QC failure, stale scan (&gt; 3 hours), or started game makes the play <strong>HOLD</strong> regardless of grade. Grades are not calibrated win probabilities. “Qualified” means a model entry, not a confirmed wager; NBA is paper only. Records and ROI retain the original flat-risk-unit model accounting, independent of suggested real-money sizing.</p>
+ <p class="note"><strong>Test sizing (to-win basis, 1u = $100):</strong> HIGH, MEDIUM and LOW TEST all target 1.00u ($100 to win). At an <em>illustrative</em> -110 price, risk would be $110; actual risk depends on verified sportsbook odds. Grades measure model-edge buffer above frozen qualification thresholds (ATS 1.75 points, Totals v1 2.00 points): LOW &lt; 0.50-point buffer, MEDIUM ≥ 0.50, HIGH ≥ 1.00. A QC failure, stale scan (&gt; 3 hours), or started game makes the play <strong>HOLD</strong> regardless of grade. Grades are not calibrated win probabilities. “Qualified” means a model entry, not a confirmed wager. Records and ROI retain the original flat-risk-unit model accounting, independent of suggested real-money sizing.</p>
 </section>
 
 <section id="recent-results" aria-labelledby="results-title">
@@ -118,7 +117,7 @@ tbody tr:last-child td{border-bottom:0}
 
 <div class="footer">
  <div>Paper model tracking only; records are not a claim of money wagered or profit earned. Data refreshes every five minutes.</div>
- <a href="research.html#nba-live-trial">Explore model tests in Research Lab</a>
+ <a href="research.html">Explore model tests in Research Lab</a>
 </div>
 </main>
 <script>
@@ -139,15 +138,13 @@ const pacificDate=()=>{
 const dateLabel=s=>s?String(s):'—';
 function write(id,text){$(id).textContent=text}
 function pill(s,kind=''){return '<span class="pill '+kind+'">'+safe(s)+'</span>'}
-function recordCards(cbb,nba){
- const c=cbb?.combined_summary||{},ats=cbb?.summary||{},tot=cbb?.totals_summary||{},ns=nba?.summary||{};
- const yes=!!cbb,haveNBA=!!nba;
+function recordCards(cbb){
+ const c=cbb?.combined_summary||{},ats=cbb?.summary||{},tot=cbb?.totals_summary||{};
+ const yes=!!cbb;
  write('rec-combined',yes?record(c):'—');
  write('rec-ats',yes?record(ats):'—');
  write('rec-totals',yes?record(tot):'—');
- write('rec-nba',haveNBA?(ns.wins??0)+'–'+(ns.losses??0):'—');
  write('units-combined',yes?signed(c.profit_units)+'u':'—');
- write('units-nba',haveNBA?signed(ns.units)+'u':'—');
  write('roi-ats',yes?fraction(ats.roi):'—');
  write('roi-totals',yes?fraction(tot.roi):'—');
  write('combined-meta',yes?(c.entered_plays??0)+' recorded entries · '+(c.completed_plays??0)+' graded':'ATS + Totals v1');
@@ -201,7 +198,7 @@ function testPlan(p){
  const reason=!qcOK?'QC / venue check required':!fresh?'Stale scan — refresh line':!action?'No longer actionable':started?'Game already started':'Verify sportsbook price';
  return {label:grade,units,canBet,reason,buffer};
 }
-function gather(cbb,nba){
+function gather(cbb){
  let all=[];
  const ats=values(cbb?.plays).filter(p=>p&&p.entry_line!=null);
  const totals=values(cbb?.totals_plays).filter(p=>p&&p.entry_total!=null);
@@ -228,16 +225,6 @@ function gather(cbb,nba){
    latestActionable:!p.schedule_hold&&snap?.actionable_now,latestBet:snap?.model_bet_now,startUTC:p.start_utc
   });
  }
- for(const p of Array.isArray(nba?.plays)?nba.plays:[]){
-  if(!p||p.moneyline==null)continue;
-  const ml=num(p.entry_moneyline??p.moneyline);
-  if(ml==null)continue;
-  const graded=p.result==='W'||p.result==='L';
-  const profit=graded?(p.result==='L'?-1:ml>0?ml/100:100/Math.abs(ml)):null;
-  all.push({date:p.game_date||'',type:'NBA ML · Paper',away:p.away_team,home:p.home_team,
-   pick:p.bet_team||'—',line:signed(ml,0),latestLine:signed(ml,0),
-   result:graded?p.result:null,units:profit,kind:'paper'});
- }
  return all.sort((a,b)=>b.date.localeCompare(a.date)||a.type.localeCompare(b.type));
 }
 function renderPlays(all){
@@ -252,10 +239,10 @@ function renderPlays(all){
   const grade=plan?pill(plan.label,plan.label==='HIGH TEST'?'green':plan.label==='MEDIUM TEST'?'gold':'')+
    '<div class="subline"><strong>'+plan.units.toFixed(2)+'u</strong> · $'+(TEST_UNIT_DOLLARS*plan.units).toFixed(0)+' to win</div>'+
    '<div class="subline">-110 example: $'+(TEST_UNIT_DOLLARS*plan.units*1.1).toFixed(2)+' risk</div>':
-   pill('PAPER ONLY','gold');
+   pill('UNGRADED','gold');
   const state=plan?(plan.canBet?pill('QC PASS','green'):pill('HOLD','red'))+
-   '<div class="subline">'+safe(plan.reason)+'</div><div class="subline">'+safe(when)+' PT · '+safe(p.latestProvider||'No provider')+'</div>':pill('NBA PAPER','gold');
-  return '<tr><td>'+safe(dateLabel(p.date))+'</td><td>'+pill(p.type,p.kind==='paper'?'gold':'')+
+   '<div class="subline">'+safe(plan.reason)+'</div><div class="subline">'+safe(when)+' PT · '+safe(p.latestProvider||'No provider')+'</div>':pill('HOLD','red');
+  return '<tr><td>'+safe(dateLabel(p.date))+'</td><td>'+pill(p.type)+
    '</td><td><span class="bold">'+safe(p.away)+' @ '+safe(p.home)+'</span></td><td class="bold">'+safe(p.pick)+'</td><td>'+
    safe(p.line)+(p.latestLine!==p.line?'<div class="subline">Now: '+safe(p.latestLine)+'</div>':'')+
    '</td><td>'+safe(edge)+'</td><td>'+grade+'</td><td>'+state+'</td></tr>';
@@ -264,9 +251,9 @@ function renderPlays(all){
  $('results-wrap').hidden=!graded.length;$('results-empty').hidden=!!graded.length;
  $('results-rows').innerHTML=graded.map(p=>{
   const w=tierOutcome(p);
-  const tier=w?pill(w.grade,w.grade==='HIGH TEST'?'green':w.grade==='MEDIUM TEST'?'gold':'')+' <small>'+w.units.toFixed(2)+'u to win</small>':(p.kind==='paper'?'NBA PAPER':'Ungraded / QC');
+  const tier=w?pill(w.grade,w.grade==='HIGH TEST'?'green':w.grade==='MEDIUM TEST'?'gold':'')+' <small>'+w.units.toFixed(2)+'u to win</small>':'Ungraded / QC';
   const weighted=w?signed(w.profit)+'u · '+signed(w.profit*TEST_UNIT_DOLLARS)+' dollars':'—';
-  return '<tr><td>'+safe(p.date)+'</td><td>'+pill(p.type,p.kind==='paper'?'gold':'')+'</td><td>'+safe(p.away)+' @ '+safe(p.home)+'</td><td class="bold">'+safe(p.pick)+' <span class="subline">'+safe(p.line)+(p.qcExcluded?' · QC EXCEPTION':'')+'</span></td><td>'+pill(p.result,p.result==='W'?'green':p.result==='L'?'red':'')+'</td><td class="'+(num(p.units)>0?'green':num(p.units)<0?'red':'')+'">'+(num(p.units)==null?'—':signed(p.units)+'u')+'</td><td>'+tier+'</td><td class="'+(w&&w.profit>0?'green':w&&w.profit<0?'red':'')+'">'+safe(weighted)+'</td></tr>';
+  return '<tr><td>'+safe(p.date)+'</td><td>'+pill(p.type)+'</td><td>'+safe(p.away)+' @ '+safe(p.home)+'</td><td class="bold">'+safe(p.pick)+' <span class="subline">'+safe(p.line)+(p.qcExcluded?' · QC EXCEPTION':'')+'</span></td><td>'+pill(p.result,p.result==='W'?'green':p.result==='L'?'red':'')+'</td><td class="'+(num(p.units)>0?'green':num(p.units)<0?'red':'')+'">'+(num(p.units)==null?'—':signed(p.units)+'u')+'</td><td>'+tier+'</td><td class="'+(w&&w.profit>0?'green':w&&w.profit<0?'red':'')+'">'+safe(weighted)+'</td></tr>';
  }).join('');
 }
 async function loadJSON(path){
@@ -276,20 +263,19 @@ async function loadJSON(path){
 }
 async function refresh(){
  $('refresh').disabled=true;
- const [c,n]=await Promise.allSettled([loadJSON('data/state.json'),loadJSON('data/nba_plays.json')]);
- const cbb=c.status==='fulfilled'?c.value:null,nba=n.status==='fulfilled'?n.value:null;
+ const [c]=await Promise.allSettled([loadJSON('data/state.json')]);
+ const cbb=c.status==='fulfilled'?c.value:null;
  const errors=[];
- if(!cbb)errors.push('CBB feed unavailable');if(!nba)errors.push('NBA feed unavailable');
+ if(!cbb)errors.push('CBB feed unavailable');
  $('errors').innerHTML=errors.length?'<div class="error">'+safe(errors.join(' · '))+' — available information is shown below.</div>':'';
- $('feed-status').textContent=errors.length?'Partial feed availability':'Live feeds connected';
- recordCards(cbb,nba);
- const all=gather(cbb,nba);
+ $('feed-status').textContent=errors.length?'CBB feed unavailable':'CBB feed connected';
+ recordCards(cbb);
+ const all=gather(cbb);
  renderPlays(all);
  renderTierSummary(all);
- const a=cbb?.last_updated_pt,b=nba?.updated_at;
+ const a=cbb?.last_updated_pt;
  const detail=[];
  if(a)detail.push('CBB '+new Date(a).toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
- if(b)detail.push('NBA '+new Date(b).toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
  write('last-updated',detail.length?'Updated '+detail.join(' · ')+' PT':'No recent update');
  $('refresh').disabled=false;
 }
