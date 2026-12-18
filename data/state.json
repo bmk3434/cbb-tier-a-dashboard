@@ -19272,7 +19272,8 @@
         "timestamp_source": null,
         "near_tip": false,
         "true_closing_line": false
-      }
+      },
+      "settlement_review": "not_started"
     },
     "375981": {
       "game_id": "375981",
@@ -19336,7 +19337,8 @@
         "timestamp_source": null,
         "near_tip": false,
         "true_closing_line": false
-      }
+      },
+      "settlement_review": "not_started"
     }
   },
   "totals_summary": {
@@ -22939,7 +22941,8 @@
         "timestamp_source": null,
         "near_tip": false,
         "true_closing_line": false
-      }
+      },
+      "settlement_review": "not_started"
     }
   },
   "totals_v2_summary": {
@@ -33042,7 +33045,8 @@
         "timestamp_source": null,
         "near_tip": false,
         "true_closing_line": false
-      }
+      },
+      "settlement_review": "not_started"
     },
     "378259": {
       "game_id": "378259",
@@ -33108,7 +33112,8 @@
         "timestamp_source": null,
         "near_tip": false,
         "true_closing_line": false
-      }
+      },
+      "settlement_review": "not_started"
     }
   },
   "totals_v3_summary": {
@@ -33289,24 +33294,20 @@
       "qualified_line_shop_totals": 2
     }
   },
-  "last_settlement_pt": "2026-12-18T00:07:54-08:00",
+  "last_settlement_pt": "2026-12-18T01:57:26-08:00",
   "settlement_status": {
     "source": "CBBD /games explicit final",
     "counts": {
-      "verified_unchanged": 108,
-      "schedule_mismatch": 3
+      "not_started": 5,
+      "verified_unchanged": 1
     },
     "window": [
-      "2026-11-06",
-      "2026-11-07",
-      "2026-11-08",
-      "2026-11-09",
-      "2026-11-10",
-      "2026-11-11",
-      "2026-11-12"
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
     ],
-    "legacy_unverified_entries": 3,
-    "provider_requests": 1
+    "legacy_unverified_entries": 3
   },
   "settlement_historical_attempts": {
     "2026-11-05": "2026-12-06",
@@ -33675,21 +33676,21 @@
   },
   "availability_shadow": {
     "version": "availability-v1-hypothesis-2026-12-06",
-    "updated_utc": "2026-12-18T08:07:50.258231+00:00",
+    "updated_utc": "2026-12-18T09:57:26.657445+00:00",
     "status": "WAITING_FOR_VERIFIED_INPUTS",
     "last_scan": {
-      "date": "2026-12-18",
-      "run": "50253858522",
       "attempt": "1",
-      "scored": 32,
       "coverage": {
         "base_qc_hold": 5,
         "missing_availability": 27
       },
+      "date": "2026-12-18",
       "input_present": false,
       "intake": {
         "status": "WAITING_FOR_REVIEWED_REPORTS"
-      }
+      },
+      "run": "50253858522",
+      "scored": 32
     },
     "entries": 0,
     "finals": 0,
@@ -34434,45 +34435,51 @@
     "2026-12-17": {
       "day": "2026-12-17",
       "entries": 14,
-      "finals": 0,
-      "pending": 14,
+      "finals": 14,
+      "pending": 0,
       "cancelled": 0,
       "ats": {
-        "n": 0,
-        "model_sq": 0.0,
-        "market_sq": 0.0,
-        "model_abs": 0.0,
-        "market_abs": 0.0,
-        "brier_sum": 0.0,
-        "prob_n": 0,
+        "n": 14,
+        "model_sq": 3705.167147269888,
+        "market_sq": 3659.5,
+        "model_abs": 202.50134074801667,
+        "market_abs": 201.0,
+        "brier_sum": 3.502513581489198,
+        "prob_n": 14,
         "pushes": 0,
-        "bins": {}
+        "bins": {
+          "50\u201355%": {
+            "n": 14,
+            "wins": 6,
+            "sum_confidence": 7.3470086606655105
+          }
+        }
       },
       "totals": {
-        "n": 0,
-        "model_sq": 0.0,
-        "market_sq": 0.0,
-        "model_abs": 0.0,
-        "market_abs": 0.0
+        "n": 14,
+        "model_sq": 2239.6760773884985,
+        "market_sq": 2293.5,
+        "model_abs": 153.7781099728275,
+        "market_abs": 156.0
       },
       "promotion_pairs": {
         "v2": {
-          "n": 0,
-          "base_sq": 0.0,
-          "challenger_sq": 0.0,
-          "base_abs": 0.0,
-          "challenger_abs": 0.0,
+          "n": 14,
+          "base_sq": 2239.6760773884985,
+          "challenger_sq": 2210.166998474393,
+          "base_abs": 153.7781099728275,
+          "challenger_abs": 152.82602959662893,
           "base_entries": 0,
           "challenger_entries": 0,
           "base_profit": 0.0,
           "challenger_profit": 0.0
         },
         "v3": {
-          "n": 0,
-          "base_sq": 0.0,
-          "challenger_sq": 0.0,
-          "base_abs": 0.0,
-          "challenger_abs": 0.0,
+          "n": 14,
+          "base_sq": 2239.6760773884985,
+          "challenger_sq": 2199.25181848672,
+          "base_abs": 153.7781099728275,
+          "challenger_abs": 152.41277422836714,
           "base_entries": 0,
           "challenger_entries": 0,
           "base_profit": 0.0,
@@ -34535,22 +34542,22 @@
     "status": "COLLECTING",
     "days": 13,
     "entries": 344,
-    "finals": 296,
+    "finals": 310,
     "models": {
       "ats": {
-        "n": 296,
-        "model_rmse": 10.89452,
-        "market_rmse": 10.94334,
-        "model_mae": 8.66741,
-        "market_mae": 8.70946,
-        "prob_n": 296,
-        "brier": 0.24853,
+        "n": 310,
+        "model_rmse": 11.19297,
+        "market_rmse": 11.2318,
+        "model_mae": 8.92921,
+        "market_mae": 8.96452,
+        "prob_n": 310,
+        "brier": 0.24861,
         "market_coinflip_brier": 0.25,
         "bins": {
           "50\u201355%": {
-            "n": 272,
-            "observed_win_rate": 0.5367647058823529,
-            "mean_confidence": 0.519229136135885
+            "n": 286,
+            "observed_win_rate": 0.5314685314685315,
+            "mean_confidence": 0.5195011667469449
           },
           "55\u201360%": {
             "n": 24,
@@ -34560,11 +34567,11 @@
         }
       },
       "totals": {
-        "n": 296,
-        "model_rmse": 17.3805,
-        "market_rmse": 17.43986,
-        "model_mae": 13.62524,
-        "market_mae": 13.63176
+        "n": 310,
+        "model_rmse": 17.19489,
+        "market_rmse": 17.25721,
+        "model_mae": 13.50597,
+        "market_mae": 13.51935
       }
     },
     "note": "First eligible non-neutral pre-tip forecasts, not only qualified plays. Matched market residual-zero baseline. Frozen forward evaluation, not historical walk-forward refitting. ATS probability calibration excludes pushes; totals has no fitted probability model. Not betting ROI.",
@@ -34578,7 +34585,7 @@
     }
   },
   "paper_risk_drift": {
-    "updated_utc": "2026-12-18T08:07:54.640048+00:00",
+    "updated_utc": "2026-12-18T09:57:26.657445+00:00",
     "risk": {
       "verified_entries": 79,
       "unique_games": 76,
@@ -34698,13 +34705,13 @@
     "models": {
       "v2": {
         "status": "RESEARCH_ONLY_BLOCKED",
-        "matched_finals": 296,
-        "active_days": 10,
+        "matched_finals": 310,
+        "active_days": 11,
         "coverage": 1.0,
         "baseline_qualified": 3,
         "challenger_qualified": 1,
-        "baseline_rmse": 17.380503225739382,
-        "challenger_rmse": 17.385383497354844,
+        "baseline_rmse": 17.194890109475406,
+        "challenger_rmse": 17.196832844761165,
         "paired_mse_gain_lower_bound": null,
         "baseline_paper_profit_u": 3.0,
         "challenger_paper_profit_u": 1.0,
@@ -34721,13 +34728,13 @@
       },
       "v3": {
         "status": "RESEARCH_ONLY_BLOCKED",
-        "matched_finals": 296,
-        "active_days": 10,
+        "matched_finals": 310,
+        "active_days": 11,
         "coverage": 1.0,
         "baseline_qualified": 3,
         "challenger_qualified": 9,
-        "baseline_rmse": 17.380503225739382,
-        "challenger_rmse": 17.364571875698495,
+        "baseline_rmse": 17.194890109475406,
+        "challenger_rmse": 17.175718543514748,
         "paired_mse_gain_lower_bound": null,
         "baseline_paper_profit_u": 3.0,
         "challenger_paper_profit_u": 2.7,
@@ -34766,8 +34773,8 @@
   "evening_api_usage": {
     "status": "OK",
     "kind": "evening_settlement",
-    "observed_at_utc": "2026-12-17T10:20:32.259379+00:00",
-    "workflow_run_id": "50030143186",
+    "observed_at_utc": "2026-12-18T09:57:30.554975+00:00",
+    "workflow_run_id": "50271092426",
     "workflow_run_attempt": "1",
     "providers": {
       "CBBD": {
@@ -34795,11 +34802,12 @@
       "2026-12-05": "2026-12-17",
       "2026-12-08": "2026-12-14",
       "2026-12-09": "2026-12-16",
-      "2026-12-12": "2026-12-15"
+      "2026-12-12": "2026-12-15",
+      "2026-12-15": "2026-12-18"
     },
-    "last_attempt_day": "2026-12-17",
-    "last_date": "2026-12-05",
+    "last_attempt_day": "2026-12-18",
+    "last_date": "2026-12-15",
     "status": "FETCHED_FOR_REVIEW",
-    "pending_date_count": 7
+    "pending_date_count": 8
   }
 }
