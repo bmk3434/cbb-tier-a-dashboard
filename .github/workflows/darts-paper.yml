@@ -1,0 +1,115 @@
+name: Darts paper tracker
+run-name: Darts paper tracker
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Scan and settle, scan only, or settle only'
+        type: choice
+        options: [all, scan, settle]
+        default: all
+  schedule:
+    # UTC, bounded to confirmed December fixture dates. No late backfill.
+    - cron: '2,17,32,47 12-22 19,20,23 12 *'
+    - cron: '17 1,9 19-31 12 *'
+  push:
+    branches: [main]
+    paths:
+      - 'site/darts.html'
+      - '.github/workflows/darts-paper.yml'
+      - 'darts/runner.py'
+      - 'darts/scoring.py'
+      - 'darts/tests/**'
+permissions:
+  contents: read
+jobs:
+  scanner:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: darts-paper-tracker
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Validate frozen paper rules
+        run: python3 -m unittest discover -s darts/tests -v
+      - name: Retrieve private forecast inputs
+        env:
+          CBB_RESEARCH_TOKEN: ${{ secrets.CBB_RESEARCH_TOKEN }}
+        run: python3 darts/fetch_forecasts.py
+      - name: Scan and settle paper entries
+        id: scan
+        env:
+          ODDSPAPI_API_KEY: ${{ secrets.DARTS_ODDSPAPI_API_KEY }}
+          DARTS_MODE: ${{ inputs.mode || 'all' }}
+        run: python3 darts/runner.py --mode "$DARTS_MODE"
+      - name: Persist only paper entries and sanitized aggregates
+        if: always() && steps.scan.outcome != 'skipped'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f darts/dashboard.json
+          rm -f darts/forecasts.json
+          cp darts/dashboard.json site/data/darts-paper.json
+          git config user.name "darts-paper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add darts/ledger.json site/data/darts-paper.json
+          python3 cbb_public_file_guard.py
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update darts paper record"
+          # Rebase only isolated darts ledger and data files. Any conflict fails closed.
+          for n in 1 2 3 4; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main
+            sleep 2
+          done
+          exit 1
+      - name: Paper tracking summary
+        if: always()
+        run: |
+          if [ -f darts/PAPER_RECORD.md ]; then cat darts/PAPER_RECORD.md >> "$GITHUB_STEP_SUMMARY"; fi
+  publish:
+    # Initial page publish uses same Pages lock as CBB, no CBB scan or provider calls.
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
+    concurrency:
+      group: cbb-dashboard-publish
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: python3 cbb_public_file_guard.py
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        id: upload
+        with:
+          path: site
+          name: github-pages-${{ github.run_attempt }}
+      - uses: actions/github-script@v7
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+          PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        with:
+          script: |
+            const wait = require('./.github/scripts/wait-pages-artifact.cjs');
+            await wait({ github, context, core });
+      - uses: actions/deploy-pages@v5
+        id: deploy
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
