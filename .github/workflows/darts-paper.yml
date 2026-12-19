@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Scan and settle, scan only, or settle only'
+        description: 'Scan and settle, scan only, settle only, or verify credentials'
         type: choice
-        options: [all, scan, settle]
+        options: [all, scan, settle, verify]
         default: all
   schedule:
     # UTC, bounded to confirmed December fixture dates. No late backfill.
@@ -24,7 +24,7 @@ permissions:
   contents: read
 jobs:
   scanner:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -46,7 +46,8 @@ jobs:
         id: scan
         env:
           ODDSPAPI_API_KEY: ${{ secrets.DARTS_ODDSPAPI_API_KEY }}
-          DARTS_MODE: ${{ inputs.mode || 'all' }}
+          DARTS_MODE: ${{ github.event_name == 'push' && 'verify' || inputs.mode || 'all' }}
+          DARTS_VERIFY_IF_NEEDED: ${{ github.event_name == 'push' && 'true' || 'false' }}
         run: python3 darts/runner.py --mode "$DARTS_MODE"
       - name: Persist only paper entries and sanitized aggregates
         if: always() && steps.scan.outcome != 'skipped'
