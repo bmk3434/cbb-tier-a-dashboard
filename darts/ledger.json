@@ -29,13 +29,37 @@
       "picks": [],
       "markets": {},
       "source": "Terminal v1; no official entries"
+    },
+    "id1900061677222466": {
+      "status": "missed_window",
+      "picks": [],
+      "markets": {},
+      "captured_at": null
+    },
+    "id1900061677222292": {
+      "status": "missed_window",
+      "picks": [],
+      "markets": {},
+      "captured_at": null
+    },
+    "id1900061677222482": {
+      "status": "missed_window",
+      "picks": [],
+      "markets": {},
+      "captured_at": null
     }
   },
   "api_usage": {
     "2026-12-19": 1
   },
   "settlements": {},
-  "last_scan": null,
+  "last_scan": {
+    "time": "2026-12-19T15:03:08.751851+00:00",
+    "mode": "all",
+    "status": "ok",
+    "message": null,
+    "requests": 0
+  },
   "halt": null,
   "verification": {
     "time": "2026-12-19T03:26:37.500008+00:00",
