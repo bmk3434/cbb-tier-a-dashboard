@@ -31,8 +31,16 @@
       "source": "Terminal v1; no official entries"
     }
   },
-  "api_usage": {},
+  "api_usage": {
+    "2026-12-19": 1
+  },
   "settlements": {},
   "last_scan": null,
-  "halt": null
+  "halt": null,
+  "verification": {
+    "time": "2026-12-19T03:26:37.500008+00:00",
+    "status": "ok",
+    "message": null,
+    "requests": 1
+  }
 }
