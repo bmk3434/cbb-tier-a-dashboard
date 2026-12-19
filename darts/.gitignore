@@ -1,0 +1,5 @@
+forecasts.json
+__pycache__/
+*.tmp
+PAPER_RECORD.md
+dashboard.json
