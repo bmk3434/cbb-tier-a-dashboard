@@ -2,7 +2,7 @@
   "paper_only": true,
   "version": "cloud_v1",
   "last_scan": {
-    "time": "2026-12-19T20:11:44.858710+00:00",
+    "time": "2026-12-19T23:09:36.954157+00:00",
     "mode": "all",
     "status": "ok",
     "message": null,
@@ -50,9 +50,9 @@
   "picks": [],
   "fixtures_total": 16,
   "captured_count": 0,
-  "missed_count": 6,
-  "next_start": "2026-12-19T21:15:00.000Z",
-  "forecasts_remaining": 6,
+  "missed_count": 8,
+  "next_start": "2026-12-20T12:45:00.000Z",
+  "forecasts_remaining": 4,
   "requests_cloud_month": 1,
   "monthly_cloud_cap": 60
 }

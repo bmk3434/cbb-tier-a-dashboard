@@ -65,6 +65,18 @@
       "picks": [],
       "markets": {},
       "captured_at": null
+    },
+    "id1900061677222374": {
+      "status": "missed_window",
+      "picks": [],
+      "markets": {},
+      "captured_at": null
+    },
+    "id1900061677222464": {
+      "status": "missed_window",
+      "picks": [],
+      "markets": {},
+      "captured_at": null
     }
   },
   "api_usage": {
@@ -72,7 +84,7 @@
   },
   "settlements": {},
   "last_scan": {
-    "time": "2026-12-19T20:11:44.858710+00:00",
+    "time": "2026-12-19T23:09:36.954157+00:00",
     "mode": "all",
     "status": "ok",
     "message": null,
