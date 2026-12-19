@@ -1,0 +1,46 @@
+{
+  "paper_only": true,
+  "version": "cloud_v1",
+  "last_scan": null,
+  "halt": null,
+  "summary": {
+    "combined": {
+      "entries": 0,
+      "wins": 0,
+      "losses": 0,
+      "void_push": 0,
+      "pending": 0,
+      "risk": 0,
+      "net": 0,
+      "roi": null
+    },
+    "moneyline": {
+      "entries": 0,
+      "wins": 0,
+      "losses": 0,
+      "void_push": 0,
+      "pending": 0,
+      "risk": 0,
+      "net": 0,
+      "roi": null
+    },
+    "most180s": {
+      "entries": 0,
+      "wins": 0,
+      "losses": 0,
+      "void_push": 0,
+      "pending": 0,
+      "risk": 0,
+      "net": 0,
+      "roi": null
+    }
+  },
+  "picks": [],
+  "fixtures_total": 16,
+  "captured_count": 0,
+  "missed_count": 0,
+  "next_start": "2026-12-19T12:45:00.000Z",
+  "forecasts_remaining": 12,
+  "requests_cloud_month": 0,
+  "monthly_cloud_cap": 60
+}
