@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Sports Playbook | Darts</title>
+<style>
+:root{--bg:#0a1220;--panel:#121e30;--panel2:#17253a;--line:#283750;--text:#e9eef8;--muted:#99aac0;--blue:#80b6ff;--green:#4ad8a0;--red:#ff7d91;--gold:#f4ce80}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(150deg,#0b1525 2%,#0a1220 42%,#111d30);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(1190px,100%);padding:30px 20px 70px;margin:auto}header{display:flex;justify-content:space-between;gap:20px;margin-bottom:26px}h1{font-size:clamp(29px,4vw,43px);letter-spacing:-.05em;line-height:1.1;margin:4px 0 10px}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 14px}.muted,small{color:var(--muted)}p{margin:0}.nav{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}a,button{color:var(--blue)}nav a,.button{display:inline-block;text-decoration:none;font-size:12px;font-weight:750;border:1px solid var(--line);border-radius:100px;padding:9px 15px;background:rgba(20,34,54,.7);white-space:nowrap;cursor:pointer}nav a[aria-current=page]{background:var(--blue);border-color:var(--blue);color:#0a1220}.status{border:1px solid var(--line);background:rgba(18,30,48,.7);border-radius:13px;padding:14px 16px;margin-bottom:24px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}.status strong{display:block}.controls{display:flex;gap:9px;flex-wrap:wrap}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{padding:18px;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;min-width:0}.card-label{color:var(--muted);font-size:12px;font-weight:720}.metric{font-size:32px;line-height:1.1;font-weight:840;letter-spacing:-.045em;margin:10px 0 6px}.mini{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.mini strong{color:var(--text)}section{margin-top:30px}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.scroll{border:1px solid var(--line);border-radius:17px;overflow:auto;background:var(--panel)}table{border-collapse:collapse;width:100%;min-width:760px;text-align:left}th,td{padding:12px 14px;border-bottom:1px solid var(--line)}th{background:#152238;font-size:11px;color:#b6c4d6;text-transform:uppercase;letter-spacing:.06em}td{font-size:13px}tr:last-child td{border:0}.empty{text-align:center;padding:28px;color:var(--muted)}.detail{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail p{margin:8px 0}.footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12px}button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}@media(max-width:720px){header{flex-direction:column}.cards,.detail{grid-template-columns:1fr}.metric{font-size:27px}main{padding:22px 13px 45px}}
+</style></head>
+<body><main>
+<header><div><h1>World Darts Championship</h1><p class="muted">Prospective paper testing · V5 moneyline and V6 most 180s</p></div><nav class="nav" aria-label="Main navigation"><a href="index.html">CBB · Plays &amp; Records</a><a href="research.html">Research Lab</a><a href="health.html">Health Monitor</a><a href="darts.html" aria-current="page">Darts</a></nav></header>
+<div class="status"><div><strong id="status" role="status">Loading paper record…</strong><small id="last">Cloud automation not yet verified</small></div><div class="controls"><button class="button" id="refresh" type="button">Reload data</button><a class="button" href="https://github.com/bmk3434/cbb-tier-a-dashboard/actions/workflows/darts-paper.yml" target="_blank" rel="noopener noreferrer">Run darts scan ↗</a></div></div>
+<section><h2>Paper performance</h2><div class="cards" id="cards"><div class="card">Loading combined record…</div><div class="card">Loading moneyline…</div><div class="card">Loading most 180s…</div></div></section>
+<section><h2>Paper entries</h2><div class="scroll"><table><thead><tr><th>Match / Pacific start</th><th>Market</th><th>Selection</th><th>Book / price</th><th>Edge</th><th>Risk</th><th>Grade</th><th>Net</th></tr></thead><tbody id="entries"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody></table></div></section>
+<section><h2>Cloud tracking</h2><div class="detail"><div class="card"><div class="card-label">Coverage</div><p id="coverage">Waiting for saved scan data.</p><p id="next" class="muted"></p><p id="calls" class="muted"></p></div><div class="card"><div class="card-label">Frozen paper rules</div><p>Only confirmed pre-match quotes qualify, with model probability exceeding the quoted implied probability by over 5 percentage points. Flat stake to win 1 unit.</p><p class="muted">No live odds or retrospective entries. Day 1 diagnostic results do not count. Automatic settlement requires verified fixture identity, actual start and market result.</p></div></div></section>
+<div class="footer">Paper testing only. No real wagers placed. Basketball and darts records remain separate. Model returns are unproven; provider quotes are not guaranteed executable prices.</div>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id), src='https://raw.githubusercontent.com/bmk3434/cbb-tier-a-dashboard/main/site/data/darts-paper.json';
+const label={combined:'Combined darts',moneyline:'V5 · Moneyline',most180s:'V6 · Most 180s'};
+const fmt=(v,d=2)=>typeof v==='number'&&Number.isFinite(v)?(v>0?'+':'')+v.toFixed(d):'—';
+function pt(v){const d=new Date(v);return v&&!isNaN(d)?new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(d):'—'}
+function el(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e}
+function render(d,backup){
+ if(!d||d.paper_only!==true||!d.summary||!Array.isArray(d.picks))throw Error('Invalid paper record');
+ const state=d.last_scan, held=d.halt||state?.status==='held';
+ $('status').textContent=held?'Cloud scan held — review required':state?.status==='ok'?'Last cloud scan completed':'Setup pending — no cloud scan verified';
+ $('status').className=held?'gold':state?.status==='ok'?'green':'gold';
+ $('last').textContent=(state?'Last run: '+pt(state.time)+(state.message?' · '+state.message:''):'Awaiting first authenticated scan')+(backup?' · Saved page copy (may be stale)':'');
+ $('cards').replaceChildren();
+ for(const [k,name] of Object.entries(label)){
+  const s=d.summary[k];if(!s)throw Error('Missing record');
+  const c=el('article','card');c.append(el('div','card-label',name),el('div','metric '+(s.net>0?'green':s.net<0?'red':''),fmt(s.net)+'u'),el('div','muted',s.wins+'–'+s.losses+' · '+s.void_push+' void/push'));const a=el('div','mini');a.append(el('span','',s.pending+' pending'),el('strong','',s.roi===null?'ROI —':'ROI '+fmt(s.roi*100,1)+'%'));c.append(a);$('cards').append(c);
+ }
+ $('entries').replaceChildren();
+ const sorted=[...d.picks].sort((a,b)=>b.start.localeCompare(a.start));
+ if(!sorted.length){const tr=el('tr'),td=el('td','empty','No official paper selections yet.');td.colSpan=8;tr.append(td);$('entries').append(tr)}
+ for(const p of sorted){
+  const tr=el('tr');[p.match+' · '+pt(p.start),label[p.market]||p.market,p.selection,p.book+' · '+Number(p.decimal_odds).toFixed(2),fmt(p.edge*100,1)+' pp',Number(p.risk_units).toFixed(2)+'u',p.result,p.net_units===null?'—':fmt(p.net_units)+'u'].forEach((v,i)=>tr.append(el('td',i===6?p.result==='WIN'?'green':p.result==='LOSE'?'red':'gold':i===7?p.net_units>0?'green':p.net_units<0?'red':'':'',v)));$('entries').append(tr)
+ }
+ $('coverage').textContent=d.fixtures_total+' frozen fixtures · '+d.captured_count+' valid pre-match captures · '+d.missed_count+' missed windows';
+ $('next').textContent=d.next_start?'Next confirmed fixture: '+pt(d.next_start)+' · '+d.forecasts_remaining+' remaining':'No remaining frozen fixtures — new forecast batch needed';
+ $('calls').textContent='Cloud API requests this month: '+d.requests_cloud_month+'/'+d.monthly_cloud_cap+' (local cap, not provider balance)';
+}
+async function load(){try{const r=await fetch(src+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('remote unavailable');render(await r.json(),false)}catch(e){try{const r=await fetch('data/darts-paper.json',{cache:'no-store'});if(!r.ok)throw Error('saved record unavailable');render(await r.json(),true)}catch(e){$('status').textContent='Paper data unavailable — do not rely on this page';$('status').className='red';$('last').textContent='No verified data loaded.'}}}
+$('refresh').addEventListener('click',load);load();setInterval(load,120000);
+</script></body></html>
