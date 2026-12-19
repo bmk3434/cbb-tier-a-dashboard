@@ -49,6 +49,21 @@ class Tracker:
     @staticmethod
     def identity(f,b):
         return b.get('fixtureId')==f['fixture_id'] and str(b.get('tournamentId'))=='616' and all(str(b.get(k))==str(f[k]) for k in ('participant1Id','participant2Id'))
+    def verify(self):
+        # Authentication probe, NOT an observation of an eligible pre-match price.
+        # A push only activates once; manual verification can repeat if requested.
+        if os.environ.get('DARTS_VERIFY_IF_NEEDED')=='true' and self.state.get('verification',{}).get('status')=='ok':
+            return
+        future=sorted((f for f in self.forecasts.values() if ts(f['starts_at'])>self.now()+dt.timedelta(minutes=5)),key=lambda f:f['starts_at'])
+        if not future:raise Stop('no future frozen fixture to verify')
+        if self.state.get('halt') in ('API authentication, quota, or rate-limit response 401','API authentication, quota, or rate-limit response 403'):
+            # Explicit verification is the only path that may clear a corrected auth failure.
+            if os.environ.get('DARTS_VERIFY_IF_NEEDED')!='true':self.state['halt']=None
+        data=self.call('fixture',fixtureId=future[0]['fixture_id'])
+        if not self.identity(future[0],data):raise Stop('fixture authentication probe identity not verified')
+        if data.get('statusId') not in (0,'0'):raise Stop('fixture authentication probe requires a confirmed upcoming fixture')
+        self.state['verification']={'time':self.now().isoformat(),'status':'ok','message':None,'requests':self.calls}
+        self.persist()
     def scan(self):
         for fid,f in sorted(self.forecasts.items(),key=lambda p:p[1]['starts_at']):
             if fid in self.state['scan_records']: continue
@@ -108,7 +123,7 @@ class Tracker:
             net=sum(x['net_units'] or 0 for x in rows)
             return {'entries':len(rows),'wins':sum(x['result']=='WIN' for x in rows),'losses':sum(x['result']=='LOSE' for x in rows),'void_push':sum(x['result'] in ('PUSH','CANCELLED') for x in rows),'pending':sum(x['result']=='PENDING' for x in rows),'risk':risk,'net':net,'roi':net/risk if risk else None}
         future=[f for fid,f in self.forecasts.items() if fid not in records and (ts(f['starts_at'])-self.now()).total_seconds()>300]
-        data={'paper_only':True, 'version':'cloud_v1','last_scan':self.state['last_scan'],'halt':self.state['halt'],'summary':{k:summary([p for p in picks if k=='combined' or p['market']==k]) for k in ('combined','moneyline','most180s')},'picks':picks,'fixtures_total':len(self.forecasts),'captured_count':sum(r['status']=='captured' for r in records.values()),'missed_count':sum(r['status']=='missed_window' for r in records.values()),'next_start':min((f['starts_at'] for f in future),default=None),'forecasts_remaining':len(future),'requests_cloud_month':sum(v for k,v in self.state['api_usage'].items() if k.startswith(self.now().date().isoformat()[:7])),'monthly_cloud_cap':MAX_MONTHLY}
+        data={'paper_only':True, 'version':'cloud_v1','last_scan':self.state['last_scan'],'verification':self.state.get('verification'),'halt':self.state['halt'],'summary':{k:summary([p for p in picks if k=='combined' or p['market']==k]) for k in ('combined','moneyline','most180s')},'picks':picks,'fixtures_total':len(self.forecasts),'captured_count':sum(r['status']=='captured' for r in records.values()),'missed_count':sum(r['status']=='missed_window' for r in records.values()),'next_start':min((f['starts_at'] for f in future),default=None),'forecasts_remaining':len(future),'requests_cloud_month':sum(v for k,v in self.state['api_usage'].items() if k.startswith(self.now().date().isoformat()[:7])),'monthly_cloud_cap':MAX_MONTHLY}
         save(self.root/'dashboard.json',data)
         lines=['# World Darts Championship — Paper tracker','','**Research only. No bets placed.**','',
         'Last cloud run: '+str(data['last_scan'] or 'Not yet activated'),'',
@@ -128,18 +143,21 @@ class Tracker:
         err=None
         try:
             if not os.environ.get('ODDSPAPI_API_KEY') and self.transport==self.request: raise Stop('missing OddsPapi repository secret')
+            if mode=='verify': self.verify()
             if mode in ('all','scan'): self.scan()
             if mode in ('all','settle'): self.settle()
         except Stop as e:err=str(e)
         except Exception as e:err='unexpected scanner error: '+type(e).__name__
         finally:
-            self.state['last_scan']={'time':self.now().isoformat(),'mode':mode,'status':'held' if err else 'ok','message':err,'requests':self.calls}
+            if mode=='verify':
+                if err:self.state['verification']={'time':self.now().isoformat(),'status':'held','message':err,'requests':self.calls}
+            else:self.state['last_scan']={'time':self.now().isoformat(),'mode':mode,'status':'held' if err else 'ok','message':err,'requests':self.calls}
             self.persist(); self.dashboard()
         return 1 if err else 0
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--mode',choices=['all','scan','settle','report'],default='all')
+    p.add_argument('--mode',choices=['all','scan','settle','report','verify'],default='all')
     a=p.parse_args(); t=Tracker()
     if a.mode=='report':t.dashboard();return 0
     return t.run(a.mode)
