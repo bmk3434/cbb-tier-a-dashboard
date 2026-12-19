@@ -38,6 +38,15 @@ class TrackerTest(unittest.TestCase):
         b=board(NOW-dt.timedelta(hours=3));d=latest_board(F,b,NOW)
         self.assertTrue(all(x['status']=='no_fresh_complete_quote' for x in d['markets'].values()))
         b=board();b['participant2Id']=3;self.assertEqual(latest_board(F,b,NOW)['fixture_status'],'identity_mismatch')
+    def test_activation_probe_not_a_paper_scan(self):
+        t=self.setup_tracker()
+        t.transport=lambda path,params: board(self.time)
+        self.assertEqual(t.run('verify'),0)
+        self.assertEqual(t.state['verification']['status'],'ok')
+        self.assertEqual(t.state['verification']['requests'],1)
+        self.assertIsNone(t.state['last_scan'])
+        self.assertFalse(t.state['scan_records'])
+        self.assertEqual(t.dashboard()['summary']['combined']['entries'],0)
     def test_request_budget(self):
         t=self.setup_tracker();t.state['api_usage']['2026-12-01']=60
         self.assertEqual(t.run('scan'),1);self.assertFalse(self.calls)

@@ -20,10 +20,10 @@ function pt(v){const d=new Date(v);return v&&!isNaN(d)?new Intl.DateTimeFormat('
 function el(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e}
 function render(d,backup){
  if(!d||d.paper_only!==true||!d.summary||!Array.isArray(d.picks))throw Error('Invalid paper record');
- const state=d.last_scan, held=d.halt||state?.status==='held';
- $('status').textContent=held?'Cloud scan held — review required':state?.status==='ok'?'Last cloud scan completed':'Setup pending — no cloud scan verified';
- $('status').className=held?'gold':state?.status==='ok'?'green':'gold';
- $('last').textContent=(state?'Last run: '+pt(state.time)+(state.message?' · '+state.message:''):'Awaiting first authenticated scan')+(backup?' · Saved page copy (may be stale)':'');
+ const state=d.last_scan, verification=d.verification, held=d.halt||state?.status==='held'||(!state&&verification?.status==='held');
+ $('status').textContent=held?'Cloud scan held — review required':state?.status==='ok'?'Last cloud scan completed':verification?.status==='ok'?'Credentials verified — awaiting first scheduled scan':'Setup pending — no cloud scan verified';
+ $('status').className=held?'gold':(state?.status==='ok'||verification?.status==='ok')?'green':'gold';
+ $('last').textContent=(state?'Last run: '+pt(state.time)+(state.message?' · '+state.message:''):verification?'Credential check: '+pt(verification.time)+(verification.message?' · '+verification.message:''):'Awaiting first authenticated scan')+(backup?' · Saved page copy (may be stale)':'');
  $('cards').replaceChildren();
  for(const [k,name] of Object.entries(label)){
   const s=d.summary[k];if(!s)throw Error('Missing record');
