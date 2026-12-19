@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "mode": "paper_only",
+  "scan_records": {
+    "id1900061677222394": {
+      "captured_at": "2026-12-18T21:40:06.551375+00:00",
+      "status": "legacy_diagnostic_only",
+      "picks": [],
+      "markets": {},
+      "source": "Terminal v1; no official entries"
+    },
+    "id1900061677222454": {
+      "captured_at": "2026-12-18T18:40:00.782651+00:00",
+      "status": "legacy_diagnostic_only",
+      "picks": [],
+      "markets": {},
+      "source": "Terminal v1; no official entries"
+    },
+    "id1900061677222460": {
+      "captured_at": "2026-12-18T20:40:06.556445+00:00",
+      "status": "legacy_diagnostic_only",
+      "picks": [],
+      "markets": {},
+      "source": "Terminal v1; no official entries"
+    },
+    "id1900061677222462": {
+      "captured_at": "2026-12-18T19:40:06.640184+00:00",
+      "status": "legacy_diagnostic_only",
+      "picks": [],
+      "markets": {},
+      "source": "Terminal v1; no official entries"
+    }
+  },
+  "api_usage": {},
+  "settlements": {},
+  "last_scan": null,
+  "halt": null
+}
