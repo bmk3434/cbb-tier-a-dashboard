@@ -326,6 +326,7 @@
     },
     {
       "away_b2b": false,
+      "away_moneyline": -407,
       "away_previous_date": null,
       "away_previous_result": null,
       "away_score": 0,
@@ -353,6 +354,8 @@
       "model_v2_min_prior_games": 10,
       "model_v2_source": "Free BoxScore Lab game logs; estimated possession/ratings proxies",
       "model_v2_status": "EARLY PROSPECTIVE SHADOW - UNVALIDATED VS ODDS",
+      "moneyline_bookmaker": "draftkings",
+      "moneyline_last_update": "2026-12-21T19:12:06Z",
       "research_confidence": 24,
       "research_confidence_label": "LOW / IN-SAMPLE",
       "setup_qualified": true,
@@ -1487,7 +1490,7 @@
       "last_run_graded": 0,
       "last_run_new": 0,
       "last_run_new_v2_on_existing": 0,
-      "odds_status": "SKIPPED_NO_READY_SETUP",
+      "odds_status": "CONNECTED",
       "paired": {
         "same_games": 192,
         "v1": {
@@ -1540,17 +1543,44 @@
     "status": "OK"
   },
   "odds_budget": {
-    "calls_today": 0,
-    "credits_this_month": 2,
+    "calls_today": 1,
+    "credits_this_month": 3,
     "day": "2026-12-21",
     "last_call_cost": 1,
     "month": "2026-12",
-    "provider_remaining": 498,
-    "provider_used": 2
+    "provider_remaining": 497,
+    "provider_used": 3
   },
   "odds_source": "The Odds API v4 (optional)",
-  "odds_status": "SKIPPED_NO_READY_SETUP",
+  "odds_status": "CONNECTED",
   "plays": [
+    {
+      "away_team": "Denver Nuggets",
+      "bet_team": "Denver Nuggets",
+      "entry_moneyline": -407,
+      "first_seen_utc": "2026-12-21T19:12:12.791610+00:00",
+      "game_date": "2026-12-21",
+      "game_id": "401910168",
+      "historical_bets": 1225,
+      "historical_out_of_sample": true,
+      "historical_profitable_seasons": 0,
+      "historical_seasons": 1,
+      "home_team": "Los Angeles Clippers",
+      "injuries_verified": false,
+      "model_confidence": 35,
+      "model_id": "nba-elo-logistic-v1-2026-10-25",
+      "model_market_validated": false,
+      "model_v2_id": "nba-log-rolling-four-factors-v2-2026-10-26",
+      "model_v2_market_validated": false,
+      "model_v2_win_probability": 0.66551,
+      "model_win_probability": 0.70067,
+      "moneyline": -407,
+      "odds_source": "draftkings",
+      "price_verified": true,
+      "rest_context_score": 65,
+      "result": null,
+      "status": "PAPER_TRACK"
+    },
     {
       "away_score": 111,
       "away_team": "Oklahoma City Thunder",
@@ -1797,10 +1827,10 @@
     "roi": -24.75,
     "scheduled_games": 28,
     "settled_plays": 8,
-    "setups_with_moneyline": 0,
-    "tracked_plays": 8,
+    "setups_with_moneyline": 1,
+    "tracked_plays": 9,
     "units": -1.98,
     "wins": 5
   },
-  "updated_at": "2026-12-21T07:22:21.690829Z"
+  "updated_at": "2026-12-21T19:12:12.791610Z"
 }
