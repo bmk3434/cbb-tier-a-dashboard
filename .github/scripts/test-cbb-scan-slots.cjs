@@ -55,3 +55,14 @@ test('exactly one retry after completed failed recovery; unknown/success or repe
  const p={action:'created',issue:{number:4,pull_request:{}},comment:{user:{id:347531833,type:'User'},author_association:'OWNER',body:'CBB_RECOVERY_CHECK 2026-12-08T12:30 RETRY'}};
  assert.equal(recoveryCommentSlot(p),'2026-12-08T12:30');
 });
+test('planned holiday break blocks all scanner triggers and recovery, then self-expires in Pacific time',()=>{
+ for(const iso of ['2026-12-24T08:00:00Z','2026-12-25T20:45:00Z','2026-12-27T07:59:59Z']) {
+  const now=new Date(iso);
+  for(const event of ['schedule','workflow_dispatch','push']) assert.equal(decision({now,event}).skip,true);
+  assert.equal(decision({now,event:'workflow_dispatch',recoverySlot:'2026-12-25T12:30'}).skip,true);
+  assert.equal(recoveryDecision({now}).dispatch,false);
+ }
+ assert.equal(decision({now:new Date('2026-12-24T07:59:59Z'),event:'workflow_dispatch'}).skip,false);
+ assert.equal(decision({now:new Date('2026-12-27T08:05:00Z'),event:'schedule'}).skip,false);
+ assert.equal(recoveryDecision({now:new Date('2026-12-27T08:20:00Z'),runs:[]}).dispatch,true);
+});
