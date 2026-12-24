@@ -13,6 +13,11 @@ function local(date) {
   const p = Object.fromEntries(formatter.formatToParts(date).map(x=>[x.type,x.value]));
   return {day:`${p.year}-${p.month}-${p.day}`, clock:`${p.hour}:${p.minute}`};
 }
+// User-authorized no-game holiday break; resumes automatically at midnight PT Dec 27.
+function holidayPause(now) {
+  const {day}=local(now);
+  return day>='2026-12-24' && day<='2026-12-26';
+}
 function minutes(clock) { const [h,m]=clock.split(':').map(Number); return h*60+m; }
 function due(now) {
   const {day,clock}=local(now);
@@ -29,6 +34,7 @@ function covered(state, slot, now) {
   return actual.day===slot.day && actual.clock>=slot.time;
 }
 function decision({state,now=new Date(),event,recoverySlot=''}) {
+  if(holidayPause(now)) return {skip:true,slot:'',reason:'planned holiday pause (Dec 24–26 PT)'};
   // Explicit manual scans can run at any time, except accidental repeat within five minutes.
   if(event==='workflow_dispatch' && !recoverySlot) {
     const last=state?.runs?.at(-1), stamp=new Date(last?.timestamp_pt);
@@ -53,6 +59,7 @@ function recoveryCommentSlot(payload) {
   return m && SLOTS.includes(m[1].slice(-5)) ? m[1] : '';
 }
 function recoveryDecision({state,runs,now=new Date(),requestedSlot=''}) {
+  if(holidayPause(now)) return {dispatch:false,reason:'planned holiday pause (Dec 24–26 PT)'};
   const slot=due(now);
   if(!slot || slot.age<GRACE_MINUTES || local(now).clock>=LAST_RECOVERY_CLOCK)
     return {dispatch:false,reason:'outside recovery window'};
@@ -79,10 +86,11 @@ function stateFromDisk() {
   return a;
 }
 if(require.main===module) {
-  const result=decision({state:stateFromDisk(),event:process.env.GITHUB_EVENT_NAME,
+  const now=new Date();
+  const result=decision({now,state:holidayPause(now)?null:stateFromDisk(),event:process.env.GITHUB_EVENT_NAME,
                          recoverySlot:process.env.CBB_RECOVERY_SLOT||''});
   console.log('CBB_SLOT '+JSON.stringify(result));
   fs.appendFileSync(process.env.GITHUB_OUTPUT,`skip=${result.skip}\nslot=${result.slot}\n`);
   fs.appendFileSync(process.env.GITHUB_ENV,`CBB_SCAN_SLOT=${result.slot}\n`);
 }
-module.exports={SLOTS,local,due,covered,decision,recoveryDecision,recoveryCommentSlot,stateFromDisk};
+module.exports={SLOTS,local,holidayPause,due,covered,decision,recoveryDecision,recoveryCommentSlot,stateFromDisk};
