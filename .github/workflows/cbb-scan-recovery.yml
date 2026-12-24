@@ -52,14 +52,16 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const { recoveryDecision, stateFromDisk, recoveryCommentSlot } = require('./.github/scripts/cbb-scan-slots.cjs');
+            const { recoveryDecision, stateFromDisk, recoveryCommentSlot, holidayPause } = require('./.github/scripts/cbb-scan-slots.cjs');
+            const now = new Date();
+            if (holidayPause(now)) { core.info('Planned holiday pause (Dec 24–26 PT)'); return; }
             const { owner, repo } = context.repo;
             const requestedSlot = context.eventName === 'issue_comment' ? recoveryCommentSlot(context.payload) : '';
             if (context.eventName === 'issue_comment' && !requestedSlot) { core.info('Rejected unauthorized or malformed recovery request'); return; }
             const response = await github.rest.actions.listWorkflowRuns({
               owner, repo, workflow_id: 'update-dashboard.yml', branch: 'main', per_page: 100
             });
-            const result = recoveryDecision({state: stateFromDisk(), runs: response.data.workflow_runs, requestedSlot});
+            const result = recoveryDecision({state: stateFromDisk(), runs: response.data.workflow_runs, requestedSlot, now});
             core.info(JSON.stringify(result));
             await core.summary.addRaw(JSON.stringify(result)).write();
             if (result.dispatch) {
