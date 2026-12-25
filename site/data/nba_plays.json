@@ -4,36 +4,20 @@
       "away_b2b": false,
       "away_previous_date": null,
       "away_previous_result": null,
-      "away_score": 0,
+      "away_score": 77,
       "away_team": "San Antonio Spurs",
       "game_date": "2026-12-25",
       "game_id": "401909097",
       "home_b2b": false,
       "home_previous_date": null,
       "home_previous_result": null,
-      "home_score": 0,
+      "home_score": 72,
       "home_team": "New York Knicks",
-      "model_away_win_probability": 0.65181,
-      "model_confidence": 35,
-      "model_elo_away": 1675.65,
-      "model_elo_home": 1517.65,
-      "model_home_win_probability": 0.34819,
-      "model_id": "nba-elo-logistic-v1-2026-10-25",
-      "model_market_validated": false,
-      "model_status": "PROSPECTIVE_RESEARCH_NOT_VALIDATED_EDGE",
-      "model_v2_away_win_probability": 0.59792,
-      "model_v2_confidence": 40,
-      "model_v2_home_win_probability": 0.40208,
-      "model_v2_id": "nba-log-rolling-four-factors-v2-2026-10-26",
-      "model_v2_market_validated": false,
-      "model_v2_min_prior_games": 10,
-      "model_v2_source": "Free BoxScore Lab game logs; estimated possession/ratings proxies",
-      "model_v2_status": "EARLY PROSPECTIVE SHADOW - UNVALIDATED VS ODDS",
       "research_confidence": null,
       "research_confidence_label": null,
       "setup_qualified": false,
       "start_utc": "2026-12-25T17:00:00Z",
-      "status": "Scheduled",
+      "status": "Live",
       "winner": null
     },
     {
@@ -1452,7 +1436,7 @@
     "status": "FROZEN PROSPECTIVE RESEARCH \u2014 NOT MARKET EDGE VALIDATED"
   },
   "nba_v2_summary": {
-    "games_with_v2_predictions": 25,
+    "games_with_v2_predictions": 24,
     "market_edge_validated": false,
     "min_prior_games_per_team": 5,
     "source": "BoxScore Lab daily team-game CSV (no odds API credits)",
@@ -1741,7 +1725,7 @@
   "summary": {
     "b2b_games": 10,
     "losses": 3,
-    "nba_model_predictions": 25,
+    "nba_model_predictions": 24,
     "qualified_setups": 0,
     "roi": -19.27,
     "scheduled_games": 25,
@@ -1751,5 +1735,5 @@
     "units": -1.7343,
     "wins": 6
   },
-  "updated_at": "2026-12-25T12:22:44.707052Z"
+  "updated_at": "2026-12-25T19:22:03.764418Z"
 }
