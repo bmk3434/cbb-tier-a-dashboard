@@ -4,36 +4,20 @@
       "away_b2b": false,
       "away_previous_date": null,
       "away_previous_result": null,
-      "away_score": 0,
+      "away_score": 45,
       "away_team": "Oklahoma City Thunder",
       "game_date": "2026-12-27",
       "game_id": "401910195",
       "home_b2b": false,
       "home_previous_date": null,
       "home_previous_result": null,
-      "home_score": 0,
+      "home_score": 47,
       "home_team": "Houston Rockets",
-      "model_away_win_probability": 0.39337,
-      "model_confidence": 35,
-      "model_elo_away": 1589.91,
-      "model_elo_home": 1622.69,
-      "model_home_win_probability": 0.60663,
-      "model_id": "nba-elo-logistic-v1-2026-10-25",
-      "model_market_validated": false,
-      "model_status": "PROSPECTIVE_RESEARCH_NOT_VALIDATED_EDGE",
-      "model_v2_away_win_probability": 0.36948,
-      "model_v2_confidence": 40,
-      "model_v2_home_win_probability": 0.63052,
-      "model_v2_id": "nba-log-rolling-four-factors-v2-2026-10-26",
-      "model_v2_market_validated": false,
-      "model_v2_min_prior_games": 10,
-      "model_v2_source": "Free BoxScore Lab game logs; estimated possession/ratings proxies",
-      "model_v2_status": "EARLY PROSPECTIVE SHADOW - UNVALIDATED VS ODDS",
       "research_confidence": null,
       "research_confidence_label": null,
       "setup_qualified": false,
       "start_utc": "2026-12-27T20:30:00Z",
-      "status": "Scheduled",
+      "status": "Live",
       "winner": null
     },
     {
@@ -362,7 +346,6 @@
     },
     {
       "away_b2b": false,
-      "away_moneyline": -394,
       "away_previous_date": null,
       "away_previous_result": null,
       "away_score": 0,
@@ -390,8 +373,6 @@
       "model_v2_min_prior_games": 10,
       "model_v2_source": "Free BoxScore Lab game logs; estimated possession/ratings proxies",
       "model_v2_status": "EARLY PROSPECTIVE SHADOW - UNVALIDATED VS ODDS",
-      "moneyline_bookmaker": "draftkings",
-      "moneyline_last_update": "2026-12-27T16:20:39Z",
       "research_confidence": 24,
       "research_confidence_label": "LOW / IN-SAMPLE",
       "setup_qualified": true,
@@ -1423,7 +1404,7 @@
       "last_run_graded": 0,
       "last_run_new": 0,
       "last_run_new_v2_on_existing": 0,
-      "odds_status": "CONNECTED",
+      "odds_status": "SKIPPED_NO_READY_SETUP",
       "paired": {
         "same_games": 192,
         "v1": {
@@ -1468,7 +1449,7 @@
     "status": "FROZEN PROSPECTIVE RESEARCH \u2014 NOT MARKET EDGE VALIDATED"
   },
   "nba_v2_summary": {
-    "games_with_v2_predictions": 25,
+    "games_with_v2_predictions": 24,
     "market_edge_validated": false,
     "min_prior_games_per_team": 5,
     "source": "BoxScore Lab daily team-game CSV (no odds API credits)",
@@ -1485,7 +1466,7 @@
     "provider_used": 4
   },
   "odds_source": "The Odds API v4 (optional)",
-  "odds_status": "CONNECTED",
+  "odds_status": "SKIPPED_NO_READY_SETUP",
   "plays": [
     {
       "away_team": "Philadelphia 76ers",
@@ -1784,15 +1765,15 @@
   "summary": {
     "b2b_games": 13,
     "losses": 3,
-    "nba_model_predictions": 25,
+    "nba_model_predictions": 24,
     "qualified_setups": 1,
     "roi": -19.27,
     "scheduled_games": 25,
     "settled_plays": 9,
-    "setups_with_moneyline": 1,
+    "setups_with_moneyline": 0,
     "tracked_plays": 10,
     "units": -1.7343,
     "wins": 6
   },
-  "updated_at": "2026-12-27T16:21:33.747216Z"
+  "updated_at": "2026-12-27T21:29:25.579080Z"
 }
