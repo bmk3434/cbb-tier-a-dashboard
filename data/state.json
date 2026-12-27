@@ -36820,17 +36820,15 @@
       "qualified_line_shop_totals": 0
     }
   },
-  "last_settlement_pt": "2026-12-26T02:30:05-08:00",
+  "last_settlement_pt": "2026-12-27T02:38:09-08:00",
   "settlement_status": {
     "source": "CBBD /games explicit final",
-    "counts": {
-      "verified_unchanged": 2
-    },
+    "counts": {},
     "window": [
-      "2026-12-05",
-      "2026-12-24",
+      "2026-12-15",
       "2026-12-25",
-      "2026-12-26"
+      "2026-12-26",
+      "2026-12-27"
     ],
     "legacy_unverified_entries": 3
   },
@@ -37189,7 +37187,7 @@
   },
   "availability_shadow": {
     "version": "availability-v1-hypothesis-2026-12-06",
-    "updated_utc": "2026-12-26T10:30:05.684225+00:00",
+    "updated_utc": "2026-12-27T10:38:09.303362+00:00",
     "status": "WAITING_FOR_VERIFIED_INPUTS",
     "last_scan": {
       "attempt": "1",
@@ -38383,7 +38381,7 @@
     }
   },
   "paper_risk_drift": {
-    "updated_utc": "2026-12-26T10:30:05.684225+00:00",
+    "updated_utc": "2026-12-27T10:38:09.303362+00:00",
     "risk": {
       "verified_entries": 83,
       "unique_games": 80,
@@ -38405,9 +38403,9 @@
       "note": "Flat 1u to win, assumed -110. Verified official paper entries only; no actual wagers. Day-end drawdown omits intraday losses. Resampling active days assumes empirical distribution persists, omits cross-day dependence and tail events; not a forecast."
     },
     "drift": {
-      "recent_start": "2026-12-12",
-      "recent_end": "2026-12-25",
-      "previous_start": "2026-11-28",
+      "recent_start": "2026-12-13",
+      "recent_end": "2026-12-26",
+      "previous_start": "2026-11-29",
       "models": {
         "ATS": {
           "recent": {
@@ -38450,28 +38448,28 @@
         },
         "Totals": {
           "recent": {
-            "n": 5,
-            "wins": 5,
+            "n": 4,
+            "wins": 4,
             "losses": 0,
             "pushes": 0,
             "win_rate": 1.0,
             "roi": 0.9090909090909091,
             "sides": {
-              "Over": 5
+              "Over": 4
             },
-            "mean_edge": 2.085517330111144
+            "mean_edge": 2.06628766726084
           },
           "previous": {
-            "n": 3,
-            "wins": 3,
+            "n": 4,
+            "wins": 4,
             "losses": 0,
             "pushes": 0,
             "win_rate": 1.0,
             "roi": 0.9090909090909091,
             "sides": {
-              "Over": 3
+              "Over": 4
             },
-            "mean_edge": 2.1151564163783165
+            "mean_edge": 2.1269763076618275
           },
           "season": {
             "n": 67,
@@ -38499,7 +38497,7 @@
     "policy": "challenger-review-2026-12-06-v1",
     "start": "2026-12-07",
     "end": "2027-04-15",
-    "asof": "2026-12-25",
+    "asof": "2026-12-27",
     "models": {
       "v2": {
         "status": "RESEARCH_ONLY_BLOCKED",
@@ -38571,8 +38569,8 @@
   "evening_api_usage": {
     "status": "OK",
     "kind": "evening_settlement",
-    "observed_at_utc": "2026-12-26T10:30:07.286220+00:00",
-    "workflow_run_id": "51934828898",
+    "observed_at_utc": "2026-12-27T10:38:09.740176+00:00",
+    "workflow_run_id": "52096034882",
     "workflow_run_attempt": "1",
     "providers": {
       "CBBD": {
@@ -38601,14 +38599,14 @@
       "2026-12-08": "2026-12-20",
       "2026-12-09": "2026-12-25",
       "2026-12-12": "2026-12-21",
-      "2026-12-15": "2026-12-18",
+      "2026-12-15": "2026-12-27",
       "2026-12-16": "2026-12-19",
       "2026-12-19": "2026-12-22",
       "2026-12-20": "2026-12-23",
       "2026-12-21": "2026-12-24"
     },
-    "last_attempt_day": "2026-12-26",
-    "last_date": "2026-12-05",
+    "last_attempt_day": "2026-12-27",
+    "last_date": "2026-12-15",
     "status": "FETCHED_FOR_REVIEW",
     "pending_date_count": 9
   }
