@@ -4521,7 +4521,7 @@
     "last_run_graded": 0,
     "last_run_new": 0,
     "last_run_new_v2_on_existing": 0,
-    "odds_status": "SKIPPED_NO_READY_SETUP",
+    "odds_status": "CONNECTED",
     "paired": {
       "same_games": 192,
       "v1": {
@@ -4554,5 +4554,5 @@
       "predictions": 192
     }
   },
-  "updated_at": "2026-12-27T07:23:49.400030Z"
+  "updated_at": "2026-12-27T16:21:33.747216Z"
 }
