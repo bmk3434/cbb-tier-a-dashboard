@@ -5,68 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Basketball Playbook | Health Monitor</title>
-<style>
-:root{--bg:#0a1220;--panel:#121e30;--panel2:#17253a;--line:#283750;--text:#e9eef8;--muted:#99aac0;--blue:#80b6ff;--green:#4ad8a0;--red:#ff7d91;--gold:#f4ce80}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:linear-gradient(150deg,#0b1525 2%,#0a1220 42%,#111d30);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;min-height:100vh}
-main{width:min(1190px,100%);padding:30px 20px 70px;margin:auto}
-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:26px}
-.eyebrow{letter-spacing:.15em;color:var(--blue);font-size:11px;font-weight:800;text-transform:uppercase}
-h1{font-size:clamp(30px,4vw,43px);letter-spacing:-.05em;line-height:1.07;margin:10px 0}
-.subtitle{color:var(--muted);margin:0;max-width:650px}
-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-nav a{display:inline-block;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:9px 15px;font-size:12px;font-weight:750;background:rgba(20,34,54,.7)}
-nav a[aria-current=page]{color:#0b1627;background:var(--blue);border-color:var(--blue)}
-nav a:hover{color:var(--text);border-color:var(--blue)}
-.statusbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-radius:14px;border:1px solid var(--line);background:rgba(18,30,48,.65);color:var(--muted);font-size:12px;flex-wrap:wrap;margin:14px 0 24px}
-.statusbar button{font:inherit;cursor:pointer;font-weight:750;color:var(--blue);border:0;background:transparent}
-.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;margin-right:7px}
-h2{font-size:20px;letter-spacing:-.025em;margin:0}
-section{margin-top:30px}
-.sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}
-.caption{font-size:12px;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.card{border:1px solid var(--line);background:linear-gradient(165deg,var(--panel2),var(--panel));border-radius:17px;padding:18px;min-width:0}
-.card-label{font-size:11px;text-transform:uppercase;letter-spacing:.085em;font-weight:800;color:var(--muted)}
-.metric{font-size:32px;line-height:1.1;font-weight:840;letter-spacing:-.045em;margin:11px 0 4px}
-.metric-sm{font-size:26px}
-.helper{font-size:12px;color:var(--muted)}
-.mini{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:16px;font-size:12px}
-.mini strong{color:var(--text)}
-.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
-.pill{display:inline-block;border:1px solid var(--line);color:var(--muted);padding:3px 8px;border-radius:100px;font-size:10px;letter-spacing:.055em;text-transform:uppercase;font-weight:800;white-space:nowrap}
-.pill.green{color:var(--green);border-color:rgba(74,216,160,.4)}.pill.gold{color:var(--gold);border-color:rgba(244,206,128,.38)}.pill.red{color:var(--red);border-color:rgba(255,125,145,.38)}
-.tablewrap{border:1px solid var(--line);border-radius:17px;overflow:auto;background:var(--panel)}
-table{width:100%;border-collapse:collapse;text-align:left;min-width:780px}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:#152238;color:#b6c4d6;font-weight:800}
-th,td{padding:13px 15px;border-bottom:1px solid var(--line)}
-td{font-size:13px}
-tbody tr:hover{background:#1b2c46}
-tbody tr:last-child td{border-bottom:0}
-.bold{font-weight:760}.subline{font-size:11px;color:var(--muted);margin-top:3px}
-.empty{text-align:center;padding:42px 20px;color:var(--muted);background:rgba(18,30,48,.5);border:1px dashed #344663;border-radius:17px}
-.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:5px}
-.empty a{color:var(--blue)}
-.note{color:var(--muted);font-size:12px;margin-top:12px}
-.error{border:1px solid #8d4052;background:#351923;color:#ffd5df;border-radius:13px;padding:14px;margin:16px 0}
-.footer{border-top:1px solid var(--line);padding-top:20px;margin-top:38px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.footer a{color:var(--blue);text-decoration:none;font-weight:750}
-@media(max-width:940px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}header{flex-direction:column}nav{justify-content:flex-start}}
-@media(max-width:540px){main{padding:22px 13px 45px}.cards{gap:9px}.card{padding:14px}.metric{font-size:28px}.metric-sm{font-size:23px}.statusbar{align-items:flex-start}}
-
-.health-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.health-grid .card{padding:16px}
-.health-grid dl{margin:6px 0}.health-grid dt{font-size:12px;color:var(--muted);margin-top:12px}.health-grid dd{margin:3px 0;font-weight:650;overflow-wrap:anywhere}
-.tablewrap a,.note a,.card a{color:var(--blue);text-decoration:none}.tablewrap a:hover,.note a:hover{text-decoration:underline}
-.schedule-table{min-width:570px}.history-table{min-width:720px}
-button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-@media(max-width:760px){.health-grid{grid-template-columns:1fr}}
-</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body><main>
-<header><div><div class="eyebrow">2026–27 · Basketball Playbook / Operations</div><h1>Health Monitor</h1><p class="subtitle">CBB scan reliability, freshness, recovery attempts, final-score settlement and research coverage. This page reads committed data; authenticated manual scans are initiated in GitHub.</p></div>
-<nav aria-label="Main navigation"><a href="index.html">Plays &amp; Records</a><a href="research.html">Research Lab</a><a href="health.html" aria-current="page">Health Monitor</a></nav></header>
+<body>
+<a class="skip" href="#overview">Skip to operational snapshot</a>
+<header class="site-header">
+ <div class="site-header-inner">
+  <a class="brand" href="index.html">
+   <span class="brand-mark" aria-hidden="true">CB</span>
+   <span class="brand-text"><span class="brand-kicker">2026–27 paper book</span><span class="brand-name">Basketball Playbook</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+   <a href="index.html">Plays &amp; Records</a>
+   <a href="research.html">Research Lab</a>
+   <a href="health.html" aria-current="page">Health Monitor</a>
+   <a class="shadow-link" href="totals-v4-shadow.html">Totals v4 shadow</a>
+  </nav>
+ </div>
+</header>
+<main>
+<div class="page-head"><div class="eyebrow">2026–27 · Operations</div><h1>Health Monitor</h1><p class="subtitle">CBB scan reliability, freshness, recovery attempts, final-score settlement and research coverage. This page reads committed data; authenticated manual scans are initiated in GitHub.</p></div>
 <div class="statusbar"><span id="feed-status" role="status">Loading independent health feeds…</span><div><span id="checked">Not checked yet</span> <button id="refresh" type="button">Reload data</button> · <a href="https://github.com/bmk3434/cbb-tier-a-dashboard/actions/workflows/update-dashboard.yml" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:750">Run CBB scan ↗</a></div></div>
 <div id="errors" role="alert"></div>
 <section aria-labelledby="overview"><div class="sectionhead"><h2 id="overview">Operational snapshot</h2><span class="caption" id="today">Pacific time</span></div>

@@ -3,41 +3,44 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="color-scheme" content="dark light" />
+<meta name="color-scheme" content="dark" />
 <title>Basketball Research Lab | Model Development</title>
-<style>
-:root{--bg:#0b1220;--card:#121c2e;--card2:#172338;--text:#e7edf7;--muted:#91a0b7;--blue:#68a5ff;--green:#48d597;--red:#ff7185;--yellow:#f4ca64;--line:#273650;--shadow:0 12px 35px rgba(0,0,0,.24)}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#09111f,#0d1626 42%,#0a1220);color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-.wrap{max-width:1220px;margin:0 auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:22px}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:750}.title{font-size:34px;font-weight:820;margin:4px 0 7px;letter-spacing:-.03em}.sub{color:var(--muted);max-width:800px}.pill{border:1px solid var(--line);background:rgba(18,28,46,.8);padding:9px 12px;border-radius:999px;color:var(--muted);white-space:nowrap}.model-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-top:34px}.model-title{font-size:25px;font-weight:820;margin:0}.model-desc{color:var(--muted);font-size:13px;margin-top:4px;max-width:800px}.tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--line);border-radius:999px;color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:14px 0 24px}.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}.kpi{min-height:112px}.kpi .label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.kpi .value{font-size:27px;font-weight:820;margin-top:12px}.kpi .hint{font-size:12px;color:var(--muted);margin-top:3px}.section{margin-top:24px}.section h3{font-size:19px;margin:0 0 12px}.desc{color:var(--muted);font-size:13px;margin:-7px 0 12px}.table-card{padding:0;overflow:hidden}.scroll{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:930px}.table th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#a9b6c9;background:#101a2b;position:sticky;top:0}.table th,.table td{padding:12px 13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.table tbody tr:hover{background:rgba(104,165,255,.05)}.team{font-weight:740}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}.blue{color:var(--blue)}.badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:760;border:1px solid var(--line)}.badge.bet,.badge.win{color:#071a12;background:var(--green);border-color:transparent}.badge.review{color:#251c03;background:var(--yellow);border-color:transparent}.badge.loss{color:#2a0710;background:var(--red);border-color:transparent}.badge.push{color:#101827;background:#c0cad7;border-color:transparent}.empty{padding:28px;color:var(--muted);text-align:center}.note{margin-top:30px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}.error{padding:18px;border:1px solid #613244;background:#2a1320;border-radius:14px;color:#ffc0ca}.split{display:grid;grid-template-columns:1.45fr 1fr;gap:12px}.rule-list{display:grid;gap:10px}.rule{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--line)}.rule:last-child{border-bottom:0}.rule span:first-child{color:var(--muted)}.divider{height:1px;background:var(--line);margin:38px 0 0}
-@media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr}.top,.model-head{flex-direction:column;align-items:flex-start}.pill{white-space:normal}}
-@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.title{font-size:29px}.wrap{padding:20px 12px 44px}.kpi{min-height:102px}}
-
-.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.jump a{padding:8px 11px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:12px;background:var(--card)}
-.small{color:var(--muted);font-size:12px}
-
- 
-.lab-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.lab-model{min-width:0;display:grid;gap:8px}.lab-model h3{font-size:16px;margin:0}.lab-record{font-size:26px;font-weight:800}.lab-statline{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.lab-statline strong{color:var(--text)}
-.lab-detail{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;background:var(--card);min-width:0}.lab-detail>summary{cursor:pointer;font-size:17px;font-weight:750;padding:4px 0}.lab-detail>summary::marker{color:var(--blue)}.lab-detail .section{margin-top:18px}.lab-rows{display:grid;gap:8px}.lab-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.lab-row:last-child{border-bottom:0}.lab-row span{color:var(--muted)}.lab-row strong{text-align:right;overflow-wrap:anywhere}.lab-group{margin:12px 0}.lab-group h4{margin:0 0 8px;font-size:15px}.lab-foot{color:var(--muted);font-size:12px;margin-top:12px}.split>div,.grid>*{min-width:0}.card{overflow-wrap:anywhere}.lab-note{border-left:3px solid var(--blue);padding:9px 12px;margin:10px 0;color:var(--muted);font-size:13px}@media(max-width:560px){.lab-overview{gap:8px}.lab-model{padding:12px}.lab-record{font-size:23px}.lab-detail{padding:11px}.rule{gap:10px;flex-wrap:wrap}}
-</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<a class="skip" href="#combined-kpis">Skip to combined performance</a>
+<header class="site-header">
+ <div class="site-header-inner">
+  <a class="brand" href="index.html">
+   <span class="brand-mark" aria-hidden="true">CB</span>
+   <span class="brand-text"><span class="brand-kicker">2026–27 paper book</span><span class="brand-name">Basketball Playbook</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+   <a href="index.html">Plays &amp; Records</a>
+   <a href="research.html" aria-current="page">Research Lab</a>
+   <a href="health.html">Health Monitor</a>
+   <a class="shadow-link" href="totals-v4-shadow.html">Totals v4 shadow</a>
+  </nav>
+ </div>
+</header>
 <div class="wrap">
   <div class="top">
     <div>
       <div class="eyebrow">Basketball Models / Research Lab</div>
-      <div class="title">Model Research Lab</div>
+      <h1 class="title">Model Research Lab</h1>
       <div class="sub">Compare frozen CBB models and research-only challengers. Expand the sections for diagnostics and history. All results here are paper research, not confirmed sportsbook returns.</div>
     </div>
-    <div class="pill" id="updated">Loading…</div>
+    <div class="badge" id="updated">Loading…</div>
   </div>
-  <nav class="jump" aria-label="Research navigation"><a href="index.html">← Plays &amp; Records</a><a href="health.html">Health Monitor</a><a href="#model-overview">CBB overview</a><a href="#cbb-history">CBB history</a><a href="#cbb-shadow-history">Challengers</a><a href="#line-shopping-watchlist">Near-miss watch</a><a href="#research-diagnostics">Diagnostics</a><a href="totals-v4-shadow.html">Totals v4 shadow</a></nav>
+  <nav class="jump" aria-label="Research navigation"><a href="#model-overview">CBB overview</a><a href="#cbb-history">CBB history</a><a href="#cbb-shadow-history">Challengers</a><a href="#line-shopping-watchlist">Near-miss watch</a><a href="#research-diagnostics">Diagnostics</a><a href="totals-v4-shadow.html">Totals v4 shadow</a></nav>
+  <div class="shadow-banner"><strong>Shadow / paper-only models are labeled throughout this page.</strong> Totals v2, Totals v3, availability, and Totals v4 never count in the official combined record.</div>
   <div id="error"></div>
 
   <div class="model-head" style="margin-top:18px">
     <div>
       <div class="model-title">Combined Performance</div>
-      <div class="model-desc">ATS v4 + Totals v1 only. Two entries can share a game; outcomes are not necessarily independent. Paper accounting targets 1u to win per entry at assumed -110 (1.10u risk).</div>
+      <div class="model-desc">ATS v4 + Totals v1 only. Two entries can share a game; outcomes are not necessarily independent. Headline paper profit is flat 1u to win at assumed -110 (1.10u risk). The ledger’s stored profit_units figure uses 1u risked, so a win is +0.9091u and a loss is −1.00u.</div>
     </div>
     <div class="tag">ATS + Totals</div>
   </div>
@@ -178,7 +181,7 @@
       <div class="model-title">Totals — v2 Challenger</div>
       <div class="model-desc">Shadow-only challenger. It scores the same market totals as v1 but cannot create an actionable bet and is excluded from Combined Performance. We are testing whether different shrinkage by feature family improves prospective forecast quality.</div>
     </div>
-    <div class="tag">SHADOW ONLY</div>
+    <div class="tag shadow">SHADOW ONLY · paper</div>
   </div>
   <div class="grid" id="totals-v2-kpis"></div>
 
@@ -231,7 +234,7 @@
     </div>
   </div>
 
-  <div class="model-head"><div><div class="model-title">Totals — v3 Challenger</div><div class="model-desc">Experimental Over-thesis model. Research only, never actionable and excluded from combined results.</div></div><div class="tag">SHADOW ONLY</div></div>
+  <div class="model-head"><div><div class="model-title">Totals — v3 Challenger</div><div class="model-desc">Experimental Over-thesis model. Research only, never actionable and excluded from combined results.</div></div><div class="tag shadow">SHADOW ONLY · paper</div></div>
 <div class="grid" id="totals-v3-kpis"></div>
 <div class="section"><h3>V3 prospective shadow history</h3><p class="desc">Flat 1u to win at assumed -110. Regulation and overtime tracked separately. Latest 100 entries.</p><div class="card table-card"><div class="scroll"><table class="table"><thead><tr><th>Date</th><th>Matchup / side</th><th>Entry</th><th>Official</th><th>Regulation</th><th>OT</th><th>Shadow P/L</th></tr></thead><tbody id="totals-v3-history"></tbody></table></div><div id="totals-v3-history-empty" class="empty" hidden>No v3 shadow entries yet.</div></div></div><p class="lab-foot">Situational v4 is a separate selected-entry cohort: <a href="totals-v4-shadow.html" style="color:var(--blue)">view paper shadow</a>.</p>
 </details><div class="note">Simulated research results, not guarantees or confirmed wagers. “Close” is a snapshot proxy, not a certified closing price. CBB paper P/L is flat 1u to win at assumed -110.</div>
@@ -249,7 +252,7 @@ const cbbToWinSummary=m=>m?.wins==null||m?.losses==null?null:Number(m.wins)-1.1*
 function cards(el,m,kind){
  let arr;
  if(kind==='COMBINED'){
-  arr=[['Total plays',m.entered_plays??0,'ATS + totals entries'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'combined'],['Paper profit',cbbToWinSummary(m)==null?'—':signed(cbbToWinSummary(m),2)+'u','flat 1u to win'],['Paper ROI',pct(m.roi),'return on assumed risk'],['Legacy CLV proxy',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
+  arr=[['Total plays',m.entered_plays??0,'ATS + totals entries'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'combined'],['Paper profit',cbbToWinSummary(m)==null?'—':signed(cbbToWinSummary(m),2)+'u','flat 1u to win'],['Ledger profit',m.profit_units==null?'—':signed(m.profit_units,2)+'u','1u risked at -110'],['Paper ROI',pct(m.roi),'return on 1u risked'],['Legacy CLV proxy',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
  }else if(kind==='ATS'){
   arr=[['Today actionable',m.today_actionable??0,'first qualified lines'],['Today review',m.today_review??0,'neutral/QC'],['Record',`${m.wins??0}-${m.losses??0}${m.pushes?'-'+m.pushes:''}`,'completed'],['Win rate',pct(m.win_pct),'ATS'],['ROI',pct(m.roi),'scanner-entry test'],['Legacy CLV proxy',m.avg_clv_proxy==null?'—':signed(m.avg_clv_proxy),'snapshot proxy']];
  }else{

@@ -7,6 +7,8 @@ on:
       - 'site/health.js'
       - 'site/index.html'
       - 'site/research.html'
+      - 'site/styles.css'
+      - 'site/totals-v4-shadow.html'
       - '.github/scripts/test-health-monitor.cjs'
       - '.github/workflows/cbb-health-monitor.yml'
 permissions:

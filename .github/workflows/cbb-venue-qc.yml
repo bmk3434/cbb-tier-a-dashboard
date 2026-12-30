@@ -12,6 +12,7 @@ on:
       - 'test_dashboard_venue_qc.py'
       - 'venue_qc_exceptions.json'
       - 'site/index.html'
+      - 'site/styles.css'
       - '.github/workflows/cbb-venue-qc.yml'
   workflow_dispatch:
 

@@ -6,101 +6,88 @@
 <meta name="color-scheme" content="dark">
 <meta name="cbb-scan-bridge" content="github-pr-completion-feed-push-test-v3">
 <title>Basketball Playbook | Plays &amp; Records</title>
-<style>
-:root{--bg:#0a1220;--panel:#121e30;--panel2:#17253a;--line:#283750;--text:#e9eef8;--muted:#99aac0;--blue:#80b6ff;--green:#4ad8a0;--red:#ff7d91;--gold:#f4ce80}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:linear-gradient(150deg,#0b1525 2%,#0a1220 42%,#111d30);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;min-height:100vh}
-main{width:min(1190px,100%);padding:30px 20px 70px;margin:auto}
-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:26px}
-.eyebrow{letter-spacing:.15em;color:var(--blue);font-size:11px;font-weight:800;text-transform:uppercase}
-h1{font-size:clamp(30px,4vw,43px);letter-spacing:-.05em;line-height:1.07;margin:10px 0}
-.subtitle{color:var(--muted);margin:0;max-width:650px}
-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-nav a{display:inline-block;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:9px 15px;font-size:12px;font-weight:750;background:rgba(20,34,54,.7)}
-nav a[aria-current=page]{color:#0b1627;background:var(--blue);border-color:var(--blue)}
-nav a:hover{color:var(--text);border-color:var(--blue)}
-.statusbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-radius:14px;border:1px solid var(--line);background:rgba(18,30,48,.65);color:var(--muted);font-size:12px;flex-wrap:wrap;margin:14px 0 24px}
-.statusbar button{font:inherit;cursor:pointer;font-weight:750;color:var(--blue);border:0;background:transparent}
-.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;margin-right:7px}
-h2{font-size:20px;letter-spacing:-.025em;margin:0}
-section{margin-top:30px}
-.sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}
-.caption{font-size:12px;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#season-records .cards{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:940px){#season-records .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){#season-records .cards{grid-template-columns:1fr}}
-.card{border:1px solid var(--line);background:linear-gradient(165deg,var(--panel2),var(--panel));border-radius:17px;padding:18px;min-width:0}
-.card-label{font-size:11px;text-transform:uppercase;letter-spacing:.085em;font-weight:800;color:var(--muted)}
-.metric{font-size:32px;line-height:1.1;font-weight:840;letter-spacing:-.045em;margin:11px 0 4px}
-.metric-sm{font-size:26px}
-.helper{font-size:12px;color:var(--muted)}
-.mini{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:16px;font-size:12px}
-.mini strong{color:var(--text)}
-.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
-.pill{display:inline-block;border:1px solid var(--line);color:var(--muted);padding:3px 8px;border-radius:100px;font-size:10px;letter-spacing:.055em;text-transform:uppercase;font-weight:800;white-space:nowrap}
-.pill.green{color:var(--green);border-color:rgba(74,216,160,.4)}.pill.gold{color:var(--gold);border-color:rgba(244,206,128,.38)}.pill.red{color:var(--red);border-color:rgba(255,125,145,.38)}
-.tablewrap{border:1px solid var(--line);border-radius:17px;overflow:auto;background:var(--panel)}
-table{width:100%;border-collapse:collapse;text-align:left;min-width:780px}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:#152238;color:#b6c4d6;font-weight:800}
-th,td{padding:13px 15px;border-bottom:1px solid var(--line)}
-td{font-size:13px}
-tbody tr:hover{background:#1b2c46}
-tbody tr:last-child td{border-bottom:0}
-.bold{font-weight:760}.subline{font-size:11px;color:var(--muted);margin-top:3px}
-.empty{text-align:center;padding:42px 20px;color:var(--muted);background:rgba(18,30,48,.5);border:1px dashed #344663;border-radius:17px}
-.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:5px}
-.empty a{color:var(--blue)}
-.note{color:var(--muted);font-size:12px;margin-top:12px}
-.error{border:1px solid #8d4052;background:#351923;color:#ffd5df;border-radius:13px;padding:14px;margin:16px 0}
-.footer{border-top:1px solid var(--line);padding-top:20px;margin-top:38px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.footer a{color:var(--blue);text-decoration:none;font-weight:750}
-@media(max-width:940px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}header{flex-direction:column}nav{justify-content:flex-start}}
-@media(max-width:540px){main{padding:22px 13px 45px}.cards{gap:9px}.card{padding:14px}.metric{font-size:28px}.metric-sm{font-size:23px}.statusbar{align-items:flex-start}}
-.manual-scan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.manual-scan a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;background:var(--blue);color:#0b1627;font-weight:800;text-decoration:none;border-radius:10px}.manual-scan small{display:block;color:var(--muted);margin-top:4px}@media(max-width:540px){.manual-scan a{width:100%}}</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
-<header>
-<div>
-<div class="eyebrow">2026–27 · Basketball Playbook</div>
-<h1>Plays &amp; Records</h1>
-<p class="subtitle">One clean view of our qualified plays, results, and units. Model development and backtesting live in the Research Lab.</p>
-</div>
-<nav aria-label="Main navigation">
-<a href="index.html" aria-current="page">Plays &amp; Records</a>
-<a href="research.html">Research Lab</a>
-<a href="health.html">Health Monitor</a>
-<a href="https://app.actionnetwork.com/4zu6/1oebgbs7" target="_blank" rel="noopener noreferrer" aria-label="Open Action Network bet tracker">My Action ↗</a>
-</nav>
+<a class="skip" href="#season-records">Skip to records</a>
+<header class="site-header">
+ <div class="site-header-inner">
+  <a class="brand" href="index.html">
+   <span class="brand-mark" aria-hidden="true">CB</span>
+   <span class="brand-text"><span class="brand-kicker">2026–27 paper book</span><span class="brand-name">Basketball Playbook</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+   <a href="index.html" aria-current="page">Plays &amp; Records</a>
+   <a href="research.html">Research Lab</a>
+   <a href="health.html">Health Monitor</a>
+   <a class="shadow-link" href="totals-v4-shadow.html">Totals v4 shadow</a>
+   <a href="https://app.actionnetwork.com/4zu6/1oebgbs7" target="_blank" rel="noopener noreferrer" aria-label="Open Action Network bet tracker">My Action ↗</a>
+  </nav>
+ </div>
 </header>
+<main>
+<div class="page-head">
+ <div class="eyebrow">Official frozen models · ATS v4 + Totals v1</div>
+ <h1>Plays &amp; Records</h1>
+ <p class="subtitle">Season record, today’s official entries, near-miss watchlist, and graded results. Shadow models stay on the Research Lab and the Totals v4 page.</p>
+</div>
 <div class="statusbar">
- <div><span class="live-dot" aria-hidden="true"></span><span id="feed-status" role="status">Loading live records…</span></div>
+ <div><span class="live-dot" aria-hidden="true"></span><span id="feed-status" role="status">Loading live records…</span> <span id="scan-freshness" class="badge">Scan status pending</span></div>
  <div><span id="last-updated">Latest data pending</span> <button type="button" id="refresh">Reload data</button></div>
 </div>
 <div id="errors" role="alert"></div>
 <div class="manual-scan"><div><strong>Hybrid CBB scanner</strong><small>Auto: 12:05 AM · 7:15 AM · 12:30 PM PT. Manual scans whenever needed. Reload data only reloads saved results.</small><small>GitHub sign-in required: select Run workflow, main branch, leave recovery slot blank, then confirm.</small></div><a id="run-cbb-scan" href="https://github.com/bmk3434/cbb-tier-a-dashboard/actions/workflows/update-dashboard.yml" target="_blank" rel="noopener noreferrer">Run CBB scan ↗</a></div>
-<p class="note" style="margin:0 0 18px">Actual-wager tracking: <a href="https://app.actionnetwork.com/4zu6/1oebgbs7" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:750">View My Action on Action Network ↗</a>. This is an external shared link, not an automatic bet sync. Model results and actual wagers remain separate.</p>
+<p class="note" style="margin:0 0 18px">Actual-wager tracking: <a href="https://app.actionnetwork.com/4zu6/1oebgbs7" target="_blank" rel="noopener noreferrer">View My Action on Action Network ↗</a>. This is an external shared link, not an automatic bet sync. Model results and actual wagers remain separate.</p>
 
 <section aria-labelledby="record-title" id="season-records">
- <div class="sectionhead"><h2 id="record-title">Records at a glance</h2><span class="caption">CBB ATS v4 + Totals v1 · flat 1u to win at assumed -110</span></div>
+ <div class="sectionhead"><h2 id="record-title">Season record</h2><span class="caption">Official ATS v4 + Totals v1 only · paper results, not cash wagers</span></div>
  <div class="cards">
-  <article class="card"><div class="card-label">CBB · Official model entries</div><div class="metric" id="rec-combined">—</div><div class="helper" id="combined-meta">ATS + Totals v1</div><div class="mini"><span>Profit / loss · 1u to win</span><strong id="units-combined">—</strong></div></article>
-  <article class="card"><div class="card-label">CBB · ATS Tier A</div><div class="metric" id="rec-ats">—</div><div class="helper" id="ats-meta">Frozen ATS strategy</div><div class="mini"><span>ROI</span><strong id="roi-ats">—</strong></div><div class="mini"><span>Profit / loss</span><strong id="units-ats">—</strong></div></article>
-  <article class="card"><div class="card-label">CBB · Totals v1</div><div class="metric" id="rec-totals">—</div><div class="helper" id="totals-meta">Over / Under</div><div class="mini"><span>ROI</span><strong id="roi-totals">—</strong></div><div class="mini"><span>Profit / loss</span><strong id="units-totals">—</strong></div></article>
+  <article class="card"><div class="card-label">Combined W–L</div><div class="metric" id="rec-combined">—</div><div class="helper" id="combined-meta">ATS + Totals v1</div><div class="mini"><span>Win rate</span><strong id="winpct-combined">—</strong></div></article>
+  <article class="card"><div class="card-label">Combined units · 1u to win</div><div class="metric" id="units-combined">—</div><div class="helper">Wins +1.00u · losses −1.10u at assumed −110</div><div class="mini"><span>Ledger units · 1u risked</span><strong id="units-combined-risked">—</strong></div></article>
+  <article class="card"><div class="card-label">ATS v4</div><div class="metric" id="rec-ats">—</div><div class="helper" id="ats-meta">Frozen ATS strategy</div><div class="mini"><span>1u to win</span><strong id="units-ats">—</strong></div><div class="mini"><span>ROI on 1u risked</span><strong id="roi-ats">—</strong></div></article>
+  <article class="card"><div class="card-label">Totals v1</div><div class="metric" id="rec-totals">—</div><div class="helper" id="totals-meta">Over / Under</div><div class="mini"><span>1u to win</span><strong id="units-totals">—</strong></div><div class="mini"><span>ROI on 1u risked</span><strong id="roi-totals">—</strong></div></article>
+ </div>
+ <div class="units-explain">
+  <div>
+   <strong>Why two unit figures?</strong>
+   The ledger stores each win as <strong>+0.9091u</strong> and each loss as <strong>−1.00u</strong> because that is profit when <em>1 unit is risked</em> at −110. For 54–30 that stored combined figure is <strong id="ledger-profit-copy">+19.09u</strong>.
+   This dashboard’s headline units use the published paper rule of <strong>flat 1u to win</strong>: a win is +1.00u and a loss is −1.10u, so the same 54–30 record is <strong>+21.00u</strong>.
+   ROI still comes from the ledger’s 1u-risked accounting. Neither figure changes the saved ledger.
+  </div>
  </div>
 </section>
+
+<section aria-labelledby="chart-title" id="units-chart-section">
+ <div class="sectionhead"><h2 id="chart-title">Units over time</h2><span class="caption">Official graded entries only · cumulative paper units</span></div>
+ <article class="card chart-card">
+  <div class="chart-wrap"><canvas id="units-chart" aria-label="Cumulative official units over time"></canvas></div>
+  <p class="note" id="chart-fallback">Chart loads from the same official results as the tables below.</p>
+ </article>
+</section>
+
 <section id="qualified-plays" aria-labelledby="qualified-title">
- <div class="sectionhead"><h2 id="qualified-title">Current qualified plays</h2><span class="caption" id="play-count">Awaiting data</span></div>
+ <div class="sectionhead"><h2 id="qualified-title">Today’s official plays</h2><span class="caption" id="play-count">Awaiting data</span></div>
  <div class="tablewrap" id="plays-wrap" hidden>
-  <table><thead><tr><th>Date</th><th>Model</th><th>Matchup</th><th>Pick</th><th>Entry / latest</th><th>Latest edge</th><th>Confidence / test size</th><th>QC / freshness</th></tr></thead><tbody id="plays-rows"></tbody></table>
+  <table id="plays-table"><thead><tr><th class="sortable" data-sort="date">Date</th><th class="sortable" data-sort="type">Model</th><th class="sortable" data-sort="matchup">Matchup</th><th class="sortable" data-sort="pick">Pick</th><th>Entry / latest</th><th class="sortable" data-sort="edge">Latest edge</th><th>Confidence / test size</th><th>QC / freshness</th></tr></thead><tbody id="plays-rows"></tbody></table>
  </div>
- <div class="empty" id="plays-empty" hidden><strong>No qualified plays currently on the board</strong>Only recorded model entries appear here. Candidate reviews and all shadow forecasts are on the <a href="research.html">Research Lab</a>.</div>
+ <div class="empty" id="plays-empty" hidden><strong>No qualified plays currently on the board</strong>Only recorded model entries appear here. Near-misses are listed below. Shadow forecasts stay on the <a href="research.html">Research Lab</a>.</div>
  <p class="note"><strong>Test sizing (to-win basis, 1u = $100):</strong> HIGH, MEDIUM and LOW TEST all target 1.00u ($100 to win). At an <em>illustrative</em> -110 price, risk would be $110; actual risk depends on verified sportsbook odds. Grades measure model-edge buffer above frozen qualification thresholds (ATS 1.75 points, Totals v1 2.00 points): LOW &lt; 0.50-point buffer, MEDIUM ≥ 0.50, HIGH ≥ 1.00. A QC failure, stale scan (&gt; 3 hours), or started game makes the play <strong>HOLD</strong> regardless of grade. Grades are not calibrated win probabilities. “Qualified” means a model entry, not a confirmed wager. All displayed model P/L assumes flat 1u to win at -110; actual wager prices and cash results are not included.</p>
+</section>
+
+<section id="near-misses" aria-labelledby="near-miss-title">
+ <div class="sectionhead"><h2 id="near-miss-title">Near-miss watchlist</h2><span class="caption" id="near-miss-meta">Watch only · not official plays</span></div>
+ <div class="tablewrap" id="near-miss-wrap" hidden>
+  <table id="near-miss-table"><thead><tr><th>Status</th><th>Game / tip PT</th><th>Watch side</th><th>Scanner line</th><th>Frozen edge</th><th>Gap to rule</th></tr></thead><tbody id="near-miss-rows"></tbody></table>
+ </div>
+ <div class="empty" id="near-miss-empty" hidden><strong>No pre-tip near-misses on this scan</strong>A better line still has to be rescored. These rows never become official entries by themselves.</div>
+ <p class="note">WATCH ONLY. Near-misses sit just short of the frozen ATS v4 or Totals v1 rules. They are not plays and do not count in the season record.</p>
 </section>
 
 <section id="recent-results" aria-labelledby="results-title">
  <div class="sectionhead"><h2 id="results-title">Recent results</h2><span class="caption">Flat 1u to win · assumed -110 · model results, not cash wagers</span></div>
  <div class="tablewrap" id="results-wrap" hidden>
-  <table><thead><tr><th>Date</th><th>Model</th><th>Matchup</th><th>Pick</th><th>Result</th><th>Test grade / size</th><th>P/L at -110</th></tr></thead><tbody id="results-rows"></tbody></table>
+  <table id="results-table"><thead><tr><th class="sortable" data-sort="date">Date</th><th class="sortable" data-sort="type">Model</th><th class="sortable" data-sort="matchup">Matchup</th><th>Pick</th><th class="sortable" data-sort="result">Result</th><th>Test grade / size</th><th class="sortable" data-sort="units">P/L at -110 · 1u to win</th></tr></thead><tbody id="results-rows"></tbody></table>
  </div>
  <div class="empty" id="results-empty" hidden><strong>No graded entries yet</strong>Results will appear when an entered play is settled. Research-model winner predictions do not count as betting results.</div>
 </section>
@@ -110,6 +97,7 @@ tbody tr:last-child td{border-bottom:0}
  <a href="research.html">Explore model tests in Research Lab</a>
 </div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const safe=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -117,7 +105,6 @@ const num=x=>x==null||x===''||!Number.isFinite(Number(x))?null:Number(x);
 const number=(x,d=2)=>num(x)==null?'—':Number(x).toFixed(d);
 const signed=(x,d=2)=>num(x)==null?'—':(Number(x)>=0?'+':'')+Number(x).toFixed(d);
 const fraction=x=>num(x)==null?'—':(100*Number(x)).toFixed(1)+'%';
-const ratio=x=>num(x)==null?'—':Number(x).toFixed(1)+'%';
 const record=s=>(s?.wins??0)+'–'+(s?.losses??0)+((s?.pushes??0)>0?'–'+s.pushes:'');
 const values=x=>x&&typeof x==='object'?Object.values(x):[];
 const pacificDate=()=>{
@@ -130,6 +117,8 @@ function write(id,text){$(id).textContent=text}
 function pill(s,kind=''){return '<span class="pill '+kind+'">'+safe(s)+'</span>'}
 const toWinProfit=r=>r==='W'?1:r==='L'?-1.1:r==='P'?0:null;
 const toWinSummary=m=>m?.wins==null||m?.losses==null?null:Number(m.wins)-1.1*Number(m.losses);
+let unitsChart=null;
+let lastPlays=[], lastResults=[], lastNear=[], lastAll=[];
 function recordCards(cbb){
  const c=cbb?.combined_summary||{},ats=cbb?.summary||{},tot=cbb?.totals_summary||{};
  const yes=!!cbb;
@@ -140,6 +129,9 @@ function recordCards(cbb){
   const profit=toWinSummary(m);
   write('units-'+id,yes&&profit!==null?signed(profit)+'u':'—');
  }
+ write('units-combined-risked',yes&&c.profit_units!=null?signed(c.profit_units)+'u':'—');
+ write('ledger-profit-copy',yes&&c.profit_units!=null?signed(c.profit_units)+'u':'+19.09u');
+ write('winpct-combined',yes?fraction(c.win_pct):'—');
  write('roi-ats',yes?fraction(ats.roi):'—');
  write('roi-totals',yes?fraction(tot.roi):'—');
  write('combined-meta',yes?(c.entered_plays??0)+' recorded entries · '+(c.completed_plays??0)+' graded':'ATS + Totals v1');
@@ -211,34 +203,128 @@ function gather(cbb){
  }
  return all.sort((a,b)=>b.date.localeCompare(a.date)||a.type.localeCompare(b.type));
 }
+function playRow(p){
+ const plan=testPlan(p);
+ const when=p.latestSnapshot?new Date(p.latestSnapshot).toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Not recorded';
+ const edge=plan&&num(p.latestEdge??p.entryEdge)!==null?signed(Math.abs(p.latestEdge??p.entryEdge),2)+' pts':'—';
+ const grade=plan?pill(plan.label,plan.label==='HIGH TEST'?'green':plan.label==='MEDIUM TEST'?'gold':'')+
+  '<div class="subline"><strong>'+plan.units.toFixed(2)+'u</strong> · $'+(TEST_UNIT_DOLLARS*plan.units).toFixed(0)+' to win</div>'+
+  '<div class="subline">-110 example: $'+(TEST_UNIT_DOLLARS*plan.units*1.1).toFixed(2)+' risk</div>':
+  pill('UNGRADED','gold');
+ const state=plan?(plan.canBet?pill('QC PASS','green'):pill('HOLD','red'))+
+  '<div class="subline">'+safe(plan.reason)+'</div><div class="subline">'+safe(when)+' PT · '+safe(p.latestProvider||'No provider')+'</div>':pill('HOLD','red');
+ return '<tr data-date="'+safe(p.date)+'" data-type="'+safe(p.type)+'" data-matchup="'+safe(p.away+' @ '+p.home)+'" data-pick="'+safe(p.pick)+'" data-edge="'+safe(p.latestEdge??p.entryEdge??'')+'"><td>'+safe(dateLabel(p.date))+'</td><td>'+pill(p.type)+
+  '</td><td><span class="bold">'+safe(p.away)+' @ '+safe(p.home)+'</span></td><td class="bold">'+safe(p.pick)+'</td><td>'+
+  safe(p.line)+(p.latestLine!==p.line?'<div class="subline">Now: '+safe(p.latestLine)+'</div>':'')+
+  '</td><td>'+safe(edge)+'</td><td>'+grade+'</td><td>'+state+'</td></tr>';
+}
+function resultRow(p){
+ const w=tierOutcome(p);
+ const tier=w?pill(w.grade,w.grade==='HIGH TEST'?'green':w.grade==='MEDIUM TEST'?'gold':'')+' <small>'+w.units.toFixed(2)+'u to win</small>':'Ungraded / QC';
+ const weighted=p.qcExcluded||p.units===null?'—':signed(p.units)+'u · '+signed(p.units*TEST_UNIT_DOLLARS)+' dollars';
+ const resultClass=p.result==='W'?'result-w':p.result==='L'?'result-l':'';
+ return '<tr data-date="'+safe(p.date)+'" data-type="'+safe(p.type)+'" data-matchup="'+safe(p.away+' @ '+p.home)+'" data-result="'+safe(p.result||'')+'" data-units="'+safe(p.units??'')+'"><td>'+safe(p.date)+'</td><td>'+pill(p.type)+'</td><td>'+safe(p.away)+' @ '+safe(p.home)+'</td><td class="bold">'+safe(p.pick)+' <span class="subline">'+safe(p.line)+(p.qcExcluded?' · QC EXCEPTION':'')+'</span></td><td class="'+resultClass+'">'+pill(p.result,p.result==='W'?'green':p.result==='L'?'red':'')+'</td><td>'+tier+'</td><td class="'+(!p.qcExcluded&&p.units>0?'green':!p.qcExcluded&&p.units<0?'red':'')+'">'+safe(weighted)+'</td></tr>';
+}
 function renderPlays(all){
  const now=pacificDate();
- const active=all.filter(p=>!p.result&&!p.qcExcluded&&p.date>=now).sort((a,b)=>a.date.localeCompare(b.date)||a.type.localeCompare(b.type));
- write('play-count',active.length+' recorded open '+(active.length===1?'entry':'entries'));
- $('plays-wrap').hidden=!active.length;$('plays-empty').hidden=!!active.length;
- $('plays-rows').innerHTML=active.map(p=>{
-  const plan=testPlan(p);
-  const when=p.latestSnapshot?new Date(p.latestSnapshot).toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Not recorded';
-  const edge=plan&&num(p.latestEdge??p.entryEdge)!==null?signed(Math.abs(p.latestEdge??p.entryEdge),2)+' pts':'—';
-  const grade=plan?pill(plan.label,plan.label==='HIGH TEST'?'green':plan.label==='MEDIUM TEST'?'gold':'')+
-   '<div class="subline"><strong>'+plan.units.toFixed(2)+'u</strong> · $'+(TEST_UNIT_DOLLARS*plan.units).toFixed(0)+' to win</div>'+
-   '<div class="subline">-110 example: $'+(TEST_UNIT_DOLLARS*plan.units*1.1).toFixed(2)+' risk</div>':
-   pill('UNGRADED','gold');
-  const state=plan?(plan.canBet?pill('QC PASS','green'):pill('HOLD','red'))+
-   '<div class="subline">'+safe(plan.reason)+'</div><div class="subline">'+safe(when)+' PT · '+safe(p.latestProvider||'No provider')+'</div>':pill('HOLD','red');
-  return '<tr><td>'+safe(dateLabel(p.date))+'</td><td>'+pill(p.type)+
-   '</td><td><span class="bold">'+safe(p.away)+' @ '+safe(p.home)+'</span></td><td class="bold">'+safe(p.pick)+'</td><td>'+
-   safe(p.line)+(p.latestLine!==p.line?'<div class="subline">Now: '+safe(p.latestLine)+'</div>':'')+
-   '</td><td>'+safe(edge)+'</td><td>'+grade+'</td><td>'+state+'</td></tr>';
+ lastPlays=all.filter(p=>!p.result&&!p.qcExcluded&&p.date>=now).sort((a,b)=>a.date.localeCompare(b.date)||a.type.localeCompare(b.type));
+ write('play-count',lastPlays.length+' recorded open '+(lastPlays.length===1?'entry':'entries'));
+ $('plays-wrap').hidden=!lastPlays.length;$('plays-empty').hidden=!!lastPlays.length;
+ $('plays-rows').innerHTML=lastPlays.map(playRow).join('');
+ lastResults=all.filter(p=>p.result==='W'||p.result==='L'||p.result==='P').slice(0,25);
+ $('results-wrap').hidden=!lastResults.length;$('results-empty').hidden=!!lastResults.length;
+ $('results-rows').innerHTML=lastResults.map(resultRow).join('');
+}
+function renderNearMisses(cbb){
+ const data=cbb?.line_shopping_watchlist||null;
+ const today=pacificDate();
+ const body=$('near-miss-rows');
+ if(!data||data.status!=='OK'||data.scan_date!==today){
+  body.innerHTML='';$('near-miss-wrap').hidden=true;$('near-miss-empty').hidden=false;
+  write('near-miss-meta',data&&data.status!=='OK'?'Watchlist unavailable':'Awaiting today’s committed watchlist');
+  return;
+ }
+ lastNear=[
+  ...(data.near_miss_ats||[]).map(x=>({...x,kind:'NEAR QUAL'})),
+  ...(data.near_miss_totals||[]).map(x=>({...x,kind:'NEAR QUAL'})),
+  ...(data.qualified_line_shop_totals||[]).map(x=>({...x,kind:'QUALIFIED · SHOP'}))
+ ].filter(p=>p.start_utc&&Date.parse(p.start_utc)>Date.now())
+  .sort((a,b)=>a.start_utc.localeCompare(b.start_utc)||a.kind.localeCompare(b.kind));
+ write('near-miss-meta',lastNear.length+' pre-tip watch rows · not official plays');
+ $('near-miss-wrap').hidden=!lastNear.length;$('near-miss-empty').hidden=!!lastNear.length;
+ const tipFmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit',hour12:true});
+ body.innerHTML=lastNear.map(p=>{
+  const spread=p.model==='ATS v4';
+  const line=spread?signed(p.scanner_line,1):number(p.scanner_line,1);
+  const gap=p.edge_gap_pts>0?number(p.edge_gap_pts,2)+' pts':(p.underdog_gap_pts>0?number(p.underdog_gap_pts,2)+' pts to +4':'Already qualified');
+  return '<tr><td>'+pill(p.kind,p.kind==='NEAR QUAL'?'gold':'')+'</td><td><span class="bold">'+safe(p.away_team)+' @ '+safe(p.home_team)+'</span><div class="subline">'+safe(tipFmt.format(new Date(p.start_utc)))+' PT</div></td><td>'+safe(p.model)+' · <strong>'+safe(p.side)+'</strong></td><td>'+safe(line)+'</td><td>'+safe(number(p.frozen_edge,2))+'</td><td>'+safe(gap)+'</td></tr>';
  }).join('');
- const graded=all.filter(p=>p.result==='W'||p.result==='L'||p.result==='P').slice(0,25);
- $('results-wrap').hidden=!graded.length;$('results-empty').hidden=!!graded.length;
- $('results-rows').innerHTML=graded.map(p=>{
-  const w=tierOutcome(p);
-  const tier=w?pill(w.grade,w.grade==='HIGH TEST'?'green':w.grade==='MEDIUM TEST'?'gold':'')+' <small>'+w.units.toFixed(2)+'u to win</small>':'Ungraded / QC';
-  const weighted=p.qcExcluded||p.units===null?'—':signed(p.units)+'u · '+signed(p.units*TEST_UNIT_DOLLARS)+' dollars';
-  return '<tr><td>'+safe(p.date)+'</td><td>'+pill(p.type)+'</td><td>'+safe(p.away)+' @ '+safe(p.home)+'</td><td class="bold">'+safe(p.pick)+' <span class="subline">'+safe(p.line)+(p.qcExcluded?' · QC EXCEPTION':'')+'</span></td><td>'+pill(p.result,p.result==='W'?'green':p.result==='L'?'red':'')+'</td><td>'+tier+'</td><td class="'+(!p.qcExcluded&&p.units>0?'green':!p.qcExcluded&&p.units<0?'red':'')+'">'+safe(weighted)+'</td></tr>';
- }).join('');
+}
+function seriesFrom(all){
+ const graded=all.filter(p=>!p.qcExcluded&&(p.result==='W'||p.result==='L'||p.result==='P')).slice().sort((a,b)=>a.date.localeCompare(b.date)||a.type.localeCompare(b.type));
+ let toWin=0,risked=0;
+ const labels=[],a=[],b=[];
+ for(const p of graded){
+  toWin+=toWinProfit(p.result)||0;
+  risked+=p.result==='W'?100/110:p.result==='L'?-1:0;
+  labels.push(p.date);
+  a.push(Number(toWin.toFixed(2)));
+  b.push(Number(risked.toFixed(2)));
+ }
+ return {labels,toWin:a,risked:b};
+}
+function renderChart(all){
+ const canvas=$('units-chart');
+ const fallback=$('chart-fallback');
+ if(!canvas||typeof Chart==='undefined'){
+  fallback.hidden=false;
+  fallback.textContent='Units chart library did not load. The season cards and tables still show the same official numbers.';
+  return;
+ }
+ const s=seriesFrom(all);
+ if(!s.labels.length){
+  fallback.hidden=false;
+  fallback.textContent='No graded official entries yet.';
+  return;
+ }
+ fallback.hidden=true;
+ const data={labels:s.labels,datasets:[
+  {label:'1u to win',data:s.toWin,borderColor:'#3ee0b0',backgroundColor:'rgba(62,224,176,.12)',tension:.2,fill:true,pointRadius:0},
+  {label:'1u risked (ledger)',data:s.risked,borderColor:'#7eb6ff',backgroundColor:'transparent',tension:.2,pointRadius:0}
+ ]};
+ if(unitsChart){unitsChart.data=data;unitsChart.update();return;}
+ unitsChart=new Chart(canvas,{type:'line',data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#c5d2e3'}}},scales:{x:{ticks:{color:'#9aabc0',maxTicksLimit:8},grid:{color:'rgba(42,56,76,.6)'}},y:{ticks:{color:'#9aabc0'},grid:{color:'rgba(42,56,76,.6)'}}}}});
+}
+function sortTable(table,key,dir){
+ const body=table.tBodies[0];
+ const rows=[...body.rows];
+ rows.sort((a,b)=>{
+  const av=a.dataset[key]??'', bv=b.dataset[key]??'';
+  const an=Number(av), bn=Number(bv);
+  const cmp=Number.isFinite(an)&&Number.isFinite(bn)&&av!==''&&bv!==''?an-bn:String(av).localeCompare(String(bv));
+  return dir==='descending'?-cmp:cmp;
+ });
+ rows.forEach(r=>body.appendChild(r));
+}
+function bindSort(tableId){
+ const table=$(tableId); if(!table)return;
+ table.querySelectorAll('th.sortable').forEach(th=>{
+  th.addEventListener('click',()=>{
+   const next=th.getAttribute('aria-sort')==='ascending'?'descending':'ascending';
+   table.querySelectorAll('th.sortable').forEach(x=>x.removeAttribute('aria-sort'));
+   th.setAttribute('aria-sort',next);
+   sortTable(table,th.dataset.sort,next);
+  });
+ });
+}
+function freshnessBadge(status){
+ const el=$('scan-freshness');
+ if(!status||!status.last_updated_pt){el.textContent='Scan unknown';el.className='badge gold';return;}
+ const ageH=(Date.now()-Date.parse(status.last_updated_pt))/3600000;
+ const same=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(status.last_updated_pt))===pacificDate();
+ if(status.status!=='OK'){el.textContent='Scan review';el.className='badge red';return;}
+ if(!same||ageH>3){el.textContent='Scan stale';el.className='badge gold';return;}
+ el.textContent='Scan fresh';el.className='badge green';
 }
 async function loadJSON(path){
  const response=await fetch(path,{cache:'no-store'});
@@ -247,16 +333,19 @@ async function loadJSON(path){
 }
 async function refresh(){
  $('refresh').disabled=true;
- const [c]=await Promise.allSettled([loadJSON('data/state.json')]);
+ const [c,st]=await Promise.allSettled([loadJSON('data/state.json'),loadJSON('data/scan-status.json')]);
  const cbb=c.status==='fulfilled'?c.value:null;
  const errors=[];
  if(!cbb)errors.push('CBB feed unavailable');
  $('errors').innerHTML=errors.length?'<div class="error">'+safe(errors.join(' · '))+' — available information is shown below.</div>':'';
  $('feed-status').textContent=errors.length?'CBB feed unavailable':'CBB feed connected';
+ freshnessBadge(st.status==='fulfilled'?st.value:null);
  recordCards(cbb);
  const all=gather(cbb);
+ lastAll=all;
  renderPlays(all);
- 
+ renderNearMisses(cbb);
+ renderChart(all);
  const a=cbb?.last_updated_pt;
  const detail=[];
  if(a)detail.push('CBB '+new Date(a).toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
@@ -266,6 +355,7 @@ async function refresh(){
 const researchHashes=new Set(['#combined-kpis','#ats-kpis','#totals-kpis','#totals-v2-kpis','#totals-v3-kpis']);
 if(researchHashes.has(location.hash))location.replace('research.html'+location.hash);
 $('refresh').addEventListener('click',refresh);
+bindSort('plays-table');bindSort('results-table');
 refresh();setInterval(refresh,300000);
 </script>
 </body>
