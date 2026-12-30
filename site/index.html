@@ -68,7 +68,7 @@ tbody tr:last-child td{border-bottom:0}
 <nav aria-label="Main navigation">
 <a href="index.html" aria-current="page">Plays &amp; Records</a>
 <a href="research.html">Research Lab</a>
-<a href="health.html">Health Monitor</a><a href="darts.html">Darts</a>
+<a href="health.html">Health Monitor</a>
 <a href="https://app.actionnetwork.com/4zu6/1oebgbs7" target="_blank" rel="noopener noreferrer" aria-label="Open Action Network bet tracker">My Action ↗</a>
 </nav>
 </header>
@@ -263,7 +263,7 @@ async function refresh(){
  write('last-updated',detail.length?'Updated '+detail.join(' · ')+' PT':'No recent update');
  $('refresh').disabled=false;
 }
-const researchHashes=new Set(['#nba-live-trial','#nba-lab','#nba-scanner','#nba-history-body','#nba-v2-kpis','#nba-model-kpis','#combined-kpis','#ats-kpis','#totals-kpis','#totals-v2-kpis','#totals-v3-kpis']);
+const researchHashes=new Set(['#combined-kpis','#ats-kpis','#totals-kpis','#totals-v2-kpis','#totals-v3-kpis']);
 if(researchHashes.has(location.hash))location.replace('research.html'+location.hash);
 $('refresh').addEventListener('click',refresh);
 refresh();setInterval(refresh,300000);

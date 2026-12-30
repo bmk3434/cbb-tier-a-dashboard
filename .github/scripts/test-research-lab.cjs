@@ -9,7 +9,7 @@ const elements=new Map(ids.map(id=>[id,{innerHTML:'',textContent:'',hidden:false
 let current=state;
 const ctx=vm.createContext({console,document:{getElementById(id){assert.ok(elements.has(id),'unknown DOM id '+id);return elements.get(id)}},fetch:async()=>({ok:true,json:async()=>current}),Date,Intl,location:{hash:''},window:{addEventListener(){}},setInterval(){}});
 let js=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n');
-js=js.replace(/\bnbaInit\(\);\s*\n\s*boot\(\);setInterval\(boot,300000\);window\.addEventListener\('hashchange',openResearchHash\);openResearchHash\(\);/,'');
+js=js.replace(/boot\(\);setInterval\(boot,300000\);window\.addEventListener\('hashchange',openResearchHash\);openResearchHash\(\);/,'');
 vm.runInContext(js,ctx);
 const get=id=>elements.get(id).innerHTML;
 const rows=id=>(get(id).match(/<tr>/g)||[]).length;

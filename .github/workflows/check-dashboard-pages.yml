@@ -47,7 +47,8 @@ jobs:
           main = Path("site/index.html").read_text(encoding="utf-8")
           lab = Path("site/research.html").read_text(encoding="utf-8")
           state = json.loads(Path("site/data/state.json").read_text(encoding="utf-8"))
-          nba = json.loads(Path("site/data/nba_plays.json").read_text(encoding="utf-8"))
+          runs = json.loads(Path("site/data/scan-runs.json").read_text(encoding="utf-8"))
+          status = json.loads(Path("site/data/scan-status.json").read_text(encoding="utf-8"))
           assert 'id="season-records"' in main
           assert 'id="run-cbb-scan"' in main and 'actions/workflows/update-dashboard.yml' in main
           assert 'Reload data' in main
@@ -55,14 +56,15 @@ jobs:
           assert 'id="recent-results"' in main
           assert 'research.html' in main
           assert 'index.html' in lab
-          assert 'id="nba-live-trial"' in lab
-          assert 'id="nba-scanner"' in lab
+          assert 'darts.html' not in main and 'darts.html' not in lab
+          assert 'nba-live-trial' not in lab and 'nba-scanner' not in lab
           assert 'id="ats-kpis"' in lab
           assert 'id="totals-kpis"' in lab
           assert 'id="totals-v2-kpis"' in lab
           assert 'id="totals-v3-kpis"' in lab
           assert 'combined_summary' in state and 'totals_summary' in state
-          assert 'plays' in nba and 'summary' in nba
+          assert isinstance(runs.get("runs"), list) and runs["runs"]
+          assert status.get("last_updated_pt") and status.get("status")
           for label,page in (("home",main),("lab",lab),("shadow",Path("site/totals-v4-shadow.html").read_text(encoding="utf-8"))):
               scripts = re.findall(r'<script[^>]*>(.*?)</script>',page,flags=re.S)
               assert scripts, f"No inline scripts in {label}"

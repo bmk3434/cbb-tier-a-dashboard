@@ -24,6 +24,9 @@ on:
       - 'cbb_public_file_guard.py'
       - 'test_cbb_infrastructure.py'
       - 'cbb_ledger_integrity.py'
+      - 'data/scan-runs.json'
+      - 'site/data/scan-runs.json'
+      - 'site/data/scan-status.json'
       - 'test_cbb_phase2_integrity.py'
       - 'cbb_leakage_audit.py'
       - 'cbb_actual_reconciliation.py'
@@ -255,7 +258,7 @@ jobs:
           set -euo pipefail
           git config user.name "cbb-dashboard-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Concurrent CBB/NBA commits and retries can advance main mid-scan.
+          # Concurrent commits and retries can advance main mid-scan.
           # Never rebase two independently generated JSON ledgers: overlapping
           # snapshots conflict, and blindly resolving them could lose entries.
           # Instead regenerate from the latest committed state using the
@@ -273,7 +276,7 @@ jobs:
               git reset --hard origin/main
               python dashboard_sync.py "$CBB_TARGET_DATE"
             fi
-            git add data/state.json site/data/state.json neutral_overrides.csv
+            git add data/state.json site/data/state.json data/scan-runs.json site/data/scan-runs.json data/scan-status.json site/data/scan-status.json neutral_overrides.csv
             if git diff --cached --quiet; then
               echo "Dashboard state already current; nothing to commit."
               pushed=1

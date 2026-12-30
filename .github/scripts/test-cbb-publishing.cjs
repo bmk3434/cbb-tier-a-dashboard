@@ -65,3 +65,41 @@ test('reports saved scans separately and never calls stale or failed data fresh'
   assert.match(body, /SKIPPED_KENPOM_ARCHIVE/);
   assert.match(body, /STALE_OR_UNVERIFIED/);
 });
+
+test('reads the small scan-status file and can fall back when GitHub omits large file content', async () => {
+  const now = new Date().toISOString();
+  Object.assign(process.env, {
+    CBB_JOB_STATUS: 'success', CBB_SCANNER_OUTCOME: 'success', CBB_SYNC_OUTCOME: 'success',
+    CBB_COMMIT_OUTCOME: 'success', CBB_SKIPPED: 'false', CBB_TARGET_DATE: now.slice(0, 10), GITHUB_RUN_ATTEMPT:'2'
+  });
+  let body;
+  const status = {
+    status: 'OK', last_updated_pt: now, date: now.slice(0, 10), timestamp_pt: now,
+    workflow_run_id: '123', workflow_run_attempt: '2'
+  };
+  const github = { rest: {
+    repos: { getContent: async ({ path, mediaType }) => {
+      if (path === 'site/data/scan-status.json') {
+        if (mediaType?.format === 'raw') return { data: JSON.stringify(status) };
+        return { data: { content: Buffer.from(JSON.stringify(status)).toString('base64'), encoding: 'base64' } };
+      }
+      return { data: { content: '', encoding: 'none', size: 1354474, sha: 'abc' } };
+    } },
+    git: { getBlob: async () => { throw new Error('status file should be enough'); } },
+    actions: { getWorkflowRun: async () => ({ data: { run_started_at: now } }) },
+    issues: { createComment: async args => { body = args.body; } }
+  } };
+  await signal({ github, context, core });
+  assert.match(body, /FRESH_COMMITTED_STATE/);
+  assert.doesNotMatch(body, /Data read error/);
+
+  const oversized = { status: 'OK', last_updated_pt: now, runs: [{ date: now.slice(0, 10), timestamp_pt: now, workflow_run_id: '123', workflow_run_attempt: '2' }] };
+  github.rest.repos.getContent = async ({ path, mediaType }) => {
+    if (path === 'site/data/scan-status.json') throw Object.assign(new Error('missing'), { status: 404 });
+    if (mediaType?.format === 'raw') return { data: JSON.stringify(oversized) };
+    return { data: { content: '', encoding: 'none', size: 1354474, sha: 'abc' } };
+  };
+  await signal({ github, context, core });
+  assert.match(body, /FRESH_COMMITTED_STATE/);
+  assert.doesNotMatch(body, /state.json has no content/);
+});

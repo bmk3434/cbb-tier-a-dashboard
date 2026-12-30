@@ -1,3 +1,61 @@
+function decodeContent(data) {
+  if (data == null) return '';
+  if (typeof data === 'string') return data;
+  if (Buffer.isBuffer(data)) return data.toString('utf8');
+  if (data instanceof ArrayBuffer) return Buffer.from(data).toString('utf8');
+  if (ArrayBuffer.isView(data)) return Buffer.from(data.buffer, data.byteOffset, data.byteLength).toString('utf8');
+  if (typeof data.content === 'string' && data.content) {
+    const encoding = data.encoding || 'base64';
+    return encoding === 'base64' ? Buffer.from(data.content, 'base64').toString('utf8') : data.content;
+  }
+  return '';
+}
+
+async function readRepoJson({ github, owner, repo, path, ref }) {
+  const errors = [];
+  try {
+    const raw = await github.rest.repos.getContent({
+      owner, repo, path, ref, mediaType: { format: 'raw' }
+    });
+    const text = decodeContent(raw.data);
+    if (text) return JSON.parse(text);
+    errors.push(path + ' raw read was empty');
+  } catch (e) {
+    errors.push(path + ' raw read failed: ' + String(e.message || e).slice(0, 120));
+  }
+  try {
+    const meta = await github.rest.repos.getContent({ owner, repo, path, ref });
+    const encoded = decodeContent(meta.data);
+    if (encoded) return JSON.parse(encoded);
+    if (meta.data && meta.data.sha && github.rest.git && github.rest.git.getBlob) {
+      const blob = await github.rest.git.getBlob({ owner, repo, file_sha: meta.data.sha });
+      const text = decodeContent(blob.data);
+      if (text) return JSON.parse(text);
+      errors.push(path + ' blob had no content');
+    } else {
+      errors.push(path + ' has no content');
+    }
+  } catch (e) {
+    errors.push(path + ' metadata/blob read failed: ' + String(e.message || e).slice(0, 120));
+  }
+  throw new Error(errors.join('; ').slice(0, 180));
+}
+
+function evidenceFromStatus(status) {
+  if (!status || typeof status !== 'object') return null;
+  if (!status.last_updated_pt || !status.workflow_run_id || !status.date) return null;
+  return {
+    status: status.status,
+    last_updated_pt: status.last_updated_pt,
+    runs: [{
+      date: status.date,
+      timestamp_pt: status.timestamp_pt || status.last_updated_pt,
+      workflow_run_id: status.workflow_run_id,
+      workflow_run_attempt: status.workflow_run_attempt
+    }]
+  };
+}
+
 module.exports = async ({ github, context, core }) => {
   const { owner, repo } = context.repo;
   const issue_number = 4; // Dedicated draft PR: automation event feed
@@ -11,11 +69,19 @@ module.exports = async ({ github, context, core }) => {
   let state = null;
   let readError = '';
   try {
-    const response = await github.rest.repos.getContent({
-      owner, repo, path: 'site/data/state.json', ref: 'main'
-    });
-    if (!response.data.content) throw new Error('state.json has no content');
-    state = JSON.parse(Buffer.from(response.data.content, 'base64').toString('utf8'));
+    try {
+      state = evidenceFromStatus(await readRepoJson({
+        github, owner, repo, path: 'site/data/scan-status.json', ref: 'main'
+      }));
+    } catch (statusError) {
+      core.warning('Scan status file unavailable, falling back to state.json: ' + String(statusError.message || statusError));
+    }
+    if (!state) {
+      state = await readRepoJson({
+        github, owner, repo, path: 'site/data/state.json', ref: 'main'
+      });
+    }
+    if (!state) throw new Error('scan status has no content');
   } catch (e) { readError = String(e.message || e).slice(0, 180); }
   let sourceRun = {};
   try {
@@ -75,3 +141,5 @@ module.exports = async ({ github, context, core }) => {
     throw err;
   }
 };
+
+module.exports.readRepoJson = readRepoJson;

@@ -1,7 +1,7 @@
 """Offline recovery drill: never reset main or replace a live ledger."""
 import hashlib,json,subprocess,tempfile
 from pathlib import Path
-from cbb_ledger_integrity import load_pair,strict_json,validate,preserve,write_pair,KEYS
+from cbb_ledger_integrity import load_pair,strict_json,validate,preserve,write_pair,KEYS,attach_runs
 def fingerprint(s):
     return hashlib.sha256(json.dumps(s,sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
 def restore_to_scratch(backup, reference, directory):
@@ -13,13 +13,24 @@ def restore_to_scratch(backup, reference, directory):
     restored=load_pair(a,b)
     if fingerprint(restored)!=fingerprint(reference):raise ValueError("restoration verification failed")
     return restored
+def committed_state(root, sha, state_path, runs_path):
+    state=validate(strict_json(subprocess.check_output(["git","-C",str(root),"show",sha+":"+state_path])))
+    runs_file=Path(root)/runs_path
+    if runs_file.exists():
+        raw=subprocess.check_output(["git","-C",str(root),"show",sha+":"+runs_path])
+        payload=strict_json(raw.decode())
+        runs=payload.get("runs") if isinstance(payload,dict) else payload
+        if not isinstance(runs,list):
+            raise ValueError("invalid committed scan-runs")
+        state=attach_runs(state, runs)
+    return state
 def drill(root="."):
     root=Path(root)
     live=load_pair(root/"data/state.json",root/"site/data/state.json")
     def git(*args):return subprocess.check_output(["git","-C",str(root),*args])
     sha=git("rev-parse","HEAD").decode().strip()
-    a=validate(strict_json(git("show",sha+":data/state.json")))
-    b=validate(strict_json(git("show",sha+":site/data/state.json")))
+    a=committed_state(root, sha, "data/state.json", "data/scan-runs.json")
+    b=committed_state(root, sha, "site/data/state.json", "site/data/scan-runs.json")
     if a!=b:raise ValueError("committed copies differ")
     with tempfile.TemporaryDirectory() as tmp:
         d=Path(tmp)
