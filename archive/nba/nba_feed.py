@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 from nba_predictor import read_model, advance_state, enrich_upcoming
 
 ROOT = Path(__file__).resolve().parent
-FEED = ROOT / "site" / "data" / "nba_plays.json"
+FEED = ROOT / "data" / "nba_plays.json"
 ET = ZoneInfo("America/New_York")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 ODDS = "https://api.the-odds-api.com/v4/sports/basketball_nba/odds/"

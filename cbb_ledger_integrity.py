@@ -3,6 +3,7 @@ import json,math,os
 from datetime import datetime
 from pathlib import Path
 KEYS=("plays","totals_plays","totals_v2_plays","totals_v3_plays")
+RUNS_KEPT_IN_STATE=1
 def stamp(x):
     t=datetime.fromisoformat(x.replace("Z","+00:00"))
     if t.tzinfo is None:raise ValueError("naive timestamp")
@@ -30,10 +31,68 @@ def validate(s):
             if p.get("bet_side") not in (("Home","Away") if key=="plays" else ("Over","Under")):raise ValueError("invalid entry side")
             if key=="plays" and p.get("bet_team")!=p["home_team" if p["bet_side"]=="Home" else "away_team"]:raise ValueError("ATS selected team mismatch")
     return s
+def sidecar_paths(state_path):
+    path=Path(state_path)
+    if path.name!="state.json":
+        return None
+    return path.with_name("scan-runs.json"), path.with_name("scan-status.json")
+def slim_state(s):
+    out=dict(s)
+    runs=list(s.get("runs") or [])
+    out["runs"]=runs[-RUNS_KEPT_IN_STATE:]
+    return out
+def scan_status_from_state(s):
+    last=(s.get("runs") or [None])[-1] or {}
+    return {
+        "status": s.get("status"),
+        "last_updated_pt": s.get("last_updated_pt"),
+        "date": last.get("date"),
+        "timestamp_pt": last.get("timestamp_pt") or s.get("last_updated_pt"),
+        "workflow_run_id": last.get("workflow_run_id"),
+        "workflow_run_attempt": last.get("workflow_run_attempt"),
+        "workflow_trigger": last.get("workflow_trigger"),
+        "scan_slot_pt": last.get("scan_slot_pt"),
+    }
+def read_runs_sidecar(path):
+    payload=strict_json(Path(path).read_text())
+    runs=payload.get("runs") if isinstance(payload,dict) else payload
+    if not isinstance(runs,list):
+        raise ValueError("invalid scan-runs file")
+    return runs
+def attach_runs(state, runs):
+    if state.get("runs") and runs and state["runs"][-1]!=runs[-1]:
+        raise ValueError("scan-runs disagree with committed state")
+    attached=dict(state)
+    attached["runs"]=runs
+    return attached
+def write_json(path, obj):
+    dest=Path(path)
+    raw=json.dumps(obj,indent=2,allow_nan=False)+"\n"
+    tmp=dest.with_suffix(dest.suffix+".tmp")
+    tmp.write_text(raw,encoding="utf-8")
+    os.replace(tmp,dest)
 def load_pair(a,b):
     x=validate(strict_json(Path(a).read_text()))
     y=validate(strict_json(Path(b).read_text()))
     if x!=y:raise ValueError("state copies differ")
+    side_a,side_b=sidecar_paths(a),sidecar_paths(b)
+    if side_a and side_b:
+        runs_a,status_a=side_a
+        runs_b,status_b=side_b
+        present=[p.exists() for p in (runs_a,runs_b,status_a,status_b)]
+        if any(present) and not all(p.exists() for p in (runs_a,runs_b)):
+            raise ValueError("scan-runs copies missing")
+        if runs_a.exists() and runs_b.exists():
+            left,right=read_runs_sidecar(runs_a),read_runs_sidecar(runs_b)
+            if left!=right:raise ValueError("scan-runs copies differ")
+            x=attach_runs(x,left)
+            y=attach_runs(y,right)
+            if x!=y:raise ValueError("state copies differ")
+        if status_a.exists() and status_b.exists():
+            if strict_json(status_a.read_text())!=strict_json(status_b.read_text()):
+                raise ValueError("scan-status copies differ")
+        elif status_a.exists() or status_b.exists():
+            raise ValueError("scan-status copies missing")
     return x
 def preserve(old,new):
     for key in KEYS:
@@ -46,9 +105,18 @@ def preserve(old,new):
                 if p.get(field)!=q.get(field):raise ValueError("frozen entry changed: "+field)
 def write_pair(a,b,s):
     validate(s)
-    raw=json.dumps(s,indent=2,allow_nan=False)+"\n"
+    live=sidecar_paths(a) and sidecar_paths(b)
+    payload=slim_state(s) if live else s
+    raw=json.dumps(payload,indent=2,allow_nan=False)+"\n"
     for dest in (Path(a),Path(b)):
         tmp=dest.with_suffix(".json.tmp");tmp.write_text(raw,encoding="utf-8");os.replace(tmp,dest)
+    if live:
+        runs_doc={"version":1,"runs":s["runs"]}
+        status=scan_status_from_state(s)
+        for state_path in (Path(a),Path(b)):
+            runs_path,status_path=sidecar_paths(state_path)
+            write_json(runs_path, runs_doc)
+            write_json(status_path, status)
 def match_row(p,r):
     for a,b in (("game_id","Game_ID"),("game_date","Game_Date"),("home_team","Home_Team"),("away_team","Away_Team")):
         if str(p.get(a))!=str(r.get(b)):raise ValueError("candidate identity changed")

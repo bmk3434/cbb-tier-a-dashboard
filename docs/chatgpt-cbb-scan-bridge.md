@@ -9,6 +9,14 @@ webhooks, API keys, paid integrations, or model source changes are needed.
 It runs even after an earlier scanner/save step fails (`always()`);
 failure of the notification step does not fail the scanner.
 
+The completion check first reads the small committed file
+`site/data/scan-status.json` (latest scan time, run id, attempt, and status).
+If that file is missing, it reads `site/data/state.json` through GitHub's raw
+or blob API so a ledger larger than 1 MB can still be verified. The older
+contents API returns no file body above 1 MB, which is why notices previously
+reported `STALE_OR_UNVERIFIED` with `state.json has no content` even after a
+successful scan.
+
 ## One-time ChatGPT Work connection (must be completed in the ChatGPT UI)
 
 1. In ChatGPT, open **Work** and verify that the connected GitHub account
@@ -22,8 +30,9 @@ failure of the notification step does not fail the scanner.
 5. Use this task prompt:
 
 > For each new `CBB_SCAN_COMPLETED` comment on PR #4, independently read the
-> source GitHub Actions run and latest committed `site/data/state.json` from
-> main. Always report success, failure, skipped scan or stale state accurately.
+> source GitHub Actions run, latest committed `site/data/scan-status.json`, and
+> `site/data/state.json` from main. Always report success, failure, skipped scan
+> or stale state accurately.
 > Do not report PASS on a failed/delayed scan. For successful, fresh runs,
 > check date-local, not-yet-started ATS v4 and Totals v1 plays. Enforce frozen
 > qualification edges (ATS 1.75, totals 2.00), KenPom FanMatch venue, neutral

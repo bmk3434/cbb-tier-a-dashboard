@@ -96,7 +96,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add data/state.json site/data/state.json
+          git add data/state.json site/data/state.json data/scan-runs.json site/data/scan-runs.json data/scan-status.json site/data/scan-status.json
           if [ -f site/data/totals-v4-shadow.json ]; then git add site/data/totals-v4-shadow.json; fi
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name cbb-settlement-bot

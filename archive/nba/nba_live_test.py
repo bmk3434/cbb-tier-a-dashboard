@@ -14,7 +14,7 @@ from pathlib import Path
 
 START = date(2026, 10, 26)
 END = date(2026, 11, 26)  # Inclusive game dates, Eastern Time
-LEDGER_PATH = Path(__file__).resolve().parent / "site" / "data" / "nba_live_test.json"
+LEDGER_PATH = Path(__file__).resolve().parent / "data" / "nba_live_test.json"
 MAX_ROWS = 700
 
 def parse_dt(v):
