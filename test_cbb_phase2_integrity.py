@@ -2,7 +2,7 @@ import copy,json,tempfile,unittest
 from pathlib import Path
 from datetime import date,datetime,timezone
 from cbb_history_integrity import bounds,envelope,read,audit
-from cbb_ledger_integrity import load_pair,preserve,validate
+from cbb_ledger_integrity import load_pair,load_ledger,preserve,validate
 class Integrity(unittest.TestCase):
     def test_pacific_and_checksum(self):
         day=date(2026,12,5);now=datetime(2026,12,6,15,tzinfo=timezone.utc)
@@ -36,7 +36,7 @@ class Integrity(unittest.TestCase):
         with self.assertRaises(ValueError):validate(q)
     def test_committed_state_pair(self):
         root=Path(__file__).resolve().parent
-        state=load_pair(root/"data/state.json",root/"site/data/state.json")
+        state=load_ledger(root)
         self.assertGreater(len(state["runs"]),0)
         preserve(state,copy.deepcopy(state))
 if __name__=="__main__":unittest.main()

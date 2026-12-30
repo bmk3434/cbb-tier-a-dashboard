@@ -55,8 +55,8 @@ def as_bool(v: Any) -> bool:
 
 
 def load_state() -> Dict[str, Any]:
-    from cbb_ledger_integrity import load_pair
-    return load_pair(STATE_PATH, SITE_STATE_PATH)
+    from cbb_ledger_integrity import load_ledger
+    return load_ledger(ROOT)
 
 
 def read_csv(path: Path) -> List[Dict[str, str]]:
@@ -687,6 +687,7 @@ def build_line_shopping_watchlist(target_date: str) -> Dict[str, Any]:
         "near_miss_ats": [],
         "near_miss_totals": [],
         "qualified_line_shop_totals": [],
+        "counts": {"near_miss_ats": 0, "near_miss_totals": 0, "qualified_line_shop_totals": 0},
         "disclaimer": "WATCH ONLY. Indicative better lines, not playable-to prices. A real offered line requires fresh source/price, a frozen-model rescore, and independent QC. No automatic HIGH/MEDIUM promotion.",
     }
     if not path.exists():
@@ -1016,7 +1017,7 @@ def main() -> int:
         target = sys.argv[1]
 
     import copy
-    from cbb_ledger_integrity import preserve, write_pair
+    from cbb_ledger_integrity import preserve, write_ledger
     state = load_state()
     prior_state = copy.deepcopy(state)
     from cbb_ledger_integrity import quarantine_conflict
@@ -1088,8 +1089,9 @@ def main() -> int:
         state["market_coverage"] = {"status":"INVALID_MARKET_CAPTURE","date":target}
     state["line_shopping_watchlist"] = build_line_shopping_watchlist(target)
     watch=state["line_shopping_watchlist"]
+    watch.setdefault("counts", {})
     for k in ("near_miss_ats","near_miss_totals","qualified_line_shop_totals"):
-        watch[k]=[p for p in watch[k] if p["game_id"] not in state.get("schedule_quarantine",{})]
+        watch[k]=[p for p in watch.get(k) or [] if p["game_id"] not in state.get("schedule_quarantine",{})]
         watch["counts"][k]=len(watch[k])
     state["schedule_quarantine_status"]={"held_games":len(state.get("schedule_quarantine",{})),"status":"REVIEW" if state.get("schedule_quarantine") else "CLEAR"}
     from cbb_qualification_funnel import read_report
@@ -1148,7 +1150,7 @@ def main() -> int:
     state["challenger_promotion"]=review_challengers(state.get("prospective_validation_days",{}),now_pt().date().isoformat())
     state["paper_risk_drift"]=paper_report(state)
     preserve(prior_state, state)
-    write_pair(STATE_PATH, SITE_STATE_PATH, state)
+    write_ledger(state, ROOT)
     print(f"Dashboard sync: ATS {created} new / {settled} settled; Totals v1 {totals_created} new / {totals_settled} settled; Totals v2 shadow {totals_v2_created} new / {totals_v2_settled} settled; Totals v3 shadow {totals_v3_created} new / {totals_v3_settled} settled; regulation audits {regulation_audited}.")
     print(f"ATS tracked: {state['summary']['tracked_candidates']} | Totals v1 tracked: {state['totals_summary']['tracked_candidates']} | Totals v2 shadow tracked: {state['totals_v2_summary']['tracked_candidates']} | Totals v3 shadow tracked: {state['totals_v3_summary']['tracked_candidates']} | Combined entered: {state['combined_summary']['entered_plays']}")
     return 0

@@ -10,8 +10,8 @@ It runs even after an earlier scanner/save step fails (`always()`);
 failure of the notification step does not fail the scanner.
 
 The completion check first reads the small committed file
-`site/data/scan-status.json` (latest scan time, run id, attempt, and status).
-If that file is missing, it reads `site/data/state.json` through GitHub's raw
+`data/scan-status.json` (latest scan time, run id, attempt, and status).
+If that file is missing, it reads `data/state.json` through GitHub's raw
 or blob API so a ledger larger than 1 MB can still be verified. The older
 contents API returns no file body above 1 MB, which is why notices previously
 reported `STALE_OR_UNVERIFIED` with `state.json has no content` even after a
@@ -30,8 +30,8 @@ successful scan.
 5. Use this task prompt:
 
 > For each new `CBB_SCAN_COMPLETED` comment on PR #4, independently read the
-> source GitHub Actions run, latest committed `site/data/scan-status.json`, and
-> `site/data/state.json` from main. Always report success, failure, skipped scan
+> source GitHub Actions run, latest committed `data/scan-status.json`, and
+> `data/state.json` from main. Always report success, failure, skipped scan
 > or stale state accurately.
 > Do not report PASS on a failed/delayed scan. For successful, fresh runs,
 > check date-local, not-yet-started ATS v4 and Totals v1 plays. Enforce frozen
@@ -39,7 +39,7 @@ successful scan.
 > spread-orientation checks, actual entry/current provider, timestamp and line
 > age, and QC. Exclude missing/stale/started/QC-failed plays. Grade HIGH if
 > edge buffer >=1 point; MEDIUM if buffer >=0.5; LOW otherwise. Test targets:
-> HIGH 1u ($100 to win), MEDIUM 0.5u ($50 to win), LOW 0.25u ($25 to win).
+> HIGH, MEDIUM, and LOW all use 1.00u ($100 to win), matching the dashboard.
 > When live odds are not independently verified, do not imply they are;
 > illustrate risk conditionally at -110 or -115 and never invent playable-to
 > prices. Keep ATS/Totals v1 separate from Totals v2/v3 shadow and from the

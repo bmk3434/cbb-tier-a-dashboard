@@ -70,11 +70,8 @@ def main():
     if repo.get("full_name")!=DEST or repo.get("private") is not True or repo.get("default_branch")!="main":
         raise ValueError("private destination required")
     # Fail closed instead of using load_state's empty-ledger fallback.
-    raw=ds.STATE_PATH.read_text(encoding="utf-8")
-    if json.loads(raw)!=json.loads(ds.SITE_STATE_PATH.read_text(encoding="utf-8")):
-        raise ValueError("public state copies disagree")
-    from cbb_ledger_integrity import load_pair,preserve,write_pair
-    state=load_pair(ds.STATE_PATH,ds.SITE_STATE_PATH)
+    from cbb_ledger_integrity import load_ledger,preserve,write_ledger
+    state=load_ledger(ds.ROOT)
     prior_state=copy.deepcopy(state)
     if not state.get("last_updated_pt") or any(not isinstance(state.get(k),dict) for k in COLLECTIONS):
         raise ValueError("invalid committed state")
@@ -146,7 +143,7 @@ def main():
     from cbb_phase2_monitor import paper_report
     state["paper_risk_drift"]=paper_report(state,observed)
     preserve(prior_state,state)
-    write_pair(ds.STATE_PATH,ds.SITE_STATE_PATH,state)
+    write_ledger(state, ds.ROOT)
     print("EVENING_SETTLEMENT=OK "+json.dumps(dict(counts),sort_keys=True)+" provider_requests="+str(provider_requests))
 
 if __name__=="__main__":main()

@@ -71,6 +71,23 @@ def write_json(path, obj):
     tmp=dest.with_suffix(dest.suffix+".tmp")
     tmp.write_text(raw,encoding="utf-8")
     os.replace(tmp,dest)
+def load_ledger(root="."):
+    root=Path(root)
+    state=validate(strict_json((root/"data/state.json").read_text()))
+    runs=read_runs_sidecar(root/"data/scan-runs.json")
+    status_path=root/"data/scan-status.json"
+    if not status_path.exists():
+        raise ValueError("scan-status missing")
+    strict_json(status_path.read_text())
+    return attach_runs(state, runs)
+def write_ledger(s, root="."):
+    validate(s)
+    root=Path(root)
+    data=root/"data"
+    data.mkdir(exist_ok=True)
+    write_json(data/"state.json", slim_state(s))
+    write_json(data/"scan-runs.json", {"version":1,"runs":s["runs"]})
+    write_json(data/"scan-status.json", scan_status_from_state(s))
 def load_pair(a,b):
     x=validate(strict_json(Path(a).read_text()))
     y=validate(strict_json(Path(b).read_text()))

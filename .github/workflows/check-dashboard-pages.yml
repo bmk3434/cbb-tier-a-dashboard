@@ -46,9 +46,9 @@ jobs:
           from pathlib import Path
           main = Path("site/index.html").read_text(encoding="utf-8")
           lab = Path("site/research.html").read_text(encoding="utf-8")
-          state = json.loads(Path("site/data/state.json").read_text(encoding="utf-8"))
-          runs = json.loads(Path("site/data/scan-runs.json").read_text(encoding="utf-8"))
-          status = json.loads(Path("site/data/scan-status.json").read_text(encoding="utf-8"))
+          state = json.loads(Path("data/state.json").read_text(encoding="utf-8"))
+          runs = json.loads(Path("data/scan-runs.json").read_text(encoding="utf-8"))
+          status = json.loads(Path("data/scan-status.json").read_text(encoding="utf-8"))
           assert 'id="season-records"' in main
           assert 'id="run-cbb-scan"' in main and 'actions/workflows/update-dashboard.yml' in main
           assert 'Reload data' in main
@@ -101,6 +101,8 @@ jobs:
         with:
           ref: main
 
+      - name: Copy canonical ledger into the publish tree
+        run: python3 cbb_publish_site_data.py
       - name: Guard public publish tree
         run: python3 cbb_public_file_guard.py
       - name: Configure GitHub Pages

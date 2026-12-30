@@ -68,7 +68,7 @@ jobs:
       group: cbb-tier-a-dashboard
       cancel-in-progress: false
     outputs:
-      changed: ${{ steps.commit.outputs.changed }}
+      changed: ${{ steps.commit.outputs.changed == 'true' || steps.optional_commit.outputs.changed == 'true' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -96,7 +96,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add data/state.json site/data/state.json data/scan-runs.json site/data/scan-runs.json data/scan-status.json site/data/scan-status.json
+          git add data/state.json data/scan-runs.json data/scan-status.json
           if [ -f site/data/totals-v4-shadow.json ]; then git add site/data/totals-v4-shadow.json; fi
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name cbb-settlement-bot
@@ -110,6 +110,7 @@ jobs:
           exit 1
 
       - name: Reconcile optional private actual wagers
+        id: reconcile
         if: success()
         continue-on-error: true
         env:
@@ -117,11 +118,13 @@ jobs:
         run: python cbb_actual_reconciliation.py --private
 
       - name: Summarize provider request usage (including failures)
+        id: usage_report
         if: ${{ always() }}
         continue-on-error: true
         run: python cbb_api_usage.py report
 
       - name: Archive usage and available quota headers privately
+        id: usage_archive
         if: ${{ always() && github.ref == 'refs/heads/main' }}
         continue-on-error: true
         env:
@@ -129,6 +132,7 @@ jobs:
         run: python cbb_api_usage.py archive
 
       - name: Retain sanitized usage report
+        id: usage_artifact
         if: ${{ always() }}
         continue-on-error: true
         uses: actions/upload-artifact@v4
@@ -137,6 +141,37 @@ jobs:
           path: ${{ runner.temp }}/cbb-api-usage.json
           if-no-files-found: warn
           retention-days: 90
+
+      - name: Record optional step outcomes for the Health page
+        if: ${{ always() && github.ref == 'refs/heads/main' }}
+        continue-on-error: true
+        env:
+          CBB_OPTIONAL_SOURCE: evening_settlement
+          CBB_OPTIONAL_STEPS: >-
+            [{"name":"Actual wager reconciliation","outcome":"${{ steps.reconcile.outcome }}"},
+             {"name":"API usage report","outcome":"${{ steps.usage_report.outcome }}"},
+             {"name":"API usage archive","outcome":"${{ steps.usage_archive.outcome }}"},
+             {"name":"API usage artifact","outcome":"${{ steps.usage_artifact.outcome }}"}]
+        run: node .github/scripts/record-optional-steps.cjs
+
+      - name: Commit optional-step status without changing the ledger
+        id: optional_commit
+        if: ${{ always() && github.ref == 'refs/heads/main' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "cbb-settlement-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/optional-steps.json
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Record optional CBB settlement step outcomes"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 2
+          done
+          exit 1
 
   deploy:
     name: Publish saved dashboard (safe to retry alone)
@@ -163,6 +198,8 @@ jobs:
         with:
           ref: main
 
+      - name: Copy canonical ledger into the publish tree
+        run: python3 cbb_publish_site_data.py
       - name: Guard public publish tree
         run: python3 cbb_public_file_guard.py
       - name: Configure GitHub Pages

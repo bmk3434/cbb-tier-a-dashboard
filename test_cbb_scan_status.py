@@ -1,6 +1,6 @@
 import copy, json, tempfile, unittest
 from pathlib import Path
-from cbb_ledger_integrity import load_pair, write_pair, preserve
+from cbb_ledger_integrity import load_ledger, write_ledger, preserve
 
 class ScanStatusSplit(unittest.TestCase):
     def sample(self):
@@ -23,25 +23,24 @@ class ScanStatusSplit(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "data").mkdir(); (root / "site" / "data").mkdir(parents=True)
+            write_ledger(state, root)
             a = root / "data" / "state.json"
-            b = root / "site" / "data" / "state.json"
-            write_pair(a, b, state)
             slim = json.loads(a.read_text())
             self.assertEqual(len(slim["runs"]), 1)
             self.assertEqual(slim["runs"][0]["workflow_run_id"], "12")
             self.assertEqual(slim["plays"]["1"]["result"], "W")
             self.assertEqual(slim["plays"]["1"]["profit_units"], 0.909091)
-            loaded = load_pair(a, b)
+            loaded = load_ledger(root)
             self.assertEqual(loaded["runs"], state["runs"])
             preserve(state, loaded)
-            status = json.loads((root / "site" / "data" / "scan-status.json").read_text())
+            status = json.loads((root / "data" / "scan-status.json").read_text())
             self.assertEqual(status["workflow_run_id"], "12")
             self.assertEqual(status["last_updated_pt"], state["last_updated_pt"])
             self.assertLess(a.stat().st_size, 1_000_000)
 
     def test_committed_ledger_history_is_unchanged(self):
         root = Path(__file__).resolve().parent
-        state = load_pair(root / "data/state.json", root / "site/data/state.json")
+        state = load_ledger(root)
         self.assertGreater(len(state["runs"]), 1)
         self.assertEqual(state["combined_summary"]["wins"], 54)
         self.assertEqual(state["combined_summary"]["losses"], 30)
@@ -54,7 +53,7 @@ class ScanStatusSplit(unittest.TestCase):
         slim = json.loads((root / "data/state.json").read_text())
         self.assertEqual(len(slim["runs"]), 1)
         self.assertLess((root / "data/state.json").stat().st_size, 1_000_000)
-        self.assertLess((root / "site/data/scan-status.json").stat().st_size, 10_000)
+        self.assertLess((root / "data/scan-status.json").stat().st_size, 10_000)
 
 if __name__ == "__main__":
     unittest.main()
