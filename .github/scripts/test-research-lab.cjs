@@ -1,7 +1,7 @@
 // Execute the actual Research Lab renderer against committed state, not just syntax.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const html=fs.readFileSync('site/research.html','utf8');
-const state=JSON.parse(fs.readFileSync('site/data/state.json','utf8'));
+const state=JSON.parse(fs.readFileSync('data/state.json','utf8'));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 assert.equal(new Set(ids).size,ids.length,'duplicate ids');
 assert.equal((html.match(/<details\b/g)||[]).length,(html.match(/<\/details>/g)||[]).length);

@@ -113,6 +113,15 @@ class LineShoppingWatchlistTests(unittest.TestCase):
         r = sync.build_line_shopping_watchlist("2026-11-11")
         self.assertEqual(r["status"], "MISSING_SCANNER_OUTPUT")
         self.assertEqual(r["near_miss_totals"], [])
+        self.assertEqual(r["counts"], {"near_miss_ats": 0, "near_miss_totals": 0, "qualified_line_shop_totals": 0})
+
+    def test_empty_slate_watchlist_can_be_recounted_after_quarantine(self):
+        watch = sync.build_line_shopping_watchlist("2026-12-24")
+        watch.setdefault("counts", {})
+        for key in ("near_miss_ats", "near_miss_totals", "qualified_line_shop_totals"):
+            watch[key] = [p for p in watch.get(key) or [] if p["game_id"] not in {}]
+            watch["counts"][key] = len(watch[key])
+        self.assertEqual(watch["counts"]["near_miss_ats"], 0)
 
     def test_missing_market_total_not_added(self):
         r = self.run_watchlist([self.row(Market_Total="", Totals_Edge="1.5", V4_Edge="0.2")])

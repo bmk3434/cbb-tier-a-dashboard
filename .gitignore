@@ -12,6 +12,12 @@ research_private/
 *.sqlite-*
 *.sqlite3-*
 
+# Pages copies of the canonical ledger are created at publish time.
+site/data/state.json
+site/data/scan-runs.json
+site/data/scan-status.json
+site/data/optional-steps.json
+
 # Never commit credentials, private intake or recovery exports.
 .env
 .env.*

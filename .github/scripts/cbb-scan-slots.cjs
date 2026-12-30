@@ -79,11 +79,7 @@ function recoveryDecision({state,runs,now=new Date(),requestedSlot=''}) {
   return {dispatch:true,slot:slot.id,reason:'missing committed scan after grace period'};
 }
 function stateFromDisk() {
-  const a=JSON.parse(fs.readFileSync('data/state.json','utf8'));
-  const b=JSON.parse(fs.readFileSync('site/data/state.json','utf8'));
-  // Compare serialized parsed state: divergent copies must not justify a skip.
-  if(JSON.stringify(a)!==JSON.stringify(b)) throw new Error('Committed state copies disagree');
-  return a;
+  return JSON.parse(fs.readFileSync('data/state.json','utf8'));
 }
 if(require.main===module) {
   const now=new Date();

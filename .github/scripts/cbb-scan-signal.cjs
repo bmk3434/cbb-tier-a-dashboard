@@ -71,14 +71,14 @@ module.exports = async ({ github, context, core }) => {
   try {
     try {
       state = evidenceFromStatus(await readRepoJson({
-        github, owner, repo, path: 'site/data/scan-status.json', ref: 'main'
+        github, owner, repo, path: 'data/scan-status.json', ref: 'main'
       }));
     } catch (statusError) {
-      core.warning('Scan status file unavailable, falling back to state.json: ' + String(statusError.message || statusError));
+      core.warning('Scan status file unavailable, falling back to data/state.json: ' + String(statusError.message || statusError));
     }
     if (!state) {
       state = await readRepoJson({
-        github, owner, repo, path: 'site/data/state.json', ref: 'main'
+        github, owner, repo, path: 'data/state.json', ref: 'main'
       });
     }
     if (!state) throw new Error('scan status has no content');

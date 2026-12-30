@@ -1,114 +1,142 @@
-# CBB Tier A automatic dashboard
+# CBB Tier A dashboard
 
-This package removes the need to run the scanner on your Mac every day.
+This is a paper-tracking system for college basketball. It does not place bets. GitHub runs the jobs on a schedule, saves the paper record, and publishes the results to a website.
 
-## What runs automatically
+The frozen 2026-27 models are ATS v4 and Totals v1. Their files and thresholds should not be changed during the forward test.
 
-GitHub Actions runs the frozen 2026–27 Tier A scanner at **7:17 AM, 12:17 PM, 3:17 PM, and 5:17 PM Pacific Time** each day.
+## What the system does
 
-Each run:
+1. Pulls that day's college basketball betting lines.
+2. Pulls KenPom game locations and the previous day's KenPom ratings.
+3. Scores the frozen models.
+4. Records a paper play when a game passes the frozen rules.
+5. Grades finished games from official final scores.
+6. Publishes the dashboard.
 
-1. pulls that day's CBBD market lines;
-2. pulls KenPom FanMatch and same-day ratings Archive;
-3. refreshes/caches prior team box scores;
-4. scores the exact frozen v4 model;
-5. finds Tier A candidates (edge >= 1.75 points, model-selected underdog +4 or more);
-6. stores line snapshots for tracked candidates;
-7. automatically grades completed actionable plays from CBBD scores;
-8. updates the HTML dashboard and republishes GitHub Pages.
+NBA research and the darts tracker are no longer part of the live system. See the retired sections below.
 
-The scheduled times use `:17` rather than the top of the hour because GitHub notes that scheduled workflows can be delayed during high-load periods, especially at the start of an hour.
+## Data sources
 
-## One-time setup
+- CollegeBasketballData: today's lines, earlier box scores, and final scores. Needs the `CBBD_API_KEY` secret.
+- KenPom: FanMatch for game location, and the ratings archive from the day before the slate. Needs the `KENPOM_API_KEY` secret.
+- Private repo `bmk3434/cbb-research-data`: private research snapshots. Needs the `CBB_RESEARCH_TOKEN` secret.
 
-### 1. Create a GitHub repository
+The scanner uses the previous day's KenPom archive on purpose, so a game is not scored with ratings that could include that same day's results.
 
-A name such as `cbb-tier-a-dashboard` is fine. Upload the **contents of this folder** to the repository root (not one extra enclosing folder).
+## Scan schedule
 
-If you want the model/research files private, use a private repository if your GitHub plan supports Pages for private repositories. Do not put either API key in any file.
+Automatic scans run at **12:05 AM, 7:15 AM, and 12:30 PM Pacific Time**.
 
-### 2. Add the two API keys as repository secrets
+GitHub often starts scheduled jobs late. A separate recovery job checks about 15 minutes after each slot, and again a little later, and starts a scan if that slot was missed. Recovery stops at 3:00 PM PT. A manual scan can be started from Actions at any time.
 
-In the repository:
+Evening settlement grades finished games at **7:30 PM, 9:30 PM, and 11:30 PM PT** without running a new prediction scan.
 
-**Settings -> Secrets and variables -> Actions -> New repository secret**
+There is also a planned holiday pause from December 24 through December 26 Pacific Time. Scans resume automatically on December 27.
 
-Create exactly:
+## Frozen paper rules
+
+ATS v4:
+- The model edge must be at least 1.75 points.
+- The model's side must be an underdog of +4 or more.
+- Game location comes only from KenPom FanMatch.
+- Neutral, semi-home, and unverified locations are held for review.
+
+Totals v1:
+- The absolute model edge must be at least 2.00 points.
+
+The paper record uses the first qualifying line seen before tip. Dashboard profit and loss is flat 1 unit to win at an assumed -110 price. HIGH, MEDIUM, and LOW test sizes on the dashboard are all 1.00 unit to win.
+
+Totals v2 and Totals v3 are shadow records only. They do not count in the official combined record. Totals v4 is a separate paper shadow.
+
+## Where results show up
+
+The public site is the GitHub Pages dashboard:
+
+- Plays & Records: `index.html`
+- Research Lab: `research.html`
+- Health Monitor: `health.html`
+- Totals v4 shadow: `totals-v4-shadow.html`
+
+The site reads the published copies of the ledger files. The saved ledger itself lives in `data/`.
+
+Scan-completion notices are posted to draft pull request #4. Leave that pull request open. It is a message feed, not a code change.
+
+## GitHub secrets still needed
 
 - `CBBD_API_KEY`
 - `KENPOM_API_KEY`
+- `CBB_RESEARCH_TOKEN`
 
-Paste each key only into its matching secret value.
+These secrets are no longer used by the live system and can be deleted after the NBA and darts retirement is merged:
 
-### 3. Enable GitHub Pages from Actions
+- `NBA_ODDS_API_KEY`
+- `DARTS_ODDSPAPI_API_KEY`
 
-Go to:
+Never put a secret value in a repository file.
 
-**Settings -> Pages -> Build and deployment -> Source -> GitHub Actions**
+## Remaining workflows
 
-### 4. Run it once manually
+| Workflow | What it does | When it runs | What it writes |
+|---|---|---|---|
+| Update CBB Tier A dashboard | Main scan, ledger update, publish, PR #4 notice | 12:05 AM, 7:15 AM, 12:30 PM PT; manual; recovery; some code pushes | `data/state.json`, scan history, scan status, optional-step report; publishes the site |
+| CBB scan slot recovery | Starts a scan if a slot was missed | About 15 minutes after each slot, plus later checks; owner recovery comments on PR #4 | Nothing directly; it starts the main scan |
+| CBB evening final-score settlement | Grades finished games | 7:30, 9:30, 11:30 PM PT | Ledger files and Totals v4 shadow summary; publishes if something changed |
+| CBB private research settlement | Grades captured games in the private research store | 5:45 AM PT | Private repo only |
+| CBB Totals v4 paper shadow | Records situational Totals v4 paper entries | After each successful main scan | `site/data/totals-v4-shadow.json` |
+| Check basketball dashboard pages | Checks the pages and republishes after page edits | Page or guard changes | Publishes the site |
+| CBB Health Monitor checks | Tests the Health page script | Pull requests that touch those pages | Nothing |
+| CBB Venue QC regression | Venue-check tests | Pull requests; optional manual live KenPom check | Nothing |
+| CBB research offline checks | Research module tests | Pull requests | Nothing |
+| CBB frozen model dependency parity | Checks that pinned library versions give the same predictions | Pull requests; manual | Nothing |
 
-Go to:
+The seven late-November research workflows are archived in `archive/research/` and are no longer active.
 
-**Actions -> Update CBB Tier A dashboard -> Run workflow**
+## Key scripts and files
 
-Before November 1, 2026 the scanner will correctly report that the season has not started. Beginning November 1, the scheduled runs will populate the page automatically.
+- `cbb_tierA_scanner.py`: pulls data, scores the frozen models, applies the rules.
+- `dashboard_sync.py`: updates the paper ledger, stores line snapshots, and settles finished games during a scan.
+- `cbb_evening_settlement.py`: evening grading without a new scan.
+- `cbb_ledger_integrity.py`: checks the ledger and refuses to drop or rewrite a frozen entry.
+- `data/state.json`: the official paper ledger.
+- `data/scan-runs.json`: the saved scan history.
+- `data/scan-status.json`: the small file used by the PR #4 freshness check.
+- `data/optional-steps.json`: whether optional side steps failed.
+- `cbb_spread_model_v4.joblib` and `cbb_totals_model_v1.b64`: the frozen models.
+- `neutral_overrides.csv`: verified spread orientation for neutral-site games held for review.
 
-### 5. Open the dashboard
+Do not edit the frozen model files or the ATS / Totals v1 thresholds during the 2026-27 test.
 
-GitHub Pages will show the published site URL after deployment. It will normally look like:
+## Game location
 
-`https://YOUR-GITHUB-USERNAME.github.io/cbb-tier-a-dashboard/`
+KenPom FanMatch is the only source used for game location:
 
-## Game location: KenPom FanMatch is authoritative
+- `Home`: ordinary home venue. If the home/away orientation conflicts, the game is held for review.
+- `Neutral`: held for review until the team-specific spread is verified.
+- `Semi-Home`: held for review.
+- Missing or unknown location: no actionable wager.
 
-The ATS v4 and Totals v1 scanners determine game location **only from KenPom FanMatch's `Location` field**:
+To approve a neutral-site candidate:
 
-- `Home`: ordinary home venue for the KenPom-designated home team. If its home/away orientation conflicts with the game's team assignment, hold for review.
-- `Neutral`: neutral-site model inputs; a verified team-specific spread orientation is still required before any wager is actionable.
-- `Semi-Home`: hold for review until a validated semi-home adjustment exists.
-- Missing or unknown KenPom location: **PASS / no actionable wager**.
+1. Open `neutral_overrides.csv`.
+2. Add the verified home-team spread and source URL.
+3. Commit the change.
+4. Run the dashboard workflow, or wait for the next scan.
 
-CBBD's `neutralSite` value is **audit-only**: the scanner logs disagreements but never lets CBBD override or veto KenPom's location. This prevents an incorrect CBBD `false` from treating a neutral-site game as ordinary home court.
+## One-time setup, if this repo is being rebuilt
 
-Neutral-site games are intentionally conservative. If a neutral Tier A candidate appears, the dashboard marks it **REVIEW** until its team-specific line orientation is verified. To approve one:
-
-1. open `neutral_overrides.csv` in GitHub;
-2. click the pencil/edit icon;
-3. add that game's verified home-team spread and source URL;
-4. commit the change;
-5. manually run the dashboard workflow again, or let the next scheduled run process it.
-
-The API keys never go in this CSV.
-
-## What the automated record means
-
-The automated forward test uses the **first actionable scanner line** as its research entry line. This makes the prospective test reproducible.
-
-The dashboard also shows a **closing-line proxy**, defined as the last scheduled line snapshot captured before tip. It is useful for directional CLV tracking, but it is not guaranteed to be the sportsbook's exact official closing line because scheduled cloud jobs can be delayed and only run at fixed times.
-
-Use the separate Excel tracker if you want to record the exact number and price you personally bet.
-
-## Files you should not edit during the forward test
-
-Do not change these during the 2026–27 test:
-
-- `cbb_spread_model_v4.joblib`
-- `cbb_spread_model_v4_spec.json`
-- Tier A thresholds inside `cbb_tierA_scanner.py`
-
-The whole purpose of 2026–27 is to evaluate the frozen rule prospectively.
+1. Add `CBBD_API_KEY`, `KENPOM_API_KEY`, and `CBB_RESEARCH_TOKEN` as Actions secrets.
+2. Set GitHub Pages to deploy from GitHub Actions.
+3. Run **Actions -> Update CBB Tier A dashboard -> Run workflow**.
+4. Open the Pages URL GitHub shows after deployment.
 
 ## Retired NBA research
 
-The NBA paper-tracking system is no longer part of the live dashboard. Its code, frozen models, tests, and final data snapshot are stored in `archive/nba/`. Nothing in the scheduled GitHub Actions pipeline runs those files or writes to them.
-
-The GitHub secret `NBA_ODDS_API_KEY` is no longer used. After this change is merged, that secret can be deleted from the repository settings.
+The NBA paper-tracking system is no longer live. Its code, frozen models, tests, and final data snapshot are in `archive/nba/`. Nothing in the scheduled pipeline runs those files or writes to them.
 
 ## Retired darts tracker
 
-The World Darts Championship paper tracker was removed from the live system after it captured none of its fixtures. The darts workflow, code, and dashboard page are gone. The GitHub secret `DARTS_ODDSPAPI_API_KEY` is no longer used and can be deleted after merge.
+The darts paper tracker was removed after it captured none of its fixtures.
 
-## Scan status files
+## Ledger storage
 
-The college basketball ledger still lives in `data/state.json` and `site/data/state.json`. The long scan history now lives in `data/scan-runs.json` and `site/data/scan-runs.json`, and a small `scan-status.json` records the latest scan time, run id, and status. Plays, results, and profit/loss stay in the ledger files.
+The ledger is stored once, in `data/`. When the website is published, those files are copied into `site/data/` so the dashboard can read them. Plays, results, and profit/loss stay in `data/state.json`.

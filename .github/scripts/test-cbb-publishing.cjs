@@ -79,7 +79,7 @@ test('reads the small scan-status file and can fall back when GitHub omits large
   };
   const github = { rest: {
     repos: { getContent: async ({ path, mediaType }) => {
-      if (path === 'site/data/scan-status.json') {
+      if (path === 'data/scan-status.json') {
         if (mediaType?.format === 'raw') return { data: JSON.stringify(status) };
         return { data: { content: Buffer.from(JSON.stringify(status)).toString('base64'), encoding: 'base64' } };
       }
@@ -95,7 +95,7 @@ test('reads the small scan-status file and can fall back when GitHub omits large
 
   const oversized = { status: 'OK', last_updated_pt: now, runs: [{ date: now.slice(0, 10), timestamp_pt: now, workflow_run_id: '123', workflow_run_attempt: '2' }] };
   github.rest.repos.getContent = async ({ path, mediaType }) => {
-    if (path === 'site/data/scan-status.json') throw Object.assign(new Error('missing'), { status: 404 });
+    if (path === 'data/scan-status.json') throw Object.assign(new Error('missing'), { status: 404 });
     if (mediaType?.format === 'raw') return { data: JSON.stringify(oversized) };
     return { data: { content: '', encoding: 'none', size: 1354474, sha: 'abc' } };
   };
