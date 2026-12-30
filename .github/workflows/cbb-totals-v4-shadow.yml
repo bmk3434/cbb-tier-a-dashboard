@@ -7,6 +7,7 @@ on:
       - 'test_cbb_totals_v4_shadow.py'
       - '.github/workflows/cbb-totals-v4-shadow.yml'
       - 'site/totals-v4-shadow.html'
+      - 'site/styles.css'
   workflow_run:
     workflows: ['Update CBB Tier A dashboard']
     types: [completed]
