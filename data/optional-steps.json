@@ -1,47 +1,12 @@
 {
-  "updated_pt": "2026-12-30T08:29:13.454Z",
-  "workflow_run_id": "52711950971",
+  "updated_pt": "2026-12-30T11:06:47.222Z",
+  "workflow_run_id": "52736933986",
   "workflow_run_attempt": "1",
-  "source": "scan",
+  "source": "evening_settlement",
   "failed": [],
   "steps": [
     {
-      "name": "Qualification funnel",
-      "outcome": "success",
-      "conclusion": "success"
-    },
-    {
-      "name": "Qualification audit artifact",
-      "outcome": "success",
-      "conclusion": "success"
-    },
-    {
-      "name": "Availability shadow",
-      "outcome": "success",
-      "conclusion": "success"
-    },
-    {
-      "name": "Prospective validation",
-      "outcome": "success",
-      "conclusion": "success"
-    },
-    {
-      "name": "Scan completion notice",
-      "outcome": "success",
-      "conclusion": "success"
-    },
-    {
       "name": "Actual wager reconciliation",
-      "outcome": "success",
-      "conclusion": "success"
-    },
-    {
-      "name": "Private research export",
-      "outcome": "success",
-      "conclusion": "success"
-    },
-    {
-      "name": "Market history export",
       "outcome": "success",
       "conclusion": "success"
     },
