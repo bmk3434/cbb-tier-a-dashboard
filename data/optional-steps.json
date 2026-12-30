@@ -1,8 +1,64 @@
 {
-  "updated_pt": null,
-  "workflow_run_id": null,
-  "workflow_run_attempt": null,
-  "source": "none",
+  "updated_pt": "2026-12-30T03:58:46.936Z",
+  "workflow_run_id": "52675151315",
+  "workflow_run_attempt": "1",
+  "source": "scan",
   "failed": [],
-  "steps": []
+  "steps": [
+    {
+      "name": "Qualification funnel",
+      "outcome": "success",
+      "conclusion": "success"
+    },
+    {
+      "name": "Qualification audit artifact",
+      "outcome": "success",
+      "conclusion": "success"
+    },
+    {
+      "name": "Availability shadow",
+      "outcome": "success",
+      "conclusion": "success"
+    },
+    {
+      "name": "Prospective validation",
+      "outcome": "success",
+      "conclusion": "success"
+    },
+    {
+      "name": "Scan completion notice",
+      "outcome": "success",
+      "conclusion": "success"
+    },
+    {
+      "name": "Actual wager reconciliation",
+      "outcome": "success",
+      "conclusion": "success"
+    },
+    {
+      "name": "Private research export",
+      "outcome": "success",
+      "conclusion": "success"
+    },
+    {
+      "name": "Market history export",
+      "outcome": "success",
+      "conclusion": "success"
+    },
+    {
+      "name": "API usage report",
+      "outcome": "success",
+      "conclusion": "success"
+    },
+    {
+      "name": "API usage archive",
+      "outcome": "success",
+      "conclusion": "success"
+    },
+    {
+      "name": "API usage artifact",
+      "outcome": "success",
+      "conclusion": "success"
+    }
+  ]
 }
