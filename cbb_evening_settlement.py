@@ -12,7 +12,8 @@ from cbb_private_export import DEST,request,parse_time
 from cbb_research_settlement import PT,fetch_games,expected_games,settle_day,score_row,norm
 import cbb_totals_v4_shadow as shadow
 
-from cbb_public_settlement import COLLECTIONS, apply_public, verified_row, grade
+from cbb_public_settlement import COLLECTIONS, LINE_SHOPPED, apply_public, verified_row, grade
+from cbb_manual_plays import apply_manual_plays
 
 def shadow_rows(ledger,index,observed,days):
     rows={}
@@ -72,17 +73,21 @@ def main():
     # Fail closed instead of using load_state's empty-ledger fallback.
     from cbb_ledger_integrity import load_ledger,preserve,write_ledger
     state=load_ledger(ds.ROOT)
+    apply_manual_plays(state)
     prior_state=copy.deepcopy(state)
     if not state.get("last_updated_pt") or any(not isinstance(state.get(k),dict) for k in COLLECTIONS):
         raise ValueError("invalid committed state")
+    if not isinstance(state.get(LINE_SHOPPED), dict):
+        raise ValueError("invalid line-shopped ledger")
     today=datetime.now(PT).date()
     dates=[today-timedelta(days=i) for i in (2,1,0)]
     dates=[d for d in dates if d.year+(d.month>=7)==today.year+(today.month>=7)]
     days={d.isoformat() for d in dates}
     expected={d:expected_games(token,d.isoformat()) for d in dates}
     ledger,_=shadow.read_json(token,shadow.LEDGER,True)
-    public_needed=any(p.get("game_date") in days and p.get("entry_line" if k=="plays" else "entry_total") is not None
-                      for k in COLLECTIONS for p in state[k].values())
+    public_needed=any(
+        p.get("game_date") in days and p.get("entry_line" if (k=="plays" or (k==LINE_SHOPPED and p.get("model")=="ATS v4")) else "entry_total") is not None
+        for k in COLLECTIONS+(LINE_SHOPPED,) for p in (state.get(k) or {}).values())
     shadow_needed=bool(ledger and any(p["day"] in days for p in ledger["entries"].values()))
     # Inspect recent private ledgers directly, even if a public aggregate was never committed.
     from cbb_prospective_validation import load as load_prospective

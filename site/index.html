@@ -83,9 +83,9 @@ tbody tr:last-child td{border-bottom:0}
 <section aria-labelledby="record-title" id="season-records">
  <div class="sectionhead"><h2 id="record-title">Records at a glance</h2><span class="caption">CBB ATS v4 + Totals v1 · flat 1u to win at assumed -110</span></div>
  <div class="cards">
-  <article class="card"><div class="card-label">CBB · Official model entries</div><div class="metric" id="rec-combined">—</div><div class="helper" id="combined-meta">ATS + Totals v1</div><div class="mini"><span>Profit / loss · 1u to win</span><strong id="units-combined">—</strong></div></article>
+  <article class="card"><div class="card-label">CBB · Official model entries</div><div class="metric" id="rec-combined">—</div><div class="helper" id="combined-meta">ATS + Totals v1</div><div class="helper" id="combined-breakdown">Scanner-line vs line-shopped</div><div class="mini"><span>Profit / loss · 1u to win</span><strong id="units-combined">—</strong></div></article>
   <article class="card"><div class="card-label">CBB · ATS Tier A</div><div class="metric" id="rec-ats">—</div><div class="helper" id="ats-meta">Frozen ATS strategy</div><div class="mini"><span>ROI</span><strong id="roi-ats">—</strong></div><div class="mini"><span>Profit / loss</span><strong id="units-ats">—</strong></div></article>
-  <article class="card"><div class="card-label">CBB · Totals v1</div><div class="metric" id="rec-totals">—</div><div class="helper" id="totals-meta">Over / Under</div><div class="mini"><span>ROI</span><strong id="roi-totals">—</strong></div><div class="mini"><span>Profit / loss</span><strong id="units-totals">—</strong></div></article>
+  <article class="card"><div class="card-label">CBB · Totals v1</div><div class="metric" id="rec-totals">—</div><div class="helper" id="totals-meta">Over / Under</div><div class="helper" id="totals-breakdown">Scanner-line vs line-shopped</div><div class="mini"><span>ROI</span><strong id="roi-totals">—</strong></div><div class="mini"><span>Profit / loss</span><strong id="units-totals">—</strong></div></article>
  </div>
 </section>
 <section id="qualified-plays" aria-labelledby="qualified-title">
@@ -145,6 +145,9 @@ function recordCards(cbb){
  write('combined-meta',yes?(c.entered_plays??0)+' recorded entries · '+(c.completed_plays??0)+' graded':'ATS + Totals v1');
  write('ats-meta',yes?(ats.entered_plays??0)+' entries · '+(ats.completed_plays??0)+' graded':'Frozen ATS strategy');
  write('totals-meta',yes?(tot.entered_plays??0)+' entries · '+(tot.completed_plays??0)+' graded':'Over / Under');
+ const slice=(s,label)=>label+' '+record(s||{})+' · '+(s?.entered_plays??0)+' entered';
+ write('combined-breakdown',yes?slice(c.scanner_line,'Scanner-line')+' · '+slice(c.line_shopped,'Line-shopped'):'Scanner-line vs line-shopped');
+ write('totals-breakdown',yes?slice(tot.scanner_line,'Scanner-line')+' · '+slice(tot.line_shopped,'Line-shopped'):'Scanner-line vs line-shopped');
 }
 const TEST_UNIT_DOLLARS=100;
 function entryTier(p){
@@ -186,6 +189,7 @@ function gather(cbb){
  let all=[];
  const ats=values(cbb?.plays).filter(p=>p&&p.entry_line!=null);
  const totals=values(cbb?.totals_plays).filter(p=>p&&p.entry_total!=null);
+ const shopped=values(cbb?.line_shopped_plays).filter(p=>p&&(p.entry_total!=null||p.entry_line!=null));
  for(const p of ats){
   const snap=Array.isArray(p.snapshots)?p.snapshots[p.snapshots.length-1]:null;
   all.push({
@@ -209,6 +213,19 @@ function gather(cbb){
    latestActionable:!p.schedule_hold&&snap?.actionable_now,latestBet:snap?.model_bet_now,startUTC:p.start_utc
   });
  }
+ for(const p of shopped){
+  const totalsPlay=p.model!=='ATS v4';
+  all.push({
+   date:p.game_date||'',type:totalsPlay?'CBB Totals':'CBB ATS',away:p.away_team,home:p.home_team,
+   pick:totalsPlay?(p.bet_side||'—'):(p.bet_team||'—'),
+   line:totalsPlay?number(p.entry_total,1):signed(p.entry_line,1),
+   latestLine:totalsPlay?number(p.entry_total,1):signed(p.entry_line,1),
+   latestEdge:p.entry_edge,entryEdge:p.entry_edge,result:p.result||null,units:toWinProfit(p.result),kind:'cbb',
+   venueVerified:true,qcExcluded:false,qcStatus:p.qc_status||'OK_LINE_SHOP',
+   latestSnapshot:p.recorded_at||p.first_actionable_pt,latestProvider:p.book||p.entry_provider||'',
+   latestActionable:!p.schedule_hold,latestBet:p.bet_side,startUTC:p.start_utc,lineShopped:true
+  });
+ }
  return all.sort((a,b)=>b.date.localeCompare(a.date)||a.type.localeCompare(b.type));
 }
 function renderPlays(all){
@@ -224,9 +241,12 @@ function renderPlays(all){
    '<div class="subline"><strong>'+plan.units.toFixed(2)+'u</strong> · $'+(TEST_UNIT_DOLLARS*plan.units).toFixed(0)+' to win</div>'+
    '<div class="subline">-110 example: $'+(TEST_UNIT_DOLLARS*plan.units*1.1).toFixed(2)+' risk</div>':
    pill('UNGRADED','gold');
-  const state=plan?(plan.canBet?pill('QC PASS','green'):pill('HOLD','red'))+
+  const started=p.startUTC?Date.now()>=new Date(p.startUTC).getTime():false;
+  const state=p.lineShopped?(started?pill('HOLD','red'):pill('line-shopped','gold'))+
+   '<div class="subline">'+(started?'Game already started':'Pending · shopped line')+'</div><div class="subline">'+safe(when)+' PT · '+safe(p.latestProvider||'No book')+'</div>':
+   plan?(plan.canBet?pill('QC PASS','green'):pill('HOLD','red'))+
    '<div class="subline">'+safe(plan.reason)+'</div><div class="subline">'+safe(when)+' PT · '+safe(p.latestProvider||'No provider')+'</div>':pill('HOLD','red');
-  return '<tr><td>'+safe(dateLabel(p.date))+'</td><td>'+pill(p.type)+
+  return '<tr><td>'+safe(dateLabel(p.date))+'</td><td>'+pill(p.type)+(p.lineShopped?' '+pill('line-shopped','gold'):'')+
    '</td><td><span class="bold">'+safe(p.away)+' @ '+safe(p.home)+'</span></td><td class="bold">'+safe(p.pick)+'</td><td>'+
    safe(p.line)+(p.latestLine!==p.line?'<div class="subline">Now: '+safe(p.latestLine)+'</div>':'')+
    '</td><td>'+safe(edge)+'</td><td>'+grade+'</td><td>'+state+'</td></tr>';
@@ -237,7 +257,7 @@ function renderPlays(all){
   const w=tierOutcome(p);
   const tier=w?pill(w.grade,w.grade==='HIGH TEST'?'green':w.grade==='MEDIUM TEST'?'gold':'')+' <small>'+w.units.toFixed(2)+'u to win</small>':'Ungraded / QC';
   const weighted=p.qcExcluded||p.units===null?'—':signed(p.units)+'u · '+signed(p.units*TEST_UNIT_DOLLARS)+' dollars';
-  return '<tr><td>'+safe(p.date)+'</td><td>'+pill(p.type)+'</td><td>'+safe(p.away)+' @ '+safe(p.home)+'</td><td class="bold">'+safe(p.pick)+' <span class="subline">'+safe(p.line)+(p.qcExcluded?' · QC EXCEPTION':'')+'</span></td><td>'+pill(p.result,p.result==='W'?'green':p.result==='L'?'red':'')+'</td><td>'+tier+'</td><td class="'+(!p.qcExcluded&&p.units>0?'green':!p.qcExcluded&&p.units<0?'red':'')+'">'+safe(weighted)+'</td></tr>';
+  return '<tr><td>'+safe(p.date)+'</td><td>'+pill(p.type)+(p.lineShopped?' '+pill('line-shopped','gold'):'')+'</td><td>'+safe(p.away)+' @ '+safe(p.home)+'</td><td class="bold">'+safe(p.pick)+' <span class="subline">'+safe(p.line)+(p.qcExcluded?' · QC EXCEPTION':'')+'</span></td><td>'+pill(p.result,p.result==='W'?'green':p.result==='L'?'red':'')+'</td><td>'+tier+'</td><td class="'+(!p.qcExcluded&&p.units>0?'green':!p.qcExcluded&&p.units<0?'red':'')+'">'+safe(weighted)+'</td></tr>';
  }).join('');
 }
 async function loadJSON(path){

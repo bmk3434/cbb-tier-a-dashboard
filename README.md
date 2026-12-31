@@ -46,6 +46,8 @@ Totals v1:
 
 The paper record uses the first qualifying line seen before tip. Dashboard profit and loss is flat 1 unit to win at an assumed -110 price. HIGH, MEDIUM, and LOW test sizes on the dashboard are all 1.00 unit to win.
 
+Line-shopped paper plays are recorded by hand in `data/manual_plays.json`. Scans and settlement do not rewrite that file. Each entry must be saved before tip, with the scanner line and edge, the shopped line, book, price, and the shopped edge. The shopped edge is the scanner edge moved one-for-one with the line, and it still has to clear the frozen threshold. Settlement grades these plays at the shopped line, using the same final scores and overtime handling as official totals. They count in the Totals v1 and combined season records and are labeled line-shopped on the dashboard. The scanner-line record stays visible on its own.
+
 Totals v2 and Totals v3 are shadow records only. They do not count in the official combined record. Totals v4 is a separate paper shadow.
 
 ## Where results show up
@@ -98,6 +100,7 @@ The seven late-November research workflows are archived in `archive/research/` a
 - `cbb_evening_settlement.py`: evening grading without a new scan.
 - `cbb_ledger_integrity.py`: checks the ledger and refuses to drop or rewrite a frozen entry.
 - `data/state.json`: the official paper ledger.
+- `data/manual_plays.json`: hand-maintained line-shopped paper plays.
 - `data/scan-runs.json`: the saved scan history.
 - `data/scan-status.json`: the small file used by the PR #4 freshness check.
 - `data/optional-steps.json`: whether optional side steps failed.

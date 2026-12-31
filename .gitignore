@@ -17,6 +17,7 @@ site/data/state.json
 site/data/scan-runs.json
 site/data/scan-status.json
 site/data/optional-steps.json
+site/data/manual_plays.json
 
 # Never commit credentials, private intake or recovery exports.
 .env

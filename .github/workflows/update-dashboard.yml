@@ -43,6 +43,8 @@ on:
       - 'requirements.txt'
       - 'cbb_model_runtime_check.py'
       - 'dashboard_sync.py'
+      - 'cbb_manual_plays.py'
+      - 'data/manual_plays.json'
       - 'cbb_public_settlement.py'
       - 'test_cbb_public_settlement.py'
       - 'cbb_totals_model_v1.b64'
@@ -128,8 +130,8 @@ jobs:
       - name: Preflight model and code integrity
         if: steps.slot.outputs.skip != 'true'
         run: |
-          python -m py_compile cbb_tierA_scanner.py dashboard_sync.py test_cbb_venue_qc.py test_dashboard_venue_qc.py test_cbb_line_shopping_watchlist.py
-          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry test_cbb_availability_shadow test_cbb_phase2_integrity test_cbb_phase2_research test_cbb_phase2_monitor test_cbb_final_research
+          python -m py_compile cbb_tierA_scanner.py dashboard_sync.py cbb_manual_plays.py test_cbb_venue_qc.py test_dashboard_venue_qc.py test_cbb_line_shopping_watchlist.py test_cbb_manual_plays.py
+          python -m unittest -v test_cbb_venue_qc test_dashboard_venue_qc test_cbb_line_shopping_watchlist test_cbb_manual_plays test_cbb_public_settlement test_cbb_evening_settlement test_cbb_api_usage test_cbb_qualification_funnel test_cbb_clv_audit test_cbb_health_telemetry test_cbb_availability_shadow test_cbb_phase2_integrity test_cbb_phase2_research test_cbb_phase2_monitor test_cbb_final_research
           python - <<'PY'
           import base64, io, json, joblib
           from pathlib import Path
