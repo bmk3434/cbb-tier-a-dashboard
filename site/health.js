@@ -54,7 +54,7 @@ function outcome(r){
  const label=r.conclusion||'unknown';return {label,tone:label==='success'?'green':label==='skipped'||label==='neutral'?'gold':'red'};
 }
 function officialEntries(state){
- return [...Object.values(state?.plays||{}).filter(p=>p.entry_line!=null&&!p.qc_excluded),...Object.values(state?.totals_plays||{}).filter(p=>p.entry_total!=null&&!p.qc_excluded)];
+ return [...Object.values(state?.plays||{}).filter(p=>p.entry_line!=null&&!p.qc_excluded),...Object.values(state?.totals_plays||{}).filter(p=>p.entry_total!=null&&!p.qc_excluded),...Object.values(state?.line_shopped_plays||{}).filter(p=>!p.qc_excluded&&(p.entry_total!=null||p.entry_line!=null))];
 }
 function settlement(state,now){
  const entries=officialEntries(state);

@@ -30,6 +30,26 @@ def validate(s):
             if not finite(line) or (key!="plays" and line<=0) or stamp(p["first_actionable_pt"])>=stamp(p["start_utc"]):raise ValueError("invalid entry line/time")
             if p.get("bet_side") not in (("Home","Away") if key=="plays" else ("Over","Under")):raise ValueError("invalid entry side")
             if key=="plays" and p.get("bet_team")!=p["home_team" if p["bet_side"]=="Home" else "away_team"]:raise ValueError("ATS selected team mismatch")
+    shopped=s.get("line_shopped_plays")
+    if shopped is None:
+        return s
+    if not isinstance(shopped, dict):
+        raise ValueError("invalid line-shopped ledger")
+    for play_id,p in shopped.items():
+        if not isinstance(p, dict) or str(p.get("id"))!=play_id or not p.get("line_shopped"):
+            raise ValueError("invalid line-shopped identity")
+        if not all(p.get(k) for k in ("game_id","game_date","home_team","away_team","start_utc","model")):
+            raise ValueError("invalid line-shopped game identity")
+        ats=p.get("model")=="ATS v4"
+        line=p.get("entry_line" if ats else "entry_total")
+        if line is None:
+            raise ValueError("line-shopped play missing entry line")
+        if not finite(line) or (not ats and line<=0) or stamp(p["first_actionable_pt"])>=stamp(p["start_utc"]):
+            raise ValueError("invalid line-shopped entry line/time")
+        if p.get("bet_side") not in (("Home","Away") if ats else ("Over","Under")):
+            raise ValueError("invalid line-shopped side")
+        if ats and p.get("bet_team")!=p["home_team" if p["bet_side"]=="Home" else "away_team"]:
+            raise ValueError("line-shopped ATS selected team mismatch")
     return s
 def sidecar_paths(state_path):
     path=Path(state_path)
@@ -120,6 +140,21 @@ def preserve(old,new):
             q=new[key][gid]
             for field in (line,"bet_side","bet_team","first_actionable_pt","entry_provider","entry_edge","entry_model_total","game_date","start_utc","home_team","away_team"):
                 if p.get(field)!=q.get(field):raise ValueError("frozen entry changed: "+field)
+    old_shopped=old.get("line_shopped_plays") or {}
+    new_shopped=new.get("line_shopped_plays") or {}
+    if old_shopped and not isinstance(new_shopped, dict):
+        raise ValueError("line-shopped ledger disappeared")
+    for play_id,p in old_shopped.items():
+        if p.get("entry_line") is None and p.get("entry_total") is None:
+            continue
+        if play_id not in new_shopped:
+            raise ValueError("frozen line-shopped entry disappeared")
+        q=new_shopped[play_id]
+        ats=p.get("model")=="ATS v4"
+        line="entry_line" if ats else "entry_total"
+        for field in (line,"bet_side","bet_team","first_actionable_pt","entry_provider","entry_edge","game_date","start_utc","home_team","away_team","game_id","model","scanner_line","scanner_edge","book","price","recorded_at"):
+            if p.get(field)!=q.get(field):
+                raise ValueError("frozen line-shopped entry changed: "+field)
 def write_pair(a,b,s):
     validate(s)
     live=sidecar_paths(a) and sidecar_paths(b)

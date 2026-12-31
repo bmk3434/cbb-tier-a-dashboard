@@ -8,6 +8,8 @@ from cbb_research_settlement import PT, fetch_games, score_row, norm
 FINAL_SOURCE = "CBBD /games explicit final"
 
 COLLECTIONS=("plays","totals_plays","totals_v2_plays","totals_v3_plays")
+LINE_SHOPPED="line_shopped_plays"
+SETTLE_COLLECTIONS=COLLECTIONS+(LINE_SHOPPED,)
 
 def verified_row(day,gid,home,away,tip,game,observed):
     """Require provider final status, exact game/team/tip identity, and pre-observation tip."""
@@ -37,12 +39,15 @@ def apply_public(state,index,observed,days):
     """Only grade frozen entries; never change snapshots, entry lines, or scan freshness."""
     counts=Counter()
     stamp=observed.astimezone(PT).isoformat(timespec="seconds")
-    for collection in COLLECTIONS:
-        for gid,p in state[collection].items():
+    for collection in SETTLE_COLLECTIONS:
+        bucket=state.get(collection) or {}
+        if not isinstance(bucket, dict):continue
+        for gid,p in bucket.items():
             if p.get("game_date") not in days:continue
-            ats=collection=="plays"
+            ats=collection=="plays" or (collection==LINE_SHOPPED and p.get("model")=="ATS v4")
+            game_id=str(p.get("game_id") or gid)
             if p.get("qc_excluded"):continue
-            if p.get("schedule_hold") or gid in state.get("schedule_quarantine",{}):
+            if p.get("schedule_hold") or game_id in state.get("schedule_quarantine",{}):
                 counts["schedule_review"]+=1
                 continue
             line=p.get("entry_line" if ats else "entry_total")
@@ -56,7 +61,7 @@ def apply_public(state,index,observed,days):
             except (KeyError,ValueError,TypeError):
                 counts["invalid_entry"]+=1
                 continue
-            row,reason=verified_row(p["game_date"],str(gid),p["home_team"],p["away_team"],p["start_utc"],index.get(str(gid)),observed)
+            row,reason=verified_row(p["game_date"],game_id,p["home_team"],p["away_team"],p["start_utc"],index.get(game_id),observed)
             if row is None:
                 if p.get("settlement_source") != FINAL_SOURCE:
                     p["settlement_review"]=reason
@@ -108,7 +113,7 @@ def apply_public(state,index,observed,days):
     state["settlement_status"]={"source":FINAL_SOURCE,"counts":dict(counts),"window":sorted(days),
                                 "legacy_unverified_entries":sum(p.get("result") in ("W","L","P") and
                                     p.get("settlement_source") != FINAL_SOURCE and not p.get("qc_excluded")
-                                    for k in COLLECTIONS for p in state[k].values())}
+                                    for k in SETTLE_COLLECTIONS for p in (state.get(k) or {}).values())}
     return counts
 
 
@@ -126,9 +131,10 @@ def settle_public_scan(state, key, observed=None):
     recent = {today-timedelta(days=i) for i in range(3)}
     attempted = state.setdefault("settlement_historical_attempts", {})
     due = set()
-    for collection in COLLECTIONS:
-        for p in state[collection].values():
-            if p.get("qc_excluded") or p.get("entry_line" if collection=="plays" else "entry_total") is None:
+    for collection in SETTLE_COLLECTIONS:
+        for p in (state.get(collection) or {}).values():
+            ats=collection=="plays" or (collection==LINE_SHOPPED and p.get("model")=="ATS v4")
+            if p.get("qc_excluded") or p.get("entry_line" if ats else "entry_total") is None:
                 continue
             if p.get("settlement_source")==FINAL_SOURCE and p.get("result") in ("W","L","P"):
                 continue

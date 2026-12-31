@@ -823,9 +823,31 @@ def summarize(state: Dict[str, Any]) -> Dict[str, Any]:
 
 
 
+def _record_slice(entered: List[Dict[str, Any]]) -> Dict[str, Any]:
+    done = [p for p in entered if p.get("result") in {"W", "L", "P"}]
+    w = sum(p.get("result") == "W" for p in done)
+    l = sum(p.get("result") == "L" for p in done)
+    pushes = sum(p.get("result") == "P" for p in done)
+    profit = sum(float(p.get("profit_units") or 0) for p in done)
+    return {
+        "entered_plays": len(entered),
+        "completed_plays": len(done),
+        "wins": w,
+        "losses": l,
+        "pushes": pushes,
+        "win_pct": w / (w + l) if w + l else None,
+        "profit_units": round(profit, 4),
+        "roi": profit / len(done) if done else None,
+    }
+
+
 def summarize_totals(state: Dict[str, Any]) -> Dict[str, Any]:
-    plays = list(state["totals_plays"].values())
-    entered = [p for p in plays if p.get("entry_total") is not None]
+    scanner_plays = list(state["totals_plays"].values())
+    shopped_plays = [p for p in (state.get("line_shopped_plays") or {}).values() if p.get("model") == "Totals v1"]
+    plays = scanner_plays + shopped_plays
+    scanner_entered = [p for p in scanner_plays if p.get("entry_total") is not None]
+    shopped_entered = [p for p in shopped_plays if p.get("entry_total") is not None]
+    entered = scanner_entered + shopped_entered
     done = [p for p in entered if p.get("result") in {"W", "L", "P"}]
     w = sum(p.get("result") == "W" for p in done)
     l = sum(p.get("result") == "L" for p in done)
@@ -844,7 +866,7 @@ def summarize_totals(state: Dict[str, Any]) -> Dict[str, Any]:
     ot_games = sum(bool(p.get("went_overtime")) for p in reg_done)
     ot_assisted = sum(bool(p.get("ot_assisted_win")) for p in reg_done)
 
-    clvs = [safe_float(p.get("clv_proxy_points")) for p in entered]
+    clvs = [safe_float(p.get("clv_proxy_points")) for p in scanner_entered]
     clvs = [x for x in clvs if x is not None]
     avg_clv = sum(clvs) / len(clvs) if clvs else None
     pos_clv = sum(x > 0 for x in clvs) / len(clvs) if clvs else None
@@ -873,6 +895,8 @@ def summarize_totals(state: Dict[str, Any]) -> Dict[str, Any]:
         "positive_clv_proxy_pct": pos_clv,
         "today_candidates": len(today_plays),
         "today_actionable": sum(p.get("entry_total") is not None and not p.get("schedule_hold") for p in today_plays),
+        "scanner_line": _record_slice(scanner_entered),
+        "line_shopped": _record_slice(shopped_entered),
     }
 
 
@@ -976,7 +1000,12 @@ def summarize_totals_v3(state: Dict[str, Any]) -> Dict[str, Any]:
 def summarize_combined(state: Dict[str, Any]) -> Dict[str, Any]:
     ats_entered = [p for p in state["plays"].values() if p.get("entry_line") is not None and not p.get("qc_excluded")]
     totals_entered = [p for p in state["totals_plays"].values() if p.get("entry_total") is not None]
-    entered = ats_entered + totals_entered
+    shopped = list((state.get("line_shopped_plays") or {}).values())
+    shopped_ats = [p for p in shopped if p.get("model") == "ATS v4" and p.get("entry_line") is not None]
+    shopped_totals = [p for p in shopped if p.get("model") == "Totals v1" and p.get("entry_total") is not None]
+    scanner_entered = ats_entered + totals_entered
+    shopped_entered = shopped_ats + shopped_totals
+    entered = scanner_entered + shopped_entered
     done = [p for p in entered if p.get("result") in {"W", "L", "P"}]
 
     w = sum(p.get("result") == "W" for p in done)
@@ -986,14 +1015,14 @@ def summarize_combined(state: Dict[str, Any]) -> Dict[str, Any]:
     roi = profit / len(done) if done else None
     win_pct = w / (w + l) if w + l else None
 
-    clvs = [safe_float(p.get("clv_proxy_points")) for p in entered]
+    clvs = [safe_float(p.get("clv_proxy_points")) for p in scanner_entered]
     clvs = [x for x in clvs if x is not None]
     avg_clv = sum(clvs) / len(clvs) if clvs else None
     pos_clv = sum(x > 0 for x in clvs) / len(clvs) if clvs else None
 
     today = now_pt().date().isoformat()
-    ats_today = [p for p in ats_entered if p.get("game_date") == today and not p.get("schedule_hold")]
-    totals_today = [p for p in totals_entered if p.get("game_date") == today and not p.get("schedule_hold")]
+    ats_today = [p for p in ats_entered + shopped_ats if p.get("game_date") == today and not p.get("schedule_hold")]
+    totals_today = [p for p in totals_entered + shopped_totals if p.get("game_date") == today and not p.get("schedule_hold")]
 
     return {
         "entered_plays": len(entered),
@@ -1007,8 +1036,10 @@ def summarize_combined(state: Dict[str, Any]) -> Dict[str, Any]:
         "avg_clv_proxy": avg_clv,
         "positive_clv_proxy_pct": pos_clv,
         "today_actionable": len(ats_today) + len(totals_today),
-        "ats_entered": len(ats_entered),
-        "totals_entered": len(totals_entered),
+        "ats_entered": len(ats_entered) + len(shopped_ats),
+        "totals_entered": len(totals_entered) + len(shopped_totals),
+        "scanner_line": _record_slice(scanner_entered),
+        "line_shopped": _record_slice(shopped_entered),
     }
 
 def main() -> int:
@@ -1019,6 +1050,8 @@ def main() -> int:
     import copy
     from cbb_ledger_integrity import preserve, write_ledger
     state = load_state()
+    from cbb_manual_plays import apply_manual_plays
+    apply_manual_plays(state)
     prior_state = copy.deepcopy(state)
     from cbb_ledger_integrity import quarantine_conflict
     # Evaluate the full current scored slate before touching any candidate ledger.

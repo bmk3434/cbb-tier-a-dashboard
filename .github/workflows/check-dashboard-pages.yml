@@ -7,6 +7,8 @@ on:
       - 'site/index.html'
       - 'site/health.html'
       - 'site/health.js'
+      - 'cbb_manual_plays.py'
+      - 'data/manual_plays.json'
       - 'site/research.html'
       - 'site/totals-v4-shadow.html'
       - '.github/scripts/test-research-lab.cjs'
@@ -19,6 +21,8 @@ on:
       - 'site/index.html'
       - 'site/health.html'
       - 'site/health.js'
+      - 'cbb_manual_plays.py'
+      - 'data/manual_plays.json'
       - 'site/research.html'
       - 'site/totals-v4-shadow.html'
       - '.github/scripts/test-research-lab.cjs'
@@ -50,6 +54,8 @@ jobs:
           runs = json.loads(Path("data/scan-runs.json").read_text(encoding="utf-8"))
           status = json.loads(Path("data/scan-status.json").read_text(encoding="utf-8"))
           assert 'id="season-records"' in main
+          assert 'id="combined-breakdown"' in main and 'id="totals-breakdown"' in main
+          assert 'line-shopped' in main
           assert 'id="run-cbb-scan"' in main and 'actions/workflows/update-dashboard.yml' in main
           assert 'Reload data' in main
           assert 'id="qualified-plays"' in main
