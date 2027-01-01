@@ -69,13 +69,24 @@ class ManualPlayValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_plays([sample_entry(), sample_entry(id="other")])
 
-    def test_committed_tonight_play_validates(self):
+    def test_committed_manual_plays_file_is_valid(self):
         payload = json.loads(Path("data/manual_plays.json").read_text(encoding="utf-8"))
         plays = validate_plays(payload["plays"])
-        self.assertEqual(len(plays), 1)
-        self.assertEqual(plays[0]["game_id"], "376282")
-        self.assertEqual(plays[0]["line"], 140)
-        self.assertEqual(plays[0]["book"], "Circa Sports NV")
+        self.assertEqual(payload["version"], 1)
+        self.assertIsInstance(plays, list)
+        self.assertFalse(any(p["game_id"] == "376282" for p in plays))
+
+    def test_voided_ucsb_play_is_absent_from_committed_ledger(self):
+        state = json.loads(Path("data/state.json").read_text(encoding="utf-8"))
+        shopped = state.get("line_shopped_plays") or {}
+        self.assertNotIn("totals-v1-376282-2026-12-31", shopped)
+        self.assertFalse(any(str(p.get("game_id")) == "376282" for p in shopped.values()))
+        self.assertEqual(state["totals_summary"]["wins"], 44)
+        self.assertEqual(state["totals_summary"]["losses"], 24)
+        self.assertEqual(state["summary"]["wins"], 10)
+        self.assertEqual(state["summary"]["losses"], 6)
+        self.assertEqual(state["combined_summary"]["wins"], 54)
+        self.assertEqual(state["combined_summary"]["losses"], 30)
 
 
 class ManualPlayLedgerTests(unittest.TestCase):
