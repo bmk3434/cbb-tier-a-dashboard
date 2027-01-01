@@ -2,19 +2,6 @@
   "version": 1,
   "runs": [
     {
-      "timestamp_pt": "2026-11-09T13:06:52-08:00",
-      "date": "2026-11-09",
-      "new_candidates": 0,
-      "newly_settled": 0,
-      "new_totals_candidates": 0,
-      "newly_settled_totals": 0,
-      "new_totals_v2_shadow_candidates": 0,
-      "newly_settled_totals_v2_shadow": 0,
-      "new_totals_v3_shadow_candidates": 0,
-      "newly_settled_totals_v3_shadow": 0,
-      "new_regulation_audits": 0
-    },
-    {
       "timestamp_pt": "2026-11-09T13:19:45-08:00",
       "date": "2026-11-09",
       "new_candidates": 0,
@@ -15341,6 +15328,142 @@
       },
       "new_candidates": 0,
       "near_miss_ats": 2,
+      "near_miss_totals": 1,
+      "newly_settled": 0,
+      "new_totals_candidates": 0,
+      "newly_settled_totals": 0,
+      "new_totals_v2_shadow_candidates": 0,
+      "newly_settled_totals_v2_shadow": 0,
+      "new_totals_v3_shadow_candidates": 0,
+      "newly_settled_totals_v3_shadow": 0,
+      "new_regulation_audits": 0
+    },
+    {
+      "timestamp_pt": "2027-01-01T12:49:59-08:00",
+      "date": "2027-01-01",
+      "scan_slot_pt": "2027-01-01T12:30",
+      "workflow_run_id": "53197654907",
+      "workflow_run_attempt": "1",
+      "workflow_trigger": "workflow_dispatch",
+      "qualification_funnel": {
+        "schema": 1,
+        "scan_date": "2027-01-01",
+        "scanner_timestamp_pt": "2027-01-01T12:49:54-08:00",
+        "workflow_run_id": "53197654907",
+        "workflow_run_attempt": "1",
+        "status": "OK",
+        "line_games": 13,
+        "fanmatch_rows": 12,
+        "early_exclusions": {
+          "missing_start": 0,
+          "already_started": 7,
+          "non_d1_proxy": 1,
+          "no_spread": 0,
+          "fanmatch_unmatched": 0,
+          "archive_unmatched": 0
+        },
+        "scored": 5,
+        "unaccounted_rows": 0,
+        "venue_qc_held": 0,
+        "venue_source_disagreement": 0,
+        "models": {
+          "ats_v4": {
+            "scored": 5,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 0,
+            "primary_reason": {
+              "edge_below_threshold": 5
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 5,
+              "not_underdog": 3,
+              "underdog_below_4": 1
+            },
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": false
+          },
+          "totals_v1": {
+            "scored": 5,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 1,
+            "primary_reason": {
+              "edge_below_threshold": 5
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 5
+            },
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": false
+          },
+          "totals_v2_shadow": {
+            "scored": 5,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 1,
+            "primary_reason": {
+              "edge_below_threshold": 5
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 5
+            },
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": true
+          },
+          "totals_v3_shadow": {
+            "scored": 5,
+            "qualified_before_qc": 0,
+            "actionable_or_trackable": 0,
+            "near_miss_within_one_point": 1,
+            "primary_reason": {
+              "edge_below_threshold": 5
+            },
+            "overlapping_reasons": {
+              "edge_below_threshold": 5
+            },
+            "qc_hold_status": {},
+            "flag_disagreements": 0,
+            "shadow_only": true
+          }
+        },
+        "note": "Counts are per scan, not unique season games. Primary reasons are exclusive; overlapping reasons are not. Near misses are diagnostic only, require fresh line and frozen-model rescore. No model or entry changes."
+      },
+      "api_usage": {
+        "status": "OK",
+        "kind": "prediction",
+        "observed_at_utc": "2027-01-01T20:49:59.742522+00:00",
+        "workflow_run_id": "53197654907",
+        "workflow_run_attempt": "1",
+        "providers": {
+          "CBBD": {
+            "attempts": 1,
+            "responses": 1,
+            "rate_limits": 0,
+            "cache_hits": 7,
+            "cache_misses": 0,
+            "budget_blocks": 0
+          },
+          "KENPOM": {
+            "attempts": 2,
+            "responses": 2,
+            "rate_limits": 0,
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "budget_blocks": 0
+          }
+        },
+        "caps_configured": {
+          "CBBD": true,
+          "KENPOM": true
+        },
+        "scope": "Instrumented calls through this commit only; excludes other jobs and failed unsaved attempts. Counts are not billed credits."
+      },
+      "new_candidates": 0,
+      "near_miss_ats": 0,
       "near_miss_totals": 1,
       "newly_settled": 0,
       "new_totals_candidates": 0,
