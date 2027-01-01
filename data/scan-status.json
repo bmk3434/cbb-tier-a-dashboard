@@ -1,10 +1,10 @@
 {
   "status": "OK",
-  "last_updated_pt": "2027-01-01T01:51:33-08:00",
+  "last_updated_pt": "2027-01-01T07:47:01-08:00",
   "date": "2027-01-01",
-  "timestamp_pt": "2027-01-01T01:51:33-08:00",
-  "workflow_run_id": "53121753002",
+  "timestamp_pt": "2027-01-01T07:47:01-08:00",
+  "workflow_run_id": "53160969099",
   "workflow_run_attempt": "1",
-  "workflow_trigger": "push",
-  "scan_slot_pt": null
+  "workflow_trigger": "workflow_dispatch",
+  "scan_slot_pt": "2027-01-01T07:15"
 }
